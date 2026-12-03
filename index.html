@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>溫蒂 Wendy｜作品展示</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#1f2a37; --ink2:#5b6776; --ink3:#8a95a3; --line:#e3e8ef;
+  --pri:#2f7bf5; --pri-soft:#e8f0fe; --side:#11315a; --side-ink:#d6e2f2;
+  --ok:#22b573; --warn:#f6a723; --bad:#f25c3a; --ok-soft:#e5f7ee; --warn-soft:#fff3dc; --bad-soft:#fde9e4;
+  --purple:#6d5ce8; --purple-soft:#efedfd;
+  --shadow:0 4px 14px rgba(20,40,80,.08);
+}
+body.dark{
+  --bg:#0f1620; --card:#18222f; --ink:#e6edf5; --ink2:#a9b6c6; --ink3:#7d8a9b; --line:#2a3646;
+  --pri:#4b8ff7; --pri-soft:#1d2d47; --side:#0a1626; --side-ink:#c3d1e3;
+  --ok-soft:#173a2b; --warn-soft:#3b2f17; --bad-soft:#3d221c; --purple-soft:#26234a;
+  --shadow:0 4px 14px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;font-size:13.5px;line-height:1.6;transition:background .2s}
+button{font:inherit;cursor:pointer}
+a{color:var(--pri);text-decoration:none}
+
+/* ---------- 外殼 ---------- */
+.app{display:flex;min-height:100vh}
+.side{width:212px;flex:none;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.brand b{display:block;color:#fff;font-size:14px;line-height:1.25}
+.brand small{font-size:11.5px;opacity:.75}
+.nav{padding:10px 8px;flex:1}
+.nav .grp{margin-bottom:2px}
+.nav .item{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;color:var(--side-ink);padding:8px 10px;border-radius:9px;text-align:left;font-size:13.5px}
+.nav .item:hover{background:rgba(255,255,255,.07)}
+.nav .item.on{background:var(--pri);color:#fff}
+.nav .item .ic{width:20px;text-align:center}
+.nav .item .chev{margin-left:auto;opacity:.6;transition:transform .2s}
+.nav .grp.open .chev{transform:rotate(90deg)}
+.nav .subs{display:none;padding:2px 0 6px 30px}
+.nav .grp.open .subs{display:block}
+.nav .sub{display:block;width:100%;border:0;background:none;color:var(--side-ink);opacity:.82;text-align:left;padding:5px 10px;border-radius:7px;font-size:12.8px}
+.nav .sub:hover{opacity:1;background:rgba(255,255,255,.06)}
+.nav .sub.on{opacity:1;color:#fff;background:rgba(255,255,255,.12)}
+.tagco{font-size:10.5px;background:rgba(255,255,255,.16);border-radius:8px;padding:0 6px;margin-left:4px}
+.who{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.08)}
+.who .av{width:32px;height:32px;border-radius:50%;background:#f2b84b;color:#3b2a00;display:grid;place-items:center;font-weight:700}
+.who b{display:block;color:#fff;font-size:13px}
+.who small{font-size:11.5px;opacity:.75}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 22px;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.crumb{font-size:14px;color:var(--ink2)}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:17px;padding:3px 12px;font-size:12.5px;color:var(--ink2)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.pill.demo{background:#fff6d8;border-color:#f0d27a;color:#7a5a00}
+body.dark .pill.demo{background:#3b3214;border-color:#6d5a1d;color:#f2d68a}
+.roundbtn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.content{padding:20px 22px 40px;max-width:1280px;width:100%}
+.page-title{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.page-title h1{font-size:20px;margin:0}
+.page-title .desc{color:var(--ink3);font-size:12.5px}
+
+/* ---------- 通用元件 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:box-shadow .2s}
+.card:hover{box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:14px;display:flex;align-items:center;gap:8px}
+.card h3 .more{margin-left:auto;font-size:12px;font-weight:400;color:var(--ink3)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mt{margin-top:14px}
+.muted{color:var(--ink3)}
+.small{font-size:12px}
+.badge{display:inline-block;font-size:11.5px;line-height:1.6;border-radius:10px;padding:0 8px;white-space:nowrap}
+.b-blue{background:var(--pri-soft);color:var(--pri)}
+.b-ok{background:var(--ok-soft);color:#13824f}
+.b-warn{background:var(--warn-soft);color:#a86a00}
+.b-bad{background:var(--bad-soft);color:#c23a1b}
+.b-gray{background:color-mix(in srgb,var(--ink3) 15%,transparent);color:var(--ink2)}
+.b-purple{background:var(--purple-soft);color:var(--purple)}
+body.dark .b-ok{color:#5fd49b} body.dark .b-warn{color:#f5c060} body.dark .b-bad{color:#ff8a6e}
+table.tb{width:100%;border-collapse:collapse;font-size:13px}
+.tb th{text-align:left;font-weight:600;color:var(--ink2);background:color-mix(in srgb,var(--ink3) 8%,transparent);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tb td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb tr.click{cursor:pointer}
+.tb tr.click:hover td{background:color-mix(in srgb,var(--pri) 6%,transparent)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:17px;padding:4px 13px;font-size:12.8px}
+.tab.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.tab .cnt{opacity:.75;margin-left:4px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 12px;font-size:12.8px}
+.btn:hover{border-color:var(--pri);color:var(--pri)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri:hover{filter:brightness(1.08);color:#fff}
+.input{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;font-size:12.8px}
+.toolbar-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.kpi .n{font-size:24px;font-weight:700;line-height:1.2}
+.kpi .l{color:var(--ink2);font-size:12.5px}
+.kpi .s{color:var(--ink3);font-size:11.5px}
+.banner{border-left:4px solid var(--bad);background:var(--card);border-radius:10px;padding:9px 14px;display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.empty{text-align:center;color:var(--ink3);padding:24px 0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#1f2a37;color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;opacity:0;transition:.25s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal-bg{position:fixed;inset:0;background:rgba(10,20,35,.45);display:none;align-items:center;justify-content:center;z-index:40}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border-radius:14px;width:min(460px,92vw);padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal h3{margin:0 0 10px}
+
+/* Telegram 模擬 */
+.tg{background:#d9e6f2;border-radius:14px;padding:12px;min-height:320px;display:flex;flex-direction:column;gap:8px}
+body.dark .tg{background:#122233}
+.tg .head{font-size:12.5px;font-weight:700;color:#33475b;text-align:center;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.08)}
+body.dark .tg .head{color:#c3d1e3;border-color:rgba(255,255,255,.08)}
+.bub{max-width:82%;background:#fff;color:#1f2a37;border-radius:12px;padding:7px 11px;font-size:13px;line-height:1.6;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-wrap}
+.bub.me{align-self:flex-end;background:#effdde}
+.bub .nm{display:block;font-size:11.5px;font-weight:700;color:#2a7fb8}
+.bub .ik{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.bub .ik button{flex:1;border:0;background:#eef4fa;color:#2a6fb0;border-radius:7px;padding:5px 6px;font-size:12px}
+.bub .ik button:hover{background:#dfeaf6}
+.bub .ik button:disabled{opacity:.5;cursor:default}
+.react{align-self:flex-end;font-size:13px;margin-top:-6px;background:#fff;border-radius:10px;padding:0 6px}
+.typing{font-size:12px;color:#5b6776;align-self:flex-start}
+
+/* 圖表 */
+svg text{fill:var(--ink2);font-size:11px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
+
+/* 歡迎頁 */
+.hero{background:linear-gradient(120deg,#1d4e89,#2f7bf5 60%,#2f9c9c);color:#fff;border-radius:16px;padding:22px 24px}
+.hero h1{margin:0;font-size:22px}
+.hero p{margin:6px 0 0;opacity:.92}
+.syscard{cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.syscard .ic{font-size:24px}
+.syscard b{font-size:15px}
+.syscard .pages{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+
+/* ===== 客訴閉環（紙墨風） ===== */
+.fb{--fbg:#f2ece0;--fp:#fbf7ee;--fp2:#f3ede1;--fl:#ddd3c0;--ft:#2b2a26;--ft2:#5d584d;--ft3:#8f887a;--fred:#cf5040;background:var(--fbg);color:var(--ft);border-radius:14px;padding:14px;font-size:13.5px}
+body.dark .fb{--fbg:#101110;--fp:#181a18;--fp2:#1f211e;--fl:#3a3c35;--ft:#f2eee1;--ft2:#d4cec0;--ft3:#b3ada0}
+.fb .fhead{background:var(--fp);border:1px solid var(--fl);border-radius:10px;padding:14px 70px 14px 18px;position:relative}
+.fb .fhead h2{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;font-size:24px;margin:0;font-weight:700}
+.fb .ft2{color:var(--ft2)} .fb .ft3{color:var(--ft3);font-size:12px}
+.seal{position:absolute;right:16px;top:14px;width:42px;height:42px;background:#b8332a;color:#fff;border-radius:6px;display:grid;place-items:center;font-family:serif;font-weight:700;font-size:21px;transform:rotate(-5deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.fb .fpanel{background:var(--fp);border:1px solid var(--fl);border-radius:10px;padding:12px 14px;margin-top:12px}
+.fb .ftabs{display:flex;gap:6px;flex-wrap:wrap}
+.fb .ftabs button{border:1px solid var(--fl);background:transparent;color:var(--ft2);border-radius:4px;padding:3px 10px;font-size:12.8px}
+.fb .ftabs button.on{background:var(--ft);color:var(--fbg);border-color:var(--ft)}
+.fb .ftabs .cnt{opacity:.7;margin-left:3px}
+.fgroups{margin-top:10px;font-size:12.5px;color:var(--ft2);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fgp{background:#e3eef3;color:#3e6f80;border-radius:12px;padding:1px 10px}
+body.dark .fgp{background:#1f3138;color:#9cc6d4}
+.fb .input,.fb .btn{background:var(--fp2);border-color:var(--fl);color:var(--ft);border-radius:4px}
+table.ftb{width:100%;border-collapse:collapse;font-size:13px}
+.ftb th{text-align:left;font-weight:600;color:var(--ft2);padding:8px 10px;border-bottom:1px solid var(--fl);white-space:nowrap;background:var(--fp2)}
+.ftb td{padding:8px 10px;border-bottom:1px solid var(--fl);vertical-align:top}
+.ftb tr.click{cursor:pointer} .ftb tr.click:hover td{background:color-mix(in srgb,#5f9db1 9%,transparent)}
+.idbox{display:inline-block;background:#3b6fb5;color:#fff;border-radius:4px;padding:0 6px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.hang{font-size:11.5px;margin-top:3px;white-space:nowrap} .hang.h1{color:var(--ft3)} .hang.h2{color:#b0723a} .hang.h3{color:var(--fred);font-weight:600}
+.fst{display:inline-block;border:1px solid;border-radius:5px;padding:0 7px;font-size:12px;cursor:pointer;white-space:nowrap}
+.sqbtn{width:27px;height:27px;border:1px solid var(--fl);background:var(--fp2);color:var(--ft2);border-radius:4px;font-size:12px;padding:0}
+.sqbtn:hover{border-color:#5f9db1;color:#3e6f80}
+.fdetail{display:grid;grid-template-columns:300px 1fr;gap:12px;align-items:start}
+.fdetail .fleft{position:sticky;top:64px}
+dl.kv{display:grid;grid-template-columns:70px 1fr;gap:4px 8px;margin:10px 0 0;font-size:13px}
+dl.kv dt{color:var(--ft3)} dl.kv dd{margin:0}
+.fops{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.fops button{text-align:left;border:1px solid var(--fl);background:var(--fp2);color:var(--ft);border-radius:4px;padding:6px 10px}
+.fops button:hover{border-color:#5f9db1}
+.fops hr{border:0;border-top:1px dashed var(--fl);margin:4px 0}
+.ffields{display:grid;grid-template-columns:90px 1fr;gap:6px 10px;margin-top:8px}
+.ffields span{color:var(--ft3)}
+.thumbs{display:flex;gap:8px;margin-top:10px}
+.thumb{width:86px;height:64px;border-radius:6px;background:repeating-linear-gradient(45deg,#d9cfbc,#d9cfbc 6px,#e6dece 6px,#e6dece 12px);display:grid;place-items:center;font-size:11.5px;color:#6d6555;cursor:zoom-in}
+.tl{position:relative;margin-top:8px}
+.tl .ev{display:grid;grid-template-columns:92px 18px 1fr;gap:6px;padding:5px 0;font-size:13px}
+.tl .ev .tm{color:var(--ft3);font-size:12px}
+.tl .ev .dot{width:10px;height:10px;border-radius:50%;margin-top:5px;position:relative}
+.tl .ev .dot::after{content:"";position:absolute;left:4px;top:12px;width:2px;height:28px;background:var(--fl)}
+.tl .ev:last-child .dot::after{display:none}
+.tl .ev b{margin-right:6px}
+.fkpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.fkpis .fpanel{margin-top:12px}
+.fkn{font-size:22px;font-weight:700;font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
+.inkbar{height:12px;background:#3b3a35;border-radius:2px}
+body.dark .inkbar{background:#d4cec0}
+
+/* ===== 考勤排班 ===== */
+.hintbar{border:1px solid var(--line);border-left:4px solid #f59e0b;background:var(--card);border-radius:8px;padding:4px 12px;font-size:12.5px;color:var(--ink2)}
+.sch-wrap{overflow-x:auto}
+table.sch{border-collapse:collapse;font-size:12px;min-width:100%}
+.sch th,.sch td{border:1px solid var(--line);text-align:center;padding:0;height:28px;min-width:30px}
+.sch th{font-weight:600;color:var(--ink2);background:color-mix(in srgb,var(--ink3) 7%,transparent);line-height:1.15;padding:2px 0}
+.sch th small{display:block;font-weight:400;font-size:10px}
+.sch th.we{color:#e23b3b}
+.sch th.today{box-shadow:inset 0 -3px 0 #f59e0b}
+.sch td.nm{text-align:left;padding:0 8px;white-space:nowrap;min-width:96px;position:sticky;left:0;background:var(--card);z-index:1;font-weight:500}
+.sch td.c{cursor:pointer;position:relative;font-weight:600}
+.sch td.c:hover{outline:2px solid var(--pri);outline-offset:-2px}
+.c.e{color:#15803d;background:#eafaf0}.c.m{color:#1d6fe0;background:#eaf2fe}.c.n{color:#7c3aed;background:#f2ecfe}.c.sup{color:#8a5a10;background:#fde6cd}
+.c.off{color:#e23b3b;background:#fdeef0}.c.lv{color:#b26b00;background:#fef3e3;font-size:10.5px}.c.an{color:#8b5cf6;background:#f2ecfe;font-size:10.5px}
+body.dark .c.e,body.dark .c.m,body.dark .c.n,body.dark .c.sup,body.dark .c.off,body.dark .c.lv,body.dark .c.an{filter:brightness(.82) saturate(1.2)}
+.c.mod::after{content:"";position:absolute;right:0;top:0;border-style:solid;border-width:0 8px 8px 0;border-color:transparent #2f7bf5 transparent transparent}
+tr.minrow td{font-size:11px;color:var(--ink3);height:22px;font-weight:400}
+tr.minrow td.short{background:#ffd6d6;color:#b91c1c;font-weight:700}
+.grp-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.grp-head .gt{font-weight:700;padding:1px 10px;border-radius:6px}
+.grp-head .sp{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--ink2);padding:4px 12px;font-size:12.8px}
+.seg button.on{background:var(--pri);color:#fff}
+.optgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.optgrid button{padding:8px 0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.optgrid button:hover{border-color:var(--pri)}
+.form{display:grid;grid-template-columns:90px 1fr;gap:8px 10px;align-items:center;margin:8px 0 14px}
+.form .input{width:100%}
+details.fold{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px}
+details.fold summary{cursor:pointer;font-weight:600}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* ===== 新人培訓 ===== */
+.tr{--tp:#0F766E;--tps:#E6F2F0}
+body.dark .tr{--tp:#2DD4BF;--tps:#123b37}
+.trbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}.trbar i{display:block;height:100%;background:var(--tp);transition:width .4s}
+.trgrid{display:grid;grid-template-columns:260px minmax(0,1fr) 220px;gap:14px;align-items:start}
+.trstats{display:flex;flex-wrap:wrap;gap:6px}.trstats span{background:var(--tps);color:var(--tp);border-radius:20px;padding:1px 9px;font-size:12px}
+.trch{margin-top:12px}.trch .ct{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+.trch .cb{height:3px;background:var(--line);border-radius:2px;margin:4px 0 6px;overflow:hidden}.trch .cb i{display:block;height:100%;background:var(--tp)}
+.tli{display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;cursor:pointer;font-size:13px}
+.tli:hover{background:var(--tps)}.tli.cur{background:var(--tps);font-weight:600}
+.tli .ci{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex:none;border:1.5px solid var(--line);color:var(--ink3)}
+.tli.done .ci{background:var(--tp);border-color:var(--tp);color:#fff}.tli.cur .ci{border-color:var(--tp);color:var(--tp)}.tli.lock{opacity:.55}
+.tli .k{margin-left:auto;font-size:11px;color:var(--ink3);background:color-mix(in srgb,var(--ink3) 12%,transparent);border-radius:10px;padding:0 6px}
+.trp{margin:0 0 12px;line-height:1.95;font-size:14.5px;animation:fadein .4s}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 12px;margin:8px 0}
+.opt:hover{border-color:var(--tp)}.opt.ok{border-color:#16a34a;background:#ecfdf3;color:#14532d}.opt.no{border-color:#B42318;background:#fef3f2;color:#7a1a10;animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.explain{background:#fff8e1;border:1px solid #f3d27a;border-radius:8px;padding:8px 12px;color:#7a5600;margin-top:6px}
+.btn.tp{background:var(--tp);border-color:var(--tp);color:#fff}
+.para-ed{position:relative;padding:8px 110px 8px 10px;border-radius:8px;border:1px dashed transparent;margin-bottom:6px;line-height:1.9}
+.para-ed:hover{border-color:var(--tp);background:var(--tps)}
+.para-ed .edbtn{position:absolute;right:8px;top:6px;display:none}
+.para-ed:hover .edbtn{display:inline-block}
+.avsq{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--tps);color:var(--tp);font-weight:700;font-size:12px;margin-right:6px}
+.minibar{display:inline-block;width:60px;height:5px;background:var(--line);border-radius:3px;vertical-align:middle;margin-left:6px;overflow:hidden}.minibar i{display:block;height:100%;background:var(--tp)}
+.scn{display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--tp) 6%,transparent);border-radius:12px;padding:12px}
+.scn .say{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;max-width:85%}
+.scn .say.me{align-self:flex-end;background:var(--tps)}
+
+/* ===== 競聘・績效 ===== */
+.jp{--jp:#6d5ef0;--jps:#efedfd;--gold:#bf8412}
+body.dark .jp{--jps:#26234a}
+.jp .btn.pri{background:var(--jp);border-color:var(--jp)}
+.jp .tab.on{background:var(--jp);border-color:var(--jp)}
+.rankcol h4{margin:0 0 8px;font-size:13.5px;padding:4px 10px;border-radius:8px}
+.rankrow{display:flex;align-items:center;gap:8px;padding:5px 2px;border-bottom:1px dashed var(--line)}
+.rankrow b{margin-left:auto}
+.cav{width:28px;height:28px;border-radius:50%;display:inline-grid;vertical-align:middle;place-items:center;color:#fff;font-weight:700;font-size:12px;flex:none}
+.facet{width:58px;padding:3px 4px}
+.score{color:var(--gold);font-weight:700;white-space:nowrap}
+.person{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.person:hover,.person.on{border-color:var(--jp);background:var(--jps)}
+.gtag{display:inline-block;border:1px solid #e3c06a;color:#8a6a10;background:#fff8e6;border-radius:12px;padding:0 8px;font-size:11.5px;margin:2px 4px 2px 0}
+body.dark .gtag{background:#3b3214;color:#f2d68a;border-color:#6d5a1d}
+.hrsec summary{cursor:pointer;font-weight:600;padding:6px 4px}
+.fbar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12.5px}
+.fbar span:first-child{width:64px;color:var(--ink2)}
+.fbar .tr2{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.fbar .tr2 i{display:block;height:100%;border-radius:4px}
+.jphead{background:linear-gradient(120deg,#21384a,#35566e 60%,#c8632a);color:#fff;border-radius:14px 14px 0 0;padding:16px 18px;display:flex;align-items:center;gap:10px}
+.jphead h2{margin:0;font-size:18px}
+.wfcard{display:flex;flex-direction:column;gap:6px}
+.wfcard .shot{height:96px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6 60%,#c4b5fd);display:grid;place-items:center;color:#fff;font-size:26px;cursor:pointer}
+.stars{color:#f5a524;letter-spacing:1px}
+
+
+@media (max-width:900px){
+  .side{position:fixed;left:-230px;z-index:30;transition:left .2s}
+  body.navopen .side{left:0}
+  .menubtn{display:inline-block !important}
+  .g3,.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2{grid-template-columns:1fr}
+  .content{padding:14px}
+  #clock{display:none}
+  .top{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">W</div><div><b>作品展示</b><small>溫蒂 Wendy</small></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="who"><div class="av">溫</div><div><b>溫蒂</b><small>AI 專案小組（客服轉任）</small></div></div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <button class="roundbtn menubtn" style="display:none" onclick="document.body.classList.toggle('navopen')">☰</button>
+      <div class="crumb" id="crumb"></div>
+      <div class="sp"></div>
+      <span class="pill demo">示意畫面・假資料</span>
+      <span class="pill" id="clock"></span>
+      <button class="roundbtn" id="themeBtn" title="開燈／關燈">🌙</button>
+    </div>
+    <div class="content" id="view"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+
+<script>
+/* ================= 共用工具 ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800);}
+function modal(html){$('#modal').innerHTML=html;$('#modalBg').classList.add('show');}
+function closeModal(){$('#modalBg').classList.remove('show');}
+$('#modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')closeModal();});
+
+function spark(vals,color,w=120,h=34){
+  const mx=Math.max(...vals),mn=Math.min(...vals),r=(mx-mn)||1;
+  const pts=vals.map((v,i)=>[i*(w/(vals.length-1)),h-4-(v-mn)/r*(h-8)]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d} L${w},${h} L0,${h}Z" fill="${color}" opacity=".14"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2"/></svg>`;
+}
+function donut(segs,center,sub,size=120){
+  const tot=segs.reduce((a,s)=>a+s.v,0);let acc=0;const r=44,c=2*Math.PI*r;
+  const arcs=segs.map(s=>{const len=s.v/tot*c;const o=`<circle r="${r}" cx="60" cy="60" fill="none" stroke="${s.c}" stroke-width="14" stroke-dasharray="${len} ${c-len}" stroke-dashoffset="${-acc}" transform="rotate(-90 60 60)"/>`;acc+=len;return o;}).join('');
+  return `<svg width="${size}" height="${size}" viewBox="0 0 120 120">${arcs}<text x="60" y="58" text-anchor="middle" style="font-size:20px;font-weight:700;fill:var(--ink)">${center}</text><text x="60" y="76" text-anchor="middle">${sub}</text></svg>`;
+}
+function bars(vals,labels,color,w=520,h=170,fmt=v=>v){
+  const mx=Math.max(...vals)*1.15,bw=w/vals.length*.56,gap=w/vals.length;
+  return `<svg width="100%" style="max-height:210px" viewBox="0 0 ${w} ${h+22}">`+vals.map((v,i)=>{const bh=v/mx*h,x=i*gap+(gap-bw)/2,op=i===vals.length-1?1:(i>=vals.length-3?.7:.4);
+    return `<rect x="${x}" y="${h-bh}" width="${bw}" height="${bh}" rx="5" fill="${color}" opacity="${op}"/><text x="${x+bw/2}" y="${h-bh-5}" text-anchor="middle">${fmt(v)}</text><text x="${x+bw/2}" y="${h+16}" text-anchor="middle">${labels[i]}</text>`;}).join('')+`</svg>`;
+}
+function line(vals,labels,color,w=520,h=150,unit=''){
+  const mx=Math.max(...vals)+3,mn=Math.min(...vals)-3,r=mx-mn,step=w/(vals.length-1);
+  const pts=vals.map((v,i)=>[i*step,h-(v-mn)/r*h]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
+  return `<svg width="100%" viewBox="-14 -14 ${w+28} ${h+40}"><path d="${d}" fill="none" stroke="${color}" stroke-width="2.4"/>`+pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${color}"/><text x="${p[0]}" y="${p[1]-9}" text-anchor="middle">${vals[i]}${unit}</text><text x="${p[0]}" y="${h+22}" text-anchor="middle">${labels[i]}</text>`).join('')+`</svg>`;
+}
+const DAYS7=['11/24','11/25','11/26','11/27','11/28','11/29','11/30'];
+
+/* ================= 頁面登記 ================= */
+const SYS=[];   // {id,icon,name,co,desc,pages:[{id,name,render}]}
+function sys(def){SYS.push(def);}
+
+/* ---------- 首頁（統一入口） ---------- */
+sys({id:'home',icon:'🏠',name:'首頁',desc:'統一入口的首頁：登入一次，各系統都能用。',pages:[
+ {id:'about',name:'作品總覽',render:renderAbout},
+ {id:'portal',name:'統一入口首頁',render:renderPortal},
+]});
+
+function renderAbout(){
+  const list=SYS.filter(s=>s.id!=='home');
+  return `<div class="hero"><h1>溫蒂 Wendy｜作品展示</h1>
+    <p>客服轉任 AI 專案小組，用 AI 工具（Claude Code）幫客服中心的同事做工作上用得到的系統。左邊選單可以切換各系統、點開不同頁面。</p>
+    <p class="small" style="opacity:.8;margin-top:8px">※ 所有畫面都是依實際系統版面重做的示意畫面，人名、產品、數字皆為假資料。</p></div>
+  <div class="grid g3 mt">${list.map(s=>`<div class="card syscard" onclick="go('${s.id}','${s.pages[0].id}')">
+      <span class="ic">${s.icon}</span><b>${s.name}${s.co?' <span class="badge b-gray">共同開發</span>':''}</b>
+      <span class="muted small">${s.desc}</span>
+      <div class="pages">${s.pages.map(p=>`<span class="badge b-blue">${p.name}</span>`).join('')}</div></div>`).join('')}
+    <div class="card syscard" onclick="go('home','portal')"><span class="ic">🧭</span><b>統一入口首頁</b>
+      <span class="muted small">把各系統放在同一個入口，依角色顯示不同首頁。</span>
+      <div class="pages"><span class="badge b-blue">組長首頁</span></div></div>
+  </div>`;
+}
+
+function renderPortal(){
+  const tiles=[['AI 解決率','78.6%','較昨日 +1.2%',[72,74,73,76,77,77,78.6],'#2f7bf5'],['轉人工率','18.4%','較昨日 −0.8%',[22,21,21,20,19,19,18.4],'#f6a723'],['總會話量','12,480','較昨日 +356',[11.2,11.8,11.5,12.0,12.1,12.2,12.5],'#6d5ce8'],['出勤率','96.2%','今日 25 / 26 人',[95,96,97,95,96,96,96.2],'#22b573'],['閉環率','91.3%','本週已結案 168 張',[86,88,87,89,90,91,91.3],'#2f9c9c']];
+  return `<div class="banner"><span>📢</span><b>公告</b><span class="muted">12/1 起請假改用報備機器人登記，班表會自動同步。</span></div>
+  <div class="grid g3 mt">
+    <div class="card"><h3>今日出勤</h3><div style="display:flex;gap:14px;align-items:center">${donut([{v:21,c:'#22b573'},{v:3,c:'#f6a723'},{v:1,c:'#2f7bf5'},{v:1,c:'#f25c3a'}],'26','總人數')}
+      <div class="small" style="line-height:2"><div><i style="display:inline-block;width:9px;height:9px;background:#22b573;border-radius:2px"></i> 正常 21（81%）</div><div><i style="display:inline-block;width:9px;height:9px;background:#f6a723;border-radius:2px"></i> 請假 3（12%）</div><div><i style="display:inline-block;width:9px;height:9px;background:#2f7bf5;border-radius:2px"></i> 特休 1（4%）</div><div><i style="display:inline-block;width:9px;height:9px;background:#f25c3a;border-radius:2px"></i> 異常 1（4%）</div></div></div></div>
+    <div class="card"><h3>今日值班</h3><table class="tb"><tr><th>部門</th><th>早</th><th>中</th><th>夜</th></tr>
+      <tr><td>客服1部</td><td>阿傑 <span class="badge b-blue">組長</span></td><td>雅婷</td><td>家豪</td></tr>
+      <tr><td>客服2部</td><td>怡君 <span class="badge b-blue">組長</span></td><td>冠宇</td><td>小芳</td></tr></table></div>
+    <div class="card"><h3>我的待辦 <span class="badge b-bad">3</span></h3>
+      ${[['每週評分：本週 6 位組員未評','週五前','b-warn'],['培訓：2 位新人第 3 關未通過','今天','b-bad'],['問題閉環：4 張單待確認結案','今天','b-blue']].map((t,i)=>`<label style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)"><input type="checkbox" onchange="toast(this.checked?'已標記完成':'已取消')"><span style="flex:1">${t[0]}</span><span class="badge ${t[2]}">${t[1]}</span></label>`).join('')}</div>
+  </div>
+  <h3 style="margin:18px 0 10px;font-size:14px">• 本部門數據——</h3>
+  <div class="grid g5">${tiles.map(t=>`<div class="card kpi"><div class="l">${t[0]}</div><div class="n">${t[1]}</div><div class="s">${t[2]}</div>${spark(t[3],t[4],140,30)}</div>`).join('')}</div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>近 7 天 AI 解決率</h3>${line([72.1,74.0,73.2,76.4,77.0,77.4,78.6],DAYS7,'#2f7bf5',520,130,'%')}</div>
+    <div class="card"><h3>異常提醒</h3>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="banner" style="border-left-color:#f25c3a"><span>🔴</span> 曠職 <b>0</b> 人</div>
+        <div class="banner" style="border-left-color:#f6a723"><span>🟠</span> 未刷卡 <b>1</b> 人 <span class="muted small">志明・早班</span></div>
+        <div class="banner" style="border-left-color:#e8c400"><span>🟡</span> 遲到 <b>2</b> 人 <span class="muted small">小美 5 分、阿傑 8 分</span></div>
+      </div></div>
+  </div>`;
+}
+
+/* ===================================================================
+   客訴閉環
+=================================================================== */
+const FB_ST={new:['待處理','#c98d55'],doing:['處理中','#5f9db1'],wait:['待閉環','#e0705e'],done:['客服已閉環','#7fb195'],sys:['系統已閉環','#7fb195'],ign:['已忽略','#b3ada0']};
+const FB=[
+ {id:'1#1031',st:'new',d:0,t:'12/01 09:42',p:'星光App',c:'播放問題',u:'A20931',x:'影片一直轉圈，換網路也一樣',s:'小美',o:'子豪',a:2},
+ {id:'1#1030',st:'doing',d:1,t:'11/30 21:15',p:'月影短劇',c:'儲值問題',u:'M55120',x:'儲值 300 元已扣款，會員沒有開通',s:'家豪',o:'佩珊',a:1},
+ {id:'1#1028',st:'wait',d:1,t:'11/30 16:03',p:'極速影音',c:'帳號登入',u:'K80211',x:'收不到登入驗證碼',s:'雅婷',o:'宗翰',a:0},
+ {id:'2#0544',st:'doing',d:2,t:'11/29 14:20',p:'樂玩遊戲',c:'遊戲異常',u:'G10087',x:'活動獎勵沒有發放',s:'怡君',o:'詩涵',a:3},
+ {id:'1#1019',st:'new',d:3,t:'11/28 10:11',p:'好友圈',c:'其他',u:'F30442',x:'想刪除帳號，找不到入口',s:'阿傑',o:'子豪',a:0,follow:true},
+ {id:'2#0531',st:'doing',d:5,t:'11/26 19:48',p:'月影短劇',c:'播放問題',u:'M41208',x:'第 12 集一直顯示載入失敗',s:'冠宇',o:'佩珊',a:2,overdue:true},
+ {id:'1#1003',st:'wait',d:6,t:'11/25 08:30',p:'星光App',c:'會員退訂',u:'A18774',x:'用戶要求取消自動續訂',s:'小芳',o:'子豪',a:1},
+ {id:'1#0987',st:'new',d:9,t:'11/22 22:05',p:'極速影音',c:'儲值問題',u:'K66013',x:'同一筆訂單重複扣款兩次',s:'志明',o:'宗翰',a:2,overdue:true},
+ {id:'2#0520',st:'done',d:0,t:'11/24 13:12',p:'樂玩遊戲',c:'帳號登入',u:'G22981',x:'帳號被鎖住無法登入',s:'怡君',o:'詩涵',a:0},
+ {id:'1#0995',st:'done',d:0,t:'11/23 11:40',p:'星光App',c:'播放問題',u:'A33019',x:'投放到電視沒有聲音',s:'小美',o:'子豪',a:1},
+ {id:'1#0990',st:'sys',d:0,t:'11/21 17:26',p:'好友圈',c:'其他',u:'F11820',x:'訊息通知太多想關閉',s:'雅婷',o:'子豪',a:0},
+ {id:'2#0511',st:'ign',d:0,t:'11/20 09:58',p:'月影短劇',c:'其他',u:'（未提供）',x:'用戶詢問何時更新新劇',s:'家豪',o:'佩珊',a:0,why:'非產品問題，請客服直接回覆用戶'},
+];
+const FB_REPLY={'播放問題':'已重新整理影片快取，請用戶重開 App 再試','儲值問題':'已補開通會員，請用戶重新登入確認','帳號登入':'已協助解鎖，請用戶重新登入','會員退訂':'已取消自動續訂，下期不會再扣款','遊戲異常':'獎勵已補發到用戶信箱','其他':'已提供相關說明，請客服轉告用戶'};
+const FB_TL={};
+const fbOpen=r=>!['done','sys','ign'].includes(r.st);
+function tAdd(t,m){const [md,hm]=t.split(' ');let [M,D]=md.split('/').map(Number);let [h,mi]=hm.split(':').map(Number);let tot=h*60+mi+m;D+=Math.floor(tot/1440);tot=((tot%1440)+1440)%1440;const p=n=>String(n).padStart(2,'0');return `${p(M)}/${p(D)} ${p(Math.floor(tot/60))}:${p(tot%60)}`;}
+function nowStr(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;}
+function fbEvents(r){
+  if(!FB_TL[r.id]){const e=[[r.t,'立單','#5f9db1',r.s,`客服報單${r.a?`（附 ${r.a} 張截圖）`:''}`]];
+    if(['doing','wait','done','sys'].includes(r.st))e.push([tAdd(r.t,8),'狀態變更','#c98d55',r.o,'改為「處理中」']);
+    if(r.overdue)e.push([tAdd(r.t,60*30),'催進度','#c98d55',r.s,'客服一鍵催進度']);
+    if(['wait','done','sys'].includes(r.st))e.push([tAdd(r.t,95),'運營回覆','#6fae8c',r.o,FB_REPLY[r.c]]);
+    if(r.st==='done')e.push([tAdd(r.t,140),'客服已閉環','#6fae8c',r.s,'確認閉環']);
+    if(r.st==='sys')e.push([tAdd(r.t,60*24*7+95),'系統已閉環','#c98d55','系統','運營處理完滿 7 天客服未確認，自動歸檔']);
+    if(r.st==='ign')e.push([tAdd(r.t,30),'退回','#cf5040',r.o,'已忽略：'+r.why]);
+    FB_TL[r.id]=e;}
+  return FB_TL[r.id];
+}
+function fbLog(id,name,text,color,who){const r=FB.find(x=>x.id===id);fbEvents(r).push([nowStr(),name,color,who||'溫蒂',text]);}
+function fbFrame(title,sub,inner){return `<div class="fb"><div class="fhead"><h2>${title}</h2><div class="ft2">${sub}</div><div class="seal">環</div></div>${inner}</div>`;}
+function fbBadge(r){const s=FB_ST[r.st];return `<span class="fst" style="color:${s[1]};border-color:${s[1]};background:${s[1]}24" onclick="event.stopPropagation();fbStMenu('${r.id}')">${s[0]} ▾</span>`;}
+const FB_TABS=[['all','全部'],['new','待處理'],['doing','處理中'],['wait','待閉環'],['follow','📌 日後跟進'],['overdue','🔴 逾期未閉環'],['done','已完成'],['ign','已忽略']];
+function fbMatch(r,k){if(k==='all')return true;if(k==='follow')return !!r.follow&&fbOpen(r);if(k==='overdue')return !!r.overdue&&fbOpen(r);if(k==='done')return r.st==='done'||r.st==='sys';return r.st===k;}
+let fbTab='all',fbQ='';
+function renderFbList(){
+  return fbFrame('客服一部・問題管理','客服用機器人報的問題都在這裡；點任一列看詳情，點進度徽章可以改狀態',`
+  <div class="fpanel"><div class="ftabs" id="fbTabs"></div>
+    <div class="fgroups">每群未完成：${[['星光App 協同群',2],['月影短劇 協同群',2],['極速影音 協同群',2],['樂玩遊戲 協同群',1],['好友圈 協同群',1]].map(g=>`<span class="fgp">${g[0]} <b>${g[1]}</b></span>`).join('')}</div>
+    <div class="toolbar-row" style="margin:10px 0 0">
+      <select class="input"><option>近 7 日</option><option>今日</option><option>本月</option><option>全部時間</option></select>
+      <select class="input"><option>全部分類</option><option>播放問題</option><option>儲值問題</option><option>帳號登入</option></select>
+      <select class="input"><option>排序：最久沒動優先</option><option>掛最久優先</option><option>最新優先</option></select>
+      <input class="input" style="flex:1;min-width:200px" placeholder="搜尋 產品／編號／用戶ID／內容／反饋人" value="${esc(fbQ)}" oninput="fbQ=this.value;fbDraw()">
+      <button class="btn" onclick="toast('已匯出 CSV（示意）')">⬇ 匯出 CSV</button></div></div>
+  <div class="fpanel" style="padding:0;overflow-x:auto"><table class="ftb" id="fbTable"></table></div>`);
+}
+function fbDraw(){
+  const q=fbQ.trim();
+  $('#fbTabs').innerHTML=FB_TABS.map(t=>`<button class="${fbTab===t[0]?'on':''}" onclick="fbTab='${t[0]}';fbDraw()">${t[1]}<span class="cnt">${FB.filter(r=>fbMatch(r,t[0])).length}</span></button>`).join('');
+  const rows=FB.filter(r=>fbMatch(r,fbTab)&&(!q||[r.id,r.p,r.u,r.x,r.s,r.o].join(' ').toLowerCase().includes(q.toLowerCase())));
+  $('#fbTable').innerHTML=`<tr><th>編號／掛單</th><th>進度／時間</th><th>操作</th><th>產品／分類</th><th>ID／反饋內容</th><th>發送人／負責人</th><th>附件</th></tr>`+
+   (rows.length?rows.map(r=>`<tr class="click" onclick="go('feedback','detail/${encodeURIComponent(r.id)}')">
+     <td><span class="idbox">${r.id}</span>${fbOpen(r)?`<div class="hang ${r.d>=7?'h3':r.d>=3?'h2':'h1'}">⏳ 掛${r.d}天</div>`:''}</td>
+     <td>${fbBadge(r)}<div class="ft3">${r.t}</div></td>
+     <td style="white-space:nowrap"><button class="sqbtn" title="跳到群組問題卡" onclick="event.stopPropagation();toast('跳到群組裡的問題卡（示意）')">跳</button> <button class="sqbtn" title="催進度" onclick="event.stopPropagation();fbAct('${r.id}','urge',true)">催</button></td>
+     <td>${r.p}<div class="ft3">${r.c}</div></td>
+     <td><span class="ft3">${r.u}</span><div>${esc(r.x)}</div>${r.follow&&fbOpen(r)?'<span class="badge b-warn">📌 日後跟進</span> ':''}${r.overdue&&fbOpen(r)?'<span class="badge b-bad">🔴 逾期</span>':''}</td>
+     <td>${r.s}<div class="ft3">→ ${r.o}</div></td>
+     <td>${r.a?'📎 '+r.a:'<span class="ft3">—</span>'}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">沒有符合的問題</td></tr>`);
+}
+function fbStMenu(id){
+  modal(`<h3>變更狀態｜${id}</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${['new','doing','wait','done','ign'].map(k=>`<button class="btn" style="color:${FB_ST[k][1]};border-color:${FB_ST[k][1]}" onclick="fbSet('${id}','${k}')">${FB_ST[k][0]}</button>`).join('')}</div>
+  <div id="ignWhy" style="display:none;margin-top:12px"><div class="small muted">忽略（退回）一定要填原因，客服才知道怎麼回用戶：</div>
+  <select class="input" id="ignSel" style="width:100%;margin-top:6px"><option>非產品問題，請客服直接回覆用戶</option><option>重複回報，已併到其他單</option><option>資料不足，請補用戶ID後重送</option></select>
+  <button class="btn pri" style="margin-top:10px" onclick="fbSet('${id}','ign',true)">確認忽略</button></div>`);
+}
+function fbSet(id,k,ok){
+  if(k==='ign'&&!ok){$('#ignWhy').style.display='block';return;}
+  const r=FB.find(x=>x.id===id);fbEvents(r);r.st=k;if(k==='ign')r.why=$('#ignSel').value;
+  fbLog(id,k==='ign'?'退回':'狀態變更',k==='ign'?'已忽略：'+r.why:`改為「${FB_ST[k][0]}」`,k==='ign'?'#cf5040':'#c98d55');
+  closeModal();toast('狀態已更新');cur.p==='list'?fbDraw():render();
+}
+function fbAct(id,a,inList){
+  const r=FB.find(x=>x.id===id);fbEvents(r);
+  if(a==='urge'){fbLog(id,'催進度','已在協同群 @ 負責人催進度','#c98d55');toast('已在群組 @ '+r.o+' 催進度（示意）');}
+  if(a==='close'){r.st='done';fbLog(id,'客服已閉環','確認閉環','#6fae8c');toast('已閉環');}
+  if(a==='note'){modal(`<h3>進度補充｜${id}</h3><textarea class="input" id="noteTx" style="width:100%;height:80px">已請用戶提供錄影，等回覆後再補充</textarea><div style="text-align:right;margin-top:10px"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="fbLog('${id}','我方補充',$('#noteTx').value,'#5f9db1');closeModal();render();toast('已補充，並同步到群組問題卡下方')">送出</button></div>`);return;}
+  if(a==='cancel'){modal(`<h3>撤單｜${id}</h3><p>確定要撤回這張單嗎？群組裡的問題卡也會一起收回。</p><div style="text-align:right"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" style="background:#cf5040;border-color:#cf5040" onclick="const r=FB.find(x=>x.id==='${id}');r.st='ign';r.why='客服撤單';fbLog('${id}','撤單','客服撤回這張單','#cf5040');closeModal();render();toast('已撤單')">確定撤單</button></div>`);return;}
+  inList?fbDraw():render();
+}
+function renderFbDetail(arg){
+  const r=FB.find(x=>x.id===arg)||FB[0];const s=FB_ST[r.st];
+  return `<div style="margin-bottom:8px"><a href="#/feedback/list">← 回問題列表</a></div>`+fbFrame(`問題 ${r.id}`,`${r.p}・${r.c}`,`<div class="fdetail" style="margin-top:12px">
+   <div class="fleft">
+    <div class="fpanel" style="margin-top:0"><div style="display:flex;gap:10px;align-items:center"><span class="idbox" style="font-size:16px;padding:3px 10px">${r.id}</span><b style="color:${s[1]}">${s[0]}</b></div>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${r.overdue&&fbOpen(r)?'<span class="badge b-bad">🔴 逾期</span>':''}${r.follow&&fbOpen(r)?'<span class="badge b-warn">📌 日後跟進</span>':''}${fbOpen(r)?`<span class="badge b-gray">⏳ 已掛 ${r.d} 天</span>`:''}</div>
+      <dl class="kv"><dt>單號</dt><dd>${r.id}</dd><dt>部門</dt><dd>客服${r.id[0]}部</dd><dt>產品</dt><dd>${r.p}</dd><dt>處理人</dt><dd>${r.o}</dd><dt>反饋人</dt><dd>${r.s}</dd><dt>目標群</dt><dd>${r.p} 協同群</dd><dt>提交</dt><dd>${r.t}</dd></dl></div>
+    <div class="fpanel"><b>操作</b><div class="fops">
+      <button onclick="fbAct('${r.id}','close')">✅ 客服已閉環</button>
+      <button onclick="fbAct('${r.id}','note')">📝 進度補充</button>
+      <button onclick="fbAct('${r.id}','urge')">🔥 一鍵催進度</button>
+      <button onclick="toast('跳到群組裡的對話（示意）')">💬 跳轉對話</button>
+      <hr><button style="color:var(--fred)" onclick="fbAct('${r.id}','cancel')">🗑 撤單</button></div></div>
+   </div>
+   <div>
+    <div class="fpanel" style="margin-top:0"><b>反饋內容</b>
+      <div class="ffields"><span>產品編號</span><div>P-${1000+FB.indexOf(r)+1}</div><span>平台</span><div>${r.p}</div><span>用戶ID</span><div>${r.u}</div><span>反饋內容</span><div>${esc(r.x)}</div><span>問題分類</span><div>${r.c}</div></div>
+      ${r.a?`<div class="thumbs">${Array.from({length:r.a},(_,i)=>`<div class="thumb" onclick="toast('放大截圖（示意）')">截圖 ${i+1}</div>`).join('')}</div>`:''}</div>
+    <div class="fpanel"><b>時間軸</b><div class="tl">${fbEvents(r).map(e=>`<div class="ev"><span class="tm">${e[0]}</span><span class="dot" style="background:${e[2]}"></span><div><b style="color:${e[2]}">${e[1]}</b><span class="ft3">${e[3]}</span><div>${esc(e[4])}</div></div></div>`).join('')}</div></div>
+   </div></div>`);
+}
+function renderFbOverview(){
+  const k=[['新增','38','本週'],['已閉環','31','含待閉環 6 ›'],['未完成','14','本週'],['閉環率','81.6%','本週'],['閉環時長・中位','5.2 時','本週'],['閉環時長・平均','9.8 時','本週'],['首次響應・中位','12 分','本週']];
+  const ev=[['12/01 09:42','1#1031','立單','星光App・影片一直轉圈'],['12/01 09:20','1#1028','運營回覆','已協助解鎖，請用戶重新登入'],['11/30 22:10','1#1030','狀態變更','改為「處理中」'],['11/30 18:45','2#0531','催進度','客服一鍵催進度'],['11/30 16:03','1#1028','立單','極速影音・收不到驗證碼'],['11/30 11:12','1#0995','客服已閉環','確認閉環']];
+  return fbFrame('數據總覽','本週（11/24～11/30）客服反饋的處理情況',`
+  <div class="fkpis">${k.map(x=>`<div class="fpanel"><div class="ft3">${x[0]}</div><div class="fkn">${x[1]}</div><div class="ft3">${x[2]}</div></div>`).join('')}</div>
+  <div class="grid g3">
+    <div class="fpanel"><b>各部未完成</b>${[['客服1部',8],['客服2部',6]].map(d=>`<div style="display:flex;align-items:center;gap:10px;margin-top:12px"><span style="width:60px">${d[0]}</span><div class="inkbar" style="width:${d[1]*16}px"></div><b>${d[1]}</b></div>`).join('')}
+      <div class="ft3" style="margin-top:14px">點部門可以直接進到該部的問題列表</div></div>
+    <div class="fpanel"><b>處理時效</b><div style="display:flex;gap:12px;align-items:center;margin-top:6px">${donut([{v:58,c:'#6fae8c'},{v:27,c:'#5f9db1'},{v:11,c:'#c98d55'},{v:4,c:'#cf5040'}],'58%','4 小時內',110)}
+      <div class="small" style="line-height:1.9"><div>🟩 4 小時內 58%</div><div>🟦 4～24 小時 27%</div><div>🟧 1～3 天 11%</div><div>🟥 3 天以上 4%</div></div></div></div>
+    <div class="fpanel"><b>每日進線</b>${bars([6,4,7,5,3,8,5],['一','二','三','四','五','六','日'],'#5f9db1',300,110)}</div>
+  </div>
+  <div class="fpanel"><b>最近動態</b><table class="ftb" style="margin-top:8px"><tr><th>時間</th><th>單號</th><th>事件</th><th>內容</th></tr>${ev.map(e=>`<tr class="click" onclick="go('feedback','detail/${encodeURIComponent(e[1])}')"><td class="ft3">${e[0]}</td><td><span class="idbox">${e[1]}</span></td><td>${e[2]}</td><td>${e[3]}</td></tr>`).join('')}</table></div>`);
+}
+const FB_PROD=[['星光App','星光、星光影音','P-1001','已接入','客服1部','子公司 A','星光App 協同群',412,'子豪'],['月影短劇','月影','P-1002','已接入','客服2部','子公司 B','月影短劇 協同群',288,'佩珊'],['極速影音','極速','P-1003','已接入','客服1部','子公司 A','極速影音 協同群',203,'宗翰'],['樂玩遊戲','樂玩','P-2001','未接入','客服2部','子公司 C','樂玩遊戲 協同群',151,'詩涵'],['好友圈','—','P-1004','已接入','客服1部','子公司 A','好友圈 協同群',97,'子豪']];
+const FB_LOCK={};
+function renderFbProducts(){
+  return fbFrame('客服一部・產品維護','產品、負責人與發送群組；機器人照這張表決定問題卡送到哪裡、@ 誰',`
+  <div class="fpanel" style="padding:0;overflow-x:auto"><table class="ftb"><tr><th>產品名稱</th><th>別名</th><th>編號</th><th>後台</th><th>部門</th><th>所屬公司</th><th>發送群組</th><th>近90天量</th><th>負責人</th><th>操作</th></tr>
+  ${FB_PROD.map((p,i)=>`<tr><td><b>${p[0]}</b></td><td class="ft3">${p[1]}</td><td>${p[2]}</td><td><span class="badge ${p[3]==='已接入'?'b-ok':'b-gray'}">${p[3]}</span></td><td>${p[4]}</td><td>${p[5]}</td><td>${p[6]}</td><td>${p[7]}</td><td>${p[8]}${FB_LOCK[i]?` <span class="badge b-warn" title="鎖定期間產品表同步不會蓋回去">🔒 ${FB_LOCK[i]} 天</span>`:''}</td>
+   <td style="white-space:nowrap"><button class="btn" onclick="fbEditProd(${i})">編輯</button> <button class="btn" onclick="toast('已停用（示意）')">停用</button></td></tr>`).join('')}</table></div>
+  <div class="ft3" style="margin-top:8px">※ 在面板手動改負責人時要選鎖定天數，期間產品表同步不會把它蓋回去；到期前一天機器人會在群裡問要不要續鎖。</div>`);
+}
+function fbEditProd(i){const p=FB_PROD[i];
+  modal(`<h3>編輯產品｜${p[0]}</h3><div class="form"><span>負責人</span><select class="input" id="pOwner">${['子豪','佩珊','宗翰','詩涵','冠廷'].map(n=>`<option ${n===p[8]?'selected':''}>${n}</option>`).join('')}</select>
+   <span>鎖定天數</span><select class="input" id="pLock">${[1,3,7,14,30].map(n=>`<option value="${n}" ${n===7?'selected':''}>${n} 天</option>`).join('')}</select>
+   <span>發送群組</span><input class="input" value="${p[6]}"></div>
+   <div style="text-align:right"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="FB_PROD[${i}][8]=$('#pOwner').value;FB_LOCK[${i}]=$('#pLock').value;closeModal();render();toast('已儲存，鎖定 '+FB_LOCK[${i}]+' 天')">儲存</button></div>`);}
+/* --- 機器人報單 --- */
+const FB_DRAFT=`將發到：星光App 協同群
+━━━━━━━━━━━━━━━━━
+產品編號：P-1001
+▸ 平台：星光App
+▸ 用戶ID：A20931
+▸ 反饋內容：影片一直轉圈，換網路也一樣
+📎 已收到 2 張截圖
+產品負責人：@zihao（子豪）
+
+反饋人：@mei（小美）
+━━━━━━━━━━━━━━━━━
+請確認以上內容是否正確？`;
+const FB_CARD=st=>`<b>星光App 協同群</b>
+🏷 問題編號 1#1031　🗂 問題分類：播放問題
+
+<b>產品編號：P-1001
+▸ 平台：星光App
+▸ 用戶ID：A20931
+▸ 反饋內容：影片一直轉圈，換網路也一樣</b>
+🖼 截圖 ×2
+產品負責人：@zihao（子豪）
+
+反饋人：@mei（小美）
+${st}`;
+function tgAdd(box,html,o={}){const b=document.createElement('div');b.className='bub'+(o.me?' me':'');b.innerHTML=(o.nm?`<span class="nm">${o.nm}</span>`:'')+html+(o.btns?`<div class="ik">${o.btns}</div>`:'');$('#'+box).appendChild(b);return b;}
+function tgSet(b,html,o={}){b.innerHTML=(o.nm?`<span class="nm">${o.nm}</span>`:'')+html+(o.btns?`<div class="ik">${o.btns}</div>`:'');}
+const fbB={};
+function renderFbBot(){
+  return fbFrame('機器人報單','左邊是客服跟機器人的私聊，右邊是負責同事的協同群；照著按鈕一步一步點就能看完整流程',`
+  <div class="toolbar-row" style="margin-top:12px"><div class="tabs" style="margin:0"><button class="tab on" id="fbt1" onclick="fbBotTab(1)">報單流程</button><button class="tab" id="fbt2" onclick="fbBotTab(2)">每日未閉環彙總</button></div><span style="flex:1"></span><button class="btn" onclick="fbBotInit()">↺ 重新播放</button></div>
+  <div id="fbBotA" class="grid g2"><div class="tg" id="tgL"></div><div class="tg" id="tgR"></div></div>
+  <div id="fbBotB" style="display:none"><div class="tg" id="tgS" style="max-width:560px"></div></div>`);
+}
+function fbBotTab(n){$('#fbBotA').style.display=n===1?'grid':'none';$('#fbBotB').style.display=n===2?'block':'none';$('#fbt1').classList.toggle('on',n===1);$('#fbt2').classList.toggle('on',n===2);}
+function fbBotInit(){
+  $('#tgL').innerHTML='<div class="head">回報小幫手（客服私聊）</div>';
+  $('#tgR').innerHTML='<div class="head">星光App 協同群</div><div class="typing" id="tgRwait">（客服確認送出後，問題卡會出現在這裡）</div>';
+  tgAdd('tgL','星光App\n用戶ID：A20931\n影片一直轉圈，換網路也一樣\n🖼 截圖 ×2',{me:true,nm:'小美'});
+  fbB.confirm=tgAdd('tgL',FB_DRAFT,{nm:'回報小幫手',btns:'<button onclick="fbBotSend()">✅ 確認發送</button><button onclick="fbBotCancel()">❌ 取消</button>'});
+  const open=FB.filter(r=>fbOpen(r)&&r.id[0]==='1');
+  const byG={};open.forEach(r=>{(byG[r.p]=byG[r.p]||[]).push(r);});
+  $('#tgS').innerHTML='<div class="head">客服1部 交接群</div>';
+  tgAdd('tgS',`截至目前未閉環問題共 ${open.length} 筆\n請點擊問題編號跳轉至問題卡跟進`,{nm:'回報小幫手'});
+  Object.keys(byG).forEach(g=>{const rs=byG[g];const sec=[['掛 7 天以上',r=>r.d>=7],['掛 3～6 天',r=>r.d>=3&&r.d<7],['掛 2 天內',r=>r.d<3]].map(s=>{const l=rs.filter(s[1]);return l.length?`${s[0]}．共 ${l.length} 筆\n`+l.map(r=>`<a href="#/feedback/detail/${encodeURIComponent(r.id)}">${r.id}</a> ${r.p}｜${r.c}`).join('\n'):''}).filter(Boolean).join('\n\n');
+    tgAdd('tgS',`📋 1部｜${g} 協同群 · 未閉環 ${rs.length} 條 · 12/01\n\n${sec}`,{nm:'回報小幫手'});});
+  fbBotTab(1);
+}
+function fbBotCancel(){tgSet(fbB.confirm,'已取消，這張單不會送出。',{nm:'回報小幫手'});}
+function fbBotSend(){
+  tgSet(fbB.confirm,'已發送。 ✓ 星光App 協同群 ↗（問題編號 1#1031）',{nm:'回報小幫手',btns:'<button onclick="toast(\'已撤回（示意）\')">🗑 撤回</button>'});
+  $('#tgRwait')&&$('#tgRwait').remove();
+  fbB.card=tgAdd('tgR',FB_CARD('處理狀態：⚪ 待處理'),{nm:'回報小幫手',btns:'<button onclick="fbBotDoing()">🟡 處理中</button><button onclick="fbBotDone()">🟢 已處理</button><button onclick="fbBotIgn()">🔴 已忽略</button>'});
+  toast('問題卡已送到協同群，請看右邊');
+}
+function fbBotDoing(){tgSet(fbB.card,FB_CARD('處理狀態：🟡 處理中\n處理人：子豪 · 12/01 09:50'),{nm:'回報小幫手',btns:'<button onclick="fbBotDone()">🟢 已處理</button><button onclick="fbBotIgn()">🔴 已忽略</button>'});}
+function fbBotDone(){
+  tgSet(fbB.card,FB_CARD('處理狀態：🟢 已處理\n處理人：子豪 · 12/01 10:12'),{nm:'回報小幫手',btns:'<button disabled>✅ 已完成 · by 子豪</button>'});
+  fbB.reply=tgAdd('tgR','🟢 處理結果：已重新整理影片快取，請用戶重開 App 再試\n—— 子豪\n\n@mei 以上是運營的處理結果，請確認是否可以閉環',{nm:'回報小幫手',btns:'<button onclick="fbBotClose()">✅ 確認閉環</button><button onclick="fbBotAsk()">🔁 再次詢問</button>'});
+  tgAdd('tgL','✅ 已處理完成（子豪）\n1#1031 · 星光App（看面板）\n處理結果：已重新整理影片快取，請用戶重開 App 再試',{nm:'回報小幫手'});
+}
+function fbBotClose(){tgSet(fbB.reply,'🟢 處理結果：已重新整理影片快取，請用戶重開 App 再試\n—— 子豪',{nm:'回報小幫手'});tgAdd('tgR','✅ 小美 已確認閉環，問題 1#1031 結案',{nm:'回報小幫手'});toast('已閉環');}
+function fbBotAsk(){tgSet(fbB.reply,'🟢 處理結果：已重新整理影片快取，請用戶重開 App 再試\n—— 子豪',{nm:'回報小幫手'});tgAdd('tgR','🔁 小美 再次詢問：用戶說重開後還是一樣\n@zihao 請再協助確認',{nm:'回報小幫手'});fbBotDoing();}
+function fbBotIgn(){modal(`<h3>忽略（退回）原因</h3><select class="input" id="bIgn" style="width:100%"><option>非產品問題，請客服直接回覆用戶</option><option>重複回報，已併到其他單</option></select><div style="text-align:right;margin-top:12px"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="fbBotIgnOk()">確認</button></div>`);}
+function fbBotIgnOk(){const w=$('#bIgn').value;closeModal();tgSet(fbB.card,FB_CARD('處理狀態：🔴 已忽略\n原因：'+w),{nm:'回報小幫手'});tgAdd('tgL','🔴 問題 1#1031 被退回\n原因：'+w,{nm:'回報小幫手'});}
+
+sys({id:'feedback',icon:'🔄',name:'客訴閉環',desc:'客服用機器人報問題，自動送到負責同事的群組並追到結案。',pages:[
+ {id:'list',name:'問題列表',render:renderFbList,after:fbDraw},
+ {id:'detail',name:'問題詳情',render:renderFbDetail},
+ {id:'overview',name:'數據總覽',render:renderFbOverview},
+ {id:'products',name:'產品維護',render:renderFbProducts},
+ {id:'bot',name:'機器人報單',render:renderFbBot,after:fbBotInit},
+]});
+
+/* ===================================================================
+   考勤排班
+=================================================================== */
+const ATT_DEPTS={
+ '客服1部':{groups:[['sup','主管','',['文凱']],['e','早班','07:00-15:00',['阿傑','小美','雅婷','志明','淑芬']],['m','中班','15:00-23:00',['冠宇','家豪','怡君','美玲']],['n','夜班','23:00-07:00',['宗翰','小芳','建宏']]],min:{e:3,m:3,n:2}},
+ '客服2部':{groups:[['sup','主管','',['惠如']],['e','早班','07:00-15:00',['俊傑','佳蓉','柏翰','思妤']],['m','中班','15:00-23:00',['承恩','欣怡','育誠']],['n','夜班','23:00-07:00',['冠廷','品妍']]],min:{e:3,m:2,n:1}}};
+const ATT_LEAD=new Set(['阿傑','冠宇','宗翰','俊傑','承恩','冠廷']);
+const ATT_FIX={'小美|28':'事假8H','志明|30':'遲到5M','雅婷|17':'特休','家豪|20':'病假4H','怡君|12':'忘打卡','建宏|25':'特休','佳蓉|9':'事假4H','育誠|21':'病假8H','淑芬|5':'特休'};
+const ATT_GCOL={sup:['#8a5a10','#fde6cd'],e:['#15803d','#eafaf0'],m:['#1d6fe0','#eaf2fe'],n:['#7c3aed','#f2ecfe']};
+let attDept='客服1部',attY=2026,attM=11,attLock=false;
+const ATT_CELL={},ATT_MOD=new Set();
+const ATT_LOG=[
+ {t:'11/29 18:20',dept:'客服1部',nm:'小美',dt:'11/28',o:'班',n:'事假8H',op:'報備機器人',src:'群組報備'},
+ {t:'11/28 07:42',dept:'客服1部',nm:'—',dt:'12/1～12/31',o:'',n:'',op:'阿傑',src:'批量錄入',batch:12},
+ {t:'11/27 15:05',dept:'客服2部',nm:'育誠',dt:'11/21',o:'班',n:'病假8H',op:'承恩',src:'網頁'},
+ {t:'11/25 23:10',dept:'客服1部',nm:'建宏',dt:'11/25',o:'班',n:'特休',op:'報備機器人',src:'群組報備'},
+];
+function hsh(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h;}
+function attKey(nm,d){return `${attDept}|${nm}|${attY}-${attM}-${d}`;}
+function attVal(nm,d,g){
+  const k=attKey(nm,d);if(k in ATT_CELL)return ATT_CELL[k];
+  const wd=new Date(attY,attM-1,d).getDay();
+  if(g==='sup')return (wd===0||wd===6)?'休':'班';
+  if(attM===11&&ATT_FIX[nm+'|'+d])return ATT_FIX[nm+'|'+d];
+  const ppl=ATT_DEPTS[attDept].groups.find(x=>x[0]===g)[3],off=(ppl.indexOf(nm)*3+attM)%7;return ((d+off)%7<2)?'休':'班';
+}
+function attCls(v,g){if(v==='班')return g;if(v==='休')return 'off';if(v==='特休')return 'an';return 'lv';}
+function attShort(v){return v.replace('事假','事').replace('病假','病').replace('遲到','遲').replace('忘打卡','忘卡');}
+const onDuty=v=>v==='班'||/遲到|忘打卡|4H|2H|1H/.test(v);
+function renderAttSch(){
+  return `<div class="toolbar-row"><div class="tabs" style="margin:0">${Object.keys(ATT_DEPTS).map(d=>`<button class="tab ${d===attDept?'on':''}" onclick="attDept='${d}';render()">${d}</button>`).join('')}<button class="tab" onclick="toast('遠程分頁（示意）：12 小時早／晚兩班，照遠程排班表每 10 分鐘更新')">1部遠程</button><button class="tab" onclick="toast('遠程分頁（示意）：12 小時早／晚兩班，照遠程排班表每 10 分鐘更新')">2部遠程</button></div><span style="flex:1"></span>
+   <button class="btn" style="background:#2f7bf5;color:#fff;border-color:#2f7bf5" onclick="attApply('入職')">入職申報</button>
+   <button class="btn" style="background:#f59e0b;color:#fff;border-color:#f59e0b" onclick="attApply('離職')">離職申報</button>
+   <button class="btn" style="background:#16a34a;color:#fff;border-color:#16a34a" onclick="attApply('轉崗')">轉崗申報</button></div>
+  <div class="toolbar-row"><button class="btn" onclick="attMove(-1)">‹</button><b>${attY} 年 ${attM} 月</b><button class="btn" onclick="attMove(1)">›</button>
+   <div class="hintbar">點任一格就能改班；假別寫 H／M，例：事假4H、遲到5M</div><span style="flex:1"></span>
+   <button class="btn" onclick="attLock=!attLock;render();toast(attLock?'本月已鎖定，不能再改':'已解除鎖定')">${attLock?'🔓 解除鎖定':'🔒 一鍵鎖定整月'}</button></div>
+  <div id="attBody"></div>
+  <div class="legend mt"><span><i style="background:#15803d"></i>早班</span><span><i style="background:#1d6fe0"></i>中班</span><span><i style="background:#7c3aed"></i>夜班</span><span><i style="background:#e23b3b"></i>休</span><span><i style="background:#f59e0b"></i>請假／遲到</span><span><i style="background:#8b5cf6"></i>特休</span><span>藍色角標＝改過的格子</span><span>最下排紅底＝人力不足</span></div>`;
+}
+function attBodyDraw(){
+  const dep=ATT_DEPTS[attDept],nd=new Date(attY,attM,0).getDate(),td=new Date();
+  const today=(td.getFullYear()===attY&&td.getMonth()+1===attM)?td.getDate():-1;
+  const head=`<tr><th style="min-width:96px">姓名</th>${Array.from({length:nd},(_,i)=>{const d=i+1,wd=new Date(attY,attM-1,d).getDay();return `<th class="${wd===0||wd===6?'we':''} ${d===today?'today':''}">${d}<small>${'日一二三四五六'[wd]}</small></th>`;}).join('')}</tr>`;
+  $('#attBody').innerHTML=dep.groups.map(([g,gn,tm,ppl])=>{
+    const col=ATT_GCOL[g];
+    const rows=ppl.map(nm=>`<tr><td class="nm">${nm}${ATT_LEAD.has(nm)?' <span class="badge b-blue">組長</span>':''}</td>${Array.from({length:nd},(_,i)=>{const d=i+1,v=attVal(nm,d,g);return `<td class="c ${attCls(v,g)} ${ATT_MOD.has(attKey(nm,d))?'mod':''}" title="${nm} ${attM}/${d}：${v}" onclick="attEdit('${nm}',${d},'${g}')">${attShort(v)}</td>`;}).join('')}</tr>`).join('');
+    const minr=g==='sup'?'':`<tr class="minrow"><td class="nm" style="font-size:11px">最低人力 ${dep.min[g]}</td>${Array.from({length:nd},(_,i)=>{const n=ppl.filter(nm=>onDuty(attVal(nm,i+1,g))).length;return `<td class="${n<dep.min[g]?'short':''}">${n}</td>`;}).join('')}</tr>`;
+    return `<div class="card mt"><div class="grp-head"><span class="gt" style="color:${col[0]};background:${col[1]}">${gn}${tm?'（'+tm+'）':''}</span><span class="sp"></span>${['放大','編輯班表','批量休假','人員編輯'].map(b=>`<button class="btn" onclick="toast('${b}（示意）')">${b}</button>`).join('')}</div>
+      <div class="sch-wrap"><table class="sch">${head}${rows}${minr}</table></div></div>`;}).join('');
+}
+function attMove(n){attM+=n;if(attM>12){attM=1;attY++;}if(attM<1){attM=12;attY--;}render();}
+function attEdit(nm,d,g){
+  if(attLock){toast('本月已鎖定，請先解除鎖定');return;}
+  const v=attVal(nm,d,g);
+  modal(`<h3>${nm}｜${attM}/${d}</h3><p class="muted small">目前：${v}　選一個新的值：</p><div class="optgrid">${['班','休','事假8H','事假4H','病假8H','遲到5M','忘打卡','特休'].map(o=>`<button onclick="attSet('${nm}',${d},'${g}','${o}')">${o}</button>`).join('')}</div><div style="text-align:right;margin-top:12px"><button class="btn" onclick="closeModal()">取消</button></div>`);
+}
+function attSet(nm,d,g,v){
+  const old=attVal(nm,d,g),k=attKey(nm,d);ATT_CELL[k]=v;ATT_MOD.add(k);
+  ATT_LOG.unshift({t:nowStr(),dept:attDept,nm,dt:`${attM}/${d}`,o:old,n:v,op:'溫蒂',src:'網頁'});
+  closeModal();attBodyDraw();toast('已儲存，人資表與統計表會自動跟上（示意）');
+}
+function attApply(type){
+  const lab={入職:'到職日',離職:'離職生效日',轉崗:'轉崗第一天'}[type];
+  modal(`<h3>${type}申報</h3><div class="form"><span>花名</span><input class="input" id="apNm" placeholder="可一次填多人，用頓號隔開" value="${type==='入職'?'新同事A、新同事B':'志明'}">
+   <span>部門</span><select class="input">${Object.keys(ATT_DEPTS).map(d=>`<option>${d}</option>`).join('')}</select>
+   <span>班別</span><select class="input"><option>早班</option><option>中班</option><option>夜班</option></select>
+   <span>${lab}</span><input class="input" type="date" value="2026-12-07"></div>
+   <div class="small muted">生效日前都可以撤銷；生效當天系統會自動把人加進（或移出）班表。</div>
+   <div style="text-align:right;margin-top:12px"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="ATT_LOG.unshift({t:nowStr(),dept:attDept,nm:$('#apNm').value,dt:'12/7',o:'',n:'${type}申報',op:'溫蒂',src:'申報'});closeModal();toast('${type}申報已送出（示意）')">確認申報</button></div>`);
+}
+/* 員工管理 */
+let attStaffSeg='base',attStaffQ='',attStaffDept='客服1部';
+function attPeople(dept){let n=0;const out=[];ATT_DEPTS[dept].groups.forEach(([g,gn,tm,ppl])=>ppl.forEach(nm=>{n++;const h=hsh(nm);out.push({id:(dept==='客服1部'?'A':'B')+String(100+n),nm,dept,grp:gn,pos:g==='sup'?'主管':(ATT_LEAD.has(nm)?'組長':'客服'),tg:'@user'+(h%9000+1000),join:`20${19+h%6}/${1+h%12}/${1+h%27}`});}));return out;}
+function renderAttStaff(){
+  return `<div class="toolbar-row"><div class="tabs" style="margin:0">${Object.keys(ATT_DEPTS).map(d=>`<button class="tab ${d===attStaffDept?'on':''}" onclick="attStaffDept='${d}';attStaffDraw()">${d}</button>`).join('')}</div>
+   <input class="input" placeholder="搜尋 姓名／工號" oninput="attStaffQ=this.value;attStaffDraw()" style="min-width:180px"><span style="flex:1"></span>
+   <div class="seg"><button id="sgB" onclick="attStaffSeg='base';attStaffDraw()">基本資料</button><button id="sgL" onclick="attStaffSeg='leave';attStaffDraw()">假別額度</button></div>
+   <button class="btn pri" onclick="attApply('入職')">＋ 新增員工</button></div><div class="card" style="padding:0;overflow-x:auto"><table class="tb" id="attStaffT"></table></div>`;
+}
+function attStaffDraw(){
+  document.querySelectorAll('.toolbar-row .tabs .tab').forEach(b=>b.classList.toggle('on',b.textContent===attStaffDept));
+  $('#sgB').classList.toggle('on',attStaffSeg==='base');$('#sgL').classList.toggle('on',attStaffSeg==='leave');
+  const ps=attPeople(attStaffDept).filter(p=>!attStaffQ||(p.nm+p.id).includes(attStaffQ));
+  if(attStaffSeg==='base')$('#attStaffT').innerHTML=`<tr><th>工號</th><th>姓名</th><th>部門</th><th>組別</th><th>職位</th><th>TG 帳號</th><th>入職日期</th><th>操作</th></tr>`+ps.map(p=>`<tr><td>${p.id}</td><td><b>${p.nm}</b></td><td>${p.dept}</td><td>${p.grp}</td><td>${p.pos==='客服'?p.pos:`<span class="badge ${p.pos==='主管'?'b-warn':'b-blue'}">${p.pos}</span>`}</td><td class="muted">${p.tg}</td><td>${p.join}</td><td style="white-space:nowrap"><button class="btn" onclick="toast('編輯（示意）')">編輯</button> <button class="btn" onclick="attApply('轉崗')">轉崗</button> <button class="btn" onclick="attApply('離職')">離職</button></td></tr>`).join('');
+  else $('#attStaffT').innerHTML=`<tr><th>姓名</th><th>到職日</th><th>下次週年日</th><th>特休額度</th><th>已用</th><th>剩餘</th></tr>`+ps.map(p=>{const q=[7,10,14,14,15][hsh(p.nm)%5],u=hsh(p.nm+'u')%(q+1);const [y,m,d]=p.join.split('/');return `<tr><td><b>${p.nm}</b></td><td>${p.join}</td><td>${(+m>11||(+m===11&&+d>30))?2026:2027}/${m}/${d}</td><td>${q} 天</td><td>${u} 天</td><td><b style="color:${q-u<=2?'#e23b3b':'inherit'}">${q-u} 天</b></td></tr>`;}).join('');
+  if(!ps.length)$('#attStaffT').innerHTML+=`<tr><td colspan="8" class="empty">查無符合的人員</td></tr>`;
+}
+function renderAttAcc(){
+  const roles={主管:'b-warn',組長:'b-blue',客服:'b-gray'};
+  return `<details class="fold"><summary>＋ 新增帳號</summary><div class="form" style="max-width:520px"><span>中文花名</span><input class="input" id="acNm" value="新同事A"><span>初始密碼</span><input class="input" value="（系統隨機產生）" disabled><span>角色</span><select class="input"><option>客服</option><option>組長</option><option>主管</option></select><span>班別</span><select class="input"><option>早班</option><option>中班</option><option>夜班</option></select><span>部門</span><select class="input"><option>客服1部</option><option>客服2部</option></select></div><button class="btn pri" onclick="toast('已建立帳號「'+$('#acNm').value+'」，首次登入會要求改密碼（示意）')">建立帳號</button></details>
+  ${Object.keys(ATT_DEPTS).map((d,di)=>`<details class="fold mt" ${di===0?'open':''}><summary>${d}・現有帳號 ${attPeople(d).length} 個</summary><table class="tb" style="margin-top:8px"><tr><th>花名</th><th>角色</th><th>班別</th><th>密碼狀態</th><th>最近登入</th><th>操作</th></tr>
+   ${attPeople(d).map(p=>{const g=p.grp,h=hsh(p.nm);return `<tr><td><b>${p.nm}</b></td><td><span class="badge ${roles[p.pos]}">${p.pos}</span></td><td>${g==='主管'?'—':`<span class="badge" style="color:${ATT_GCOL[{早班:'e',中班:'m',夜班:'n'}[g]][0]};background:${ATT_GCOL[{早班:'e',中班:'m',夜班:'n'}[g]][1]}">${g}</span>`}</td><td>${h%5===0?'<span class="badge b-warn">⚠ 仍是初始密碼</span>':'<span class="badge b-ok">✓ 已改密</span>'}</td><td class="muted">11/${30-h%6} ${String(7+h%14).padStart(2,'0')}:${String(h%60).padStart(2,'0')}</td><td><button class="btn" onclick="toast('已重設密碼，新密碼私訊給本人（示意）')">重設密碼</button></td></tr>`;}).join('')}</table></details>`).join('')}`;
+}
+function renderAttLog(){
+  return `<div class="card"><h3>班表修改紀錄 <span class="more">在「班表」頁改格子，這裡會即時多一筆</span></h3><div style="overflow-x:auto"><table class="tb"><tr><th>時間</th><th>部門</th><th>人員</th><th>日期</th><th>修改</th><th>操作者</th><th>來源</th></tr>
+   ${ATT_LOG.map(l=>l.batch?`<tr style="background:var(--purple-soft)"><td>${l.t}</td><td>${l.dept}</td><td colspan="3"><b style="color:var(--purple)">📦 批量錄入・${l.batch} 格</b> <span class="muted">${l.dt} 排休</span></td><td>${l.op}</td><td>${l.src}</td></tr>`:`<tr><td>${l.t}</td><td>${l.dept}</td><td>${esc(l.nm)}</td><td>${l.dt}</td><td>${l.o?`<span class="muted">${l.o}</span> → `:''}<b>${l.n}</b></td><td>${l.op}</td><td><span class="badge ${l.src==='群組報備'?'b-ok':(l.src==='申報'?'b-warn':'b-blue')}">${l.src}</span></td></tr>`).join('')}</table></div></div>
+  <div class="card mt"><h3>已核准不計入</h3><table class="tb"><tr><th>人員</th><th>日期</th><th>項目</th><th>核准人</th><th>原因</th></tr><tr><td>志明</td><td>11/30</td><td>遲到5M</td><td>阿傑</td><td>颱風天交通延誤</td></tr><tr><td>佳蓉</td><td>11/18</td><td>忘打卡</td><td>俊傑</td><td>打卡機故障</td></tr></table></div>`;
+}
+/* 報備機器人 */
+function renderAttBot(){
+  return `<div class="tabs"><button class="tab on" id="ab1" onclick="attBotTab(1)">群組報備</button><button class="tab" id="ab2" onclick="attBotTab(2)">每日出勤推送</button><button class="tab" id="ab3" onclick="attBotTab(3)">報備超時提醒</button></div>
+  <div id="abA"><div class="grid g2"><div><div class="tg" id="tgG"></div></div>
+     <div class="card"><h3>試試看：點一句話送進群組</h3><p class="muted small">機器人認得的請假會自動寫進班表、只在原訊息按 👌；認不出來的會出聲提醒。</p>
+       <div class="presets" style="flex-direction:column;align-items:stretch">
+        <button class="btn" onclick="attBotSay('小美','11/30 早班 事假4H')">小美：11/30 早班 事假4H</button>
+        <button class="btn" onclick="attBotSay('志明','今天 遲到 5M')">志明：今天 遲到 5M</button>
+        <button class="btn" onclick="attBotSay('小明','11/30 請假')">小明：11/30 請假（名單裡沒有這個人）</button>
+        <button class="btn" onclick="attBotSay('小美','更新 11/30 病假8H')">小美：更新 11/30 病假8H</button></div>
+       <div style="margin-top:12px"><a href="#/attend/schedule" onclick="attDept='客服1部';attY=2026;attM=11">→ 到班表看 11/30 那一欄</a></div></div></div></div>
+  <div id="abB" style="display:none"><div class="grid g2"><div class="tg" id="tgP"></div><div class="tg" id="tgQ"></div></div></div>
+  <div id="abC" style="display:none"><div class="tg" id="tgT" style="max-width:560px"></div></div>`;
+}
+function attBotTab(n){['abA','abB','abC'].forEach((id,i)=>$('#'+id).style.display=i+1===n?'block':'none');[1,2,3].forEach(i=>$('#ab'+i).classList.toggle('on',i===n));}
+function attBotInit(){
+  $('#tgG').innerHTML='<div class="head">客服1部 報備群</div>';
+  tgAdd('tgG','11/30 早班全到齊',{me:true,nm:'阿傑'});
+  const r=document.createElement('div');r.className='react';r.textContent='👌';$('#tgG').appendChild(r);
+  $('#tgP').innerHTML='<div class="head">考勤小幫手 → 阿傑（早班組長）私訊</div>';
+  tgAdd('tgP',`11/30 客服早班(客服1部) 當日出勤
+上班：阿傑、雅婷、淑芬
+排休：志明
+事假4H：小美
+———
+以下為將發送至出勤群組的文本：
+花名：小美
+部門：客服早班(客服1部)
+日期：11/30
+假別：事假
+時數：4H
+其他出勤正常
+以上為即將發送至出勤群組文本，回「確認」即送出
+（有異常請直接補充，例：志明，遲到5M）`,{nm:'考勤小幫手'});
+  const bt=document.createElement('button');bt.className='btn pri';bt.style.alignSelf='flex-end';bt.textContent='以組長身分回覆「確認」';bt.onclick=()=>{bt.remove();tgAdd('tgP','確認',{me:true,nm:'阿傑'});tgAdd('tgP','✅ 已送出至出勤群組',{nm:'考勤小幫手'});
+    $('#tgQ').querySelector('.typing')&&$('#tgQ').querySelector('.typing').remove();
+    tgAdd('tgQ','花名：小美\n部門：客服早班(客服1部)\n日期：11/30\n假別：事假\n時數：4H\n其他出勤正常',{nm:'考勤小幫手'});toast('出勤群組收到了，請看右邊');};
+  $('#tgP').appendChild(bt);
+  $('#tgQ').innerHTML='<div class="head">出勤群組</div><div class="typing">（組長確認後，出勤文本會發到這裡）</div>';
+  $('#tgT').innerHTML='<div class="head">客服2部 報備群</div>';
+  tgAdd('tgT',`🔔 出勤報備提醒
+部門：客服2部
+班別：早班（交班時段 07:00–08:00）
+日期：11/30
+⏰ 目前已超過交班時段 1 小時，尚未收到貴部門的人員出勤狀況回報。
+請盡速提交「全到齊」或請假明細，謝謝 🙏`,{nm:'考勤小幫手'});
+  attBotTab(1);
+}
+function attBotSay(nm,txt){
+  tgAdd('tgG',txt,{me:true,nm});
+  const sv={d:attDept,y:attY,m:attM};attDept='客服1部';attY=2026;attM=11;
+  if(nm==='小明'){tgAdd('tgG','⚠️ 查無此人：小明\n請確認花名後再報一次（這筆還沒有寫進班表）',{nm:'考勤小幫手'});}
+  else if(txt.startsWith('更新')){const g='e';const old=attVal(nm,30,g);ATT_CELL[attKey(nm,30)]='病假8H';ATT_MOD.add(attKey(nm,30));ATT_LOG.unshift({t:nowStr(),dept:'客服1部',nm,dt:'11/30',o:old,n:'病假8H',op:'報備機器人',src:'群組報備'});
+    tgAdd('tgG','✅ 已更新寫入\n客服1部 小美 早班 11/30 → 病假8H',{nm:'考勤小幫手'});}
+  else{const v=nm==='志明'?'遲到5M':'事假4H';const old=attVal(nm,30,'e');ATT_CELL[attKey(nm,30)]=v;ATT_MOD.add(attKey(nm,30));ATT_LOG.unshift({t:nowStr(),dept:'客服1部',nm,dt:'11/30',o:old,n:v,op:'報備機器人',src:'群組報備'});
+    const r=document.createElement('div');r.className='react';r.textContent='👌';$('#tgG').appendChild(r);toast('已寫進班表：'+nm+' 11/30 → '+v);}
+  attDept=sv.d;attY=sv.y;attM=sv.m;
+  $('#tgG').scrollTop=1e6;
+}
+sys({id:'attend',icon:'🕐',name:'考勤排班',desc:'班表、請假報備、出勤確認與人事異動，一改就同步到人資表。',pages:[
+ {id:'schedule',name:'班表',render:renderAttSch,after:attBodyDraw},
+ {id:'staff',name:'員工管理',render:renderAttStaff,after:attStaffDraw},
+ {id:'accounts',name:'帳號管理',render:renderAttAcc},
+ {id:'log',name:'修改紀錄',render:renderAttLog},
+ {id:'bot',name:'報備機器人',render:renderAttBot,after:attBotInit},
+]});
+
+/* ===================================================================
+   新人培訓
+=================================================================== */
+const TR_CH=[
+ {t:'第一章　基本功',ls:[{id:1,t:'認識客服後台',k:'閱讀'},{id:2,t:'常用開場與結尾',k:'閱讀'},{id:3,t:'基本功小測驗',k:'測驗'}]},
+ {t:'第二章　常見問題',ls:[{id:4,t:'儲值未到帳怎麼處理',k:'閱讀'},{id:5,t:'退款流程小測驗',k:'測驗'},{id:6,t:'情境：用戶很生氣',k:'情境'}]},
+ {t:'第三章　進階處理',ls:[{id:7,t:'什麼時候要報單',k:'閱讀'},{id:8,t:'結業測驗',k:'測驗'}]},
+];
+const TR_ALL=TR_CH.flatMap(c=>c.ls);
+const TR_TEXT={
+ 4:['用戶說「錢扣了但沒到帳」時，先別急著道歉或承諾退款，第一步是確認訂單。',
+    '請用戶提供付款時間、金額和付款方式，有付款截圖更好。',
+    '到後台用訂單編號查詢：狀態是「已付款」就幫用戶補單；「付款中」請用戶 10 分鐘後再確認。',
+    '查不到、或狀態看起來不對，就用機器人報單給負責同事，並告訴用戶大概多久會有回覆。'],
+ 7:['遇到自己處理不了的問題（扣款異常、帳號被盜、影片大量打不開），就要報單。',
+    '報單時把產品、用戶ID、問題寫清楚，有截圖就附上，負責同事才找得到人。'],
+ 1:['客服後台分成三塊：會話列表、用戶資料、訂單查詢。','新會話進來時，左邊會亮紅點，記得先看用戶的歷史紀錄再回覆。'],
+ 2:['開場：「您好，我是客服小幫手，很高興為您服務。」','結尾：「還有其他可以幫您的嗎？祝您有美好的一天。」'],
+};
+const TR_QUIZ={
+ 3:[{q:'新會話進來時，應該先做什麼？',o:['直接回覆「您好」','先看用戶的歷史紀錄','轉給組長'],a:1,e:'先看歷史紀錄，才知道用戶之前遇過什麼問題。'}],
+ 5:[{q:'用戶說「付了錢但沒開通」，第一步應該先做什麼？',o:['直接幫用戶退款','先請用戶提供訂單資訊，查付款紀錄','請用戶重新下載 App'],a:1,e:'先確認訂單狀態，才知道是要補單還是要退款。'},
+    {q:'後台顯示訂單「付款中」，該怎麼回覆用戶？',o:['請用戶 10 分鐘後再確認','直接報單給負責同事','告訴用戶付款失敗'],a:0,e:'「付款中」通常是金流還在處理，先請用戶稍等一下。'}],
+ 8:[{q:'下面哪一種情況需要報單？',o:['用戶問營業時間','同一筆訂單重複扣款','用戶想改暱稱'],a:1,e:'扣款異常自己處理不了，要報單給負責同事。'}],
+};
+const TR_SCN={6:{c:'我已經等三天了！你們到底有沒有在處理？',o:[['系統顯示還在處理中，請您再耐心等候。',false,'沒有回應用戶的情緒，也沒有給具體的時間，用戶會更生氣。'],['讓您等這麼久真的很抱歉，我馬上幫您催進度，今天下班前一定回覆您。',true,'先接住情緒、再給具體行動和時間，用戶比較能安心。']]}};
+let trDone=new Set([1,2,3]),trCur=4,trView=4,trPara=1,trQi=0,trWrong=0,trNote='第 4 關：先查訂單，再決定補單或報單。';
+const TR_HIST=[];
+function trIcon(l){return trDone.has(l.id)?'✓':(l.id===trCur?l.id:'🔒');}
+function renderTrMine(){
+  return `<div class="tr"><div class="trbar" id="trBar"><i></i></div><div class="trgrid">
+    <div class="card" id="trMap"></div><div class="card" id="trMain" style="min-height:340px"></div>
+    <div class="card"><h3>📝 我的備註</h3><textarea class="input" style="width:100%;height:120px" oninput="trNote=this.value">${esc(trNote)}</textarea>
+      <button class="btn tp" style="margin-top:8px" onclick="toast('備註已儲存')">儲存</button><div class="small muted" style="margin-top:10px">讀教材時可以畫重點、加備註，複習時會一起出現。</div></div>
+  </div></div>`;
+}
+function trDraw(){
+  const pct=Math.round(trDone.size/TR_ALL.length*100);
+  $('#trBar').firstChild.style.width=pct+'%';
+  const badges=TR_CH.filter(c=>c.ls.every(l=>trDone.has(l.id))).length;
+  $('#trMap').innerHTML=`<h3>課程地圖</h3><div class="trstats"><span>必修 ${trDone.size}/${TR_ALL.length} · ${pct}%</span><span>🔥 連續 4 天</span><span>🏅 章節徽章 ${badges}/${TR_CH.length}</span><span>📒 錯題本 ${trWrong}</span></div>`+
+   TR_CH.map(c=>{const n=c.ls.filter(l=>trDone.has(l.id)).length;return `<div class="trch"><div class="ct"><span>${c.t}</span><span class="muted small">${n}/${c.ls.length}</span></div><div class="cb"><i style="width:${n/c.ls.length*100}%"></i></div>
+     ${c.ls.map(l=>`<div class="tli ${trDone.has(l.id)?'done':''} ${l.id===trView?'cur':''} ${!trDone.has(l.id)&&l.id!==trCur?'lock':''}" onclick="trOpen(${l.id})"><span class="ci">${trIcon(l)}</span>${l.t}<span class="k">${l.k}</span></div>`).join('')}</div>`;}).join('');
+  const l=TR_ALL.find(x=>x.id===trView),m=$('#trMain');
+  const head=`<div class="muted small">第 ${l.id}/${TR_ALL.length} 關・${l.k}</div><h2 style="margin:2px 0 14px;font-size:18px">${l.t}</h2>`;
+  if(trDone.has(l.id)&&l.id!==trCur){m.innerHTML=head+`<div class="badge b-ok">✓ 已完成</div><p class="trp" style="margin-top:12px">${(TR_TEXT[l.id]||['這一關已經完成，可以隨時回來複習。']).join('<br>')}</p>`;return;}
+  if(l.k==='閱讀'){const ps=TR_TEXT[l.id];m.innerHTML=head+ps.slice(0,trPara).map(p=>`<p class="trp">${esc(p)}</p>`).join('')+(trPara<ps.length?`<button class="btn" onclick="trPara++;trDraw()">繼續閱讀 ↓（${trPara}/${ps.length}）</button>`:`<button class="btn tp" onclick="trPass()">✓ 我已讀完成</button>`);}
+  if(l.k==='測驗'){const qs=TR_QUIZ[l.id],q=qs[trQi];m.innerHTML=head+`<div class="muted small">測驗 第 ${trQi+1}/${qs.length} 題（答錯可以重答）</div><p class="trp" style="font-weight:600">${q.q}</p>${q.o.map((o,i)=>`<button class="opt" onclick="trAns(this,${i})">${'ABC'[i]}. ${o}</button>`).join('')}<div id="trExp"></div>`;}
+  if(l.k==='情境'){const s=TR_SCN[l.id];m.innerHTML=head+`<div class="scn"><div class="say">👤 客戶：${s.c}</div><div class="muted small" style="align-self:flex-end">🎧 你會怎麼回？</div>${s.o.map((o,i)=>`<button class="opt" style="margin:0" onclick="trScn(${i})">${o[0]}</button>`).join('')}</div><div id="trExp"></div>`;}
+}
+function trOpen(id){if(!trDone.has(id)&&id!==trCur){toast('🔒 先完成前面的關卡才能開');return;}trView=id;trPara=1;trQi=0;trDraw();}
+function trPass(){trDone.add(trCur);const nx=TR_ALL.find(x=>!trDone.has(x.id));toast(nx?'🎉 過關！解鎖下一關：'+nx.t:'🎓 全部完成，可以領結業證書了！');if(nx){trCur=nx.id;trView=nx.id;}trPara=1;trQi=0;trDraw();}
+function trAns(btn,i){const q=TR_QUIZ[trView][trQi];
+  if(i===q.a){btn.classList.add('ok');$('#trExp').innerHTML=`<div class="explain" style="background:#ecfdf3;border-color:#9fd8b4;color:#14532d">✅ 答對了！${q.e}</div>`;
+    setTimeout(()=>{if(trQi<TR_QUIZ[trView].length-1){trQi++;trDraw();}else trPass();},900);}
+  else{btn.classList.remove('no');void btn.offsetWidth;btn.classList.add('no');trWrong++;$('#trExp').innerHTML=`<div class="explain">💡 還不對，再想想：${q.e}</div>`;$('#trMap').querySelector('.trstats').lastChild.textContent='📒 錯題本 '+trWrong;}}
+function trScn(i){const o=TR_SCN[trView].o[i];
+  $('#trExp').innerHTML=o[1]?`<div class="explain" style="background:#ecfdf3;border-color:#9fd8b4;color:#14532d">✅ 處理得當：${o[2]}</div>`:`<div class="explain">⚠️ 這樣處理會出問題：${o[2]}</div>`;
+  if(o[1])setTimeout(trPass,1200);}
+/* 進度總覽 */
+let trDept='全部';
+const TR_PPL=[['小安','客服1部','在訓',5,'退款流程小測驗',30,4,'11/17'],['阿哲','客服1部','在訓',3,'儲值未到帳怎麼處理',6,1,'11/24'],['佳琪','客服2部','超時',2,'常用開場與結尾',72,2,'11/10'],['子晴','客服2部','在訓',6,'什麼時候要報單',3,0,'11/18'],['柏宇','客服1部','已結業',8,'—',0,3,'10/27'],['宜蓁','客服2部','待開訓',0,'—',0,0,'12/07']];
+function renderTrProg(){
+  const st={在訓:'b-blue',已結業:'b-ok',待開訓:'b-gray',超時:'b-bad'};
+  const ps=TR_PPL.filter(p=>trDept==='全部'||p[1]===trDept);
+  return `<div class="tr"><div class="grid g4">${[['在訓中',TR_PPL.filter(p=>p[2]==='在訓').length,''],['待開訓',TR_PPL.filter(p=>p[2]==='待開訓').length,''],['已結業',TR_PPL.filter(p=>p[2]==='已結業').length,''],['超時未完成',TR_PPL.filter(p=>p[2]==='超時').length,'color:#B42318']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="n" style="${k[2]}">${k[1]}</div></div>`).join('')}</div>
+  <div class="toolbar-row mt"><div class="tabs" style="margin:0">${['全部','客服1部','客服2部'].map(d=>`<button class="tab ${d===trDept?'on':''}" style="${d===trDept?'background:var(--tp);border-color:var(--tp)':''}" onclick="trDept='${d}';render()">${d}</button>`).join('')}</div><span style="flex:1"></span><button class="btn tp" onclick="trAddNew()">＋ 登記新人</button></div>
+  <div class="card" style="padding:0;overflow-x:auto"><table class="tb"><tr><th>姓名</th><th>部門</th><th>狀態</th><th>進度</th><th>目前關卡</th><th>停留</th><th>測驗答錯</th><th>入職日</th></tr>
+   ${ps.map(p=>`<tr><td><span class="avsq">${p[0][0]}</span>${p[0]}</td><td>${p[1]}</td><td><span class="badge ${st[p[2]]}">${p[2]}</span></td><td>${p[3]}/8<span class="minibar"><i style="width:${p[3]/8*100}%"></i></span></td><td>${p[4]}</td><td style="${p[5]>=24?'color:#B42318;font-weight:700':''}">${p[5]?p[5]+' 小時':'—'}</td><td>${p[6]}</td><td>${p[7]}</td></tr>`).join('')}</table></div>
+  <div class="grid g3 mt">
+   <div class="card"><h3>錯題排行</h3>${[['付款中該怎麼回覆',7],['新會話先做什麼',5],['哪種情況要報單',3]].map((q,i)=>`<div class="rankrow"><span class="badge b-bad">${i+1}</span>${q[0]}<b>${q[1]} 次</b></div>`).join('')}</div>
+   <div class="card"><h3>章節掌握度</h3>${[['基本功',92],['常見問題',74],['進階處理',58]].map(c=>`<div class="fbar"><span>${c[0]}</span><span class="tr2"><i style="width:${c[1]}%;background:var(--tp)"></i></span><b>${c[1]}%</b></div>`).join('')}</div>
+   <div class="card"><h3>卡關最久</h3>${[['佳琪','常用開場與結尾','72 小時'],['小安','退款流程小測驗','30 小時']].map(c=>`<div class="rankrow"><span class="avsq">${c[0][0]}</span>${c[0]}<span class="muted small">${c[1]}</span><b style="color:#B42318">${c[2]}</b></div>`).join('')}</div>
+  </div></div>`;
+}
+function trAddNew(){modal(`<h3>登記新人</h3><div class="form"><span>花名</span><input class="input" id="tnNm" value="新同事A"><span>部門</span><select class="input" id="tnDp"><option>客服1部</option><option>客服2部</option></select><span>開訓日</span><input class="input" type="date" value="2026-12-07"></div><div style="text-align:right"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="TR_PPL.push([$('#tnNm').value,$('#tnDp').value,'待開訓',0,'—',0,0,'12/07']);closeModal();render();toast('已登記，開訓當天機器人會私訊新人')">登記</button></div>`);}
+/* 教材預覽與修改 */
+function renderTrEdit(){
+  return `<div class="tr"><div class="toolbar-row"><b>第二章・儲值未到帳怎麼處理</b><span class="muted small">滑鼠移到段落上，右邊會出現「✏ 修改這段」</span><span style="flex:1"></span><button class="btn" onclick="trHist()">🕘 歷史版本（${TR_HIST.length}）</button><button class="btn" onclick="toast('編輯測驗題（示意）')">✏ 編輯測驗題</button></div>
+   <div class="card">${TR_TEXT[4].map((p,i)=>`<div class="para-ed">${esc(p)}<button class="btn tp edbtn" onclick="trEdPara(${i})">✏ 修改這段</button></div>`).join('')}</div>
+   <div class="small muted mt">培訓老師自己就能改教材：存檔時系統會先體檢，沒問題就當場生效，改壞了可以從歷史版本一鍵還原。</div></div>`;
+}
+function trEdPara(i){
+  modal(`<h3>修改第 ${i+1} 段</h3><div class="grid g2" style="gap:10px"><div><div class="small muted">原文</div><textarea class="input" id="edTx" style="width:100%;height:130px" oninput="$('#edPv').textContent=this.value">${esc(TR_TEXT[4][i])}</textarea></div><div><div class="small muted">預覽</div><div id="edPv" class="card" style="height:130px;overflow:auto">${esc(TR_TEXT[4][i])}</div></div></div>
+   <div class="form" style="grid-template-columns:70px 1fr"><span>改動說明</span><input class="input" id="edNote" value="補充付款方式的說明"></div><div id="edErr"></div>
+   <div style="text-align:right"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="trEdSave(${i})">儲存並生效</button></div>`);
+  $('#modal').style.width='min(640px,94vw)';
+}
+function trEdSave(i){const v=$('#edTx').value.trim();
+  if(!v){$('#edErr').innerHTML='<div class="explain" style="margin-bottom:10px">⚠️ 體檢沒過：段落不能是空的。</div>';return;}
+  TR_HIST.unshift({t:nowStr(),i,old:TR_TEXT[4][i],note:$('#edNote').value});TR_TEXT[4][i]=v;$('#modal').style.width='';closeModal();render();toast('✅ 體檢通過，已生效');}
+function trHist(){
+  modal(`<h3>🕘 歷史版本</h3>${TR_HIST.length?TR_HIST.map((h,k)=>`<div class="card" style="margin-bottom:8px"><div class="small muted">${h.t}・第 ${h.i+1} 段・${esc(h.note)}</div><div style="margin:4px 0">改之前：${esc(h.old)}</div><button class="btn" onclick="TR_TEXT[4][${h.i}]=TR_HIST[${k}].old;TR_HIST.splice(${k},1);closeModal();render();toast('已還原')">還原成這一版</button></div>`).join(''):'<div class="empty">還沒有修改紀錄。先改一段試試看。</div>'}<div style="text-align:right"><button class="btn" onclick="closeModal()">關閉</button></div>`);}
+/* 培訓機器人 */
+let trbP=0,trbQ=0;
+function renderTrBot(){return `<div class="tr"><div class="grid g2"><div class="tg" id="tgTr"></div>
+  <div><div class="card"><h3>機器人也會主動提醒 <span class="badge b-warn">試運行中</span></h3><div class="tg" style="min-height:0" id="tgTr2"></div></div>
+  <button class="btn mt" onclick="trBotInit()">↺ 重新開始</button></div></div></div>`;}
+function trBotInit(){trbP=0;trbQ=0;$('#tgTr').innerHTML='<div class="head">新人培訓小幫手</div>';trBotRead();
+  $('#tgTr2').innerHTML='';tgAdd('tgTr2','⏰ 培訓提醒\n今天還沒上課喔！第 4 關還剩 3 段，大約 5 分鐘就能完成 💪',{nm:'新人培訓小幫手'});tgAdd('tgTr2','🔴 培訓超時\n新人 佳琪 已在第 2 關停留 72 小時，請組長協助關心',{nm:'新人培訓小幫手'});}
+function trBotDis(){document.querySelectorAll('#tgTr .ik button').forEach(b=>b.disabled=true);}
+function trBotRead(){const ps=TR_TEXT[4];trBotDis();
+  if(trbP<ps.length){const last=trbP===ps.length-1;tgAdd('tgTr',(trbP===0?'📖 第4/8關 ｜ 儲值未到帳怎麼處理\n\n':'')+ps[trbP],{nm:'新人培訓小幫手',btns:last?'<button onclick="trbP++;trBotRead()">✅ 我讀完了，過關</button>':`<button onclick="trbP++;trBotRead()">繼續閱讀 ▷（${trbP+1}/${ps.length}）</button>`});}
+  else{tgAdd('tgTr','🎉 第 4 關完成！',{nm:'新人培訓小幫手'});trBotQuiz();}
+  $('#tgTr').scrollTop=1e6;}
+function trBotQuiz(){const qs=TR_QUIZ[5];trBotDis();
+  if(trbQ<qs.length){const q=qs[trbQ];tgAdd('tgTr',`📝 第5/8關 ｜ 退款流程小測驗（${trbQ+1}/${qs.length}）\n\n👤 客戶：${trbQ===0?'我付了錢，可是會員沒有開通！':'訂單顯示付款中，是不是失敗了？'}\n🎧 客服：${q.q}\n\n${q.o.map((o,i)=>'ABC'[i]+'. '+o).join('\n')}`,{nm:'新人培訓小幫手',btns:q.o.map((o,i)=>`<button onclick="trBotAns(${i},this)">${'ABC'[i]}</button>`).join('')});}
+  else tgAdd('tgTr','✅ 第 5 關完成！\n📊 我的培訓進度：5/8\n下一關：情境：用戶很生氣',{nm:'新人培訓小幫手'});}
+function trBotAns(i,btn){const q=TR_QUIZ[5][trbQ];tgAdd('tgTr','ABC'[i],{me:true});
+  if(i===q.a){tgAdd('tgTr','✅ 答對了！',{nm:'新人培訓小幫手'});trbQ++;trBotQuiz();}else{tgAdd('tgTr','❌ 還不對。💡'+q.e+'\n再選一次看看',{nm:'新人培訓小幫手'});}
+  $('#tgTr').scrollTop=1e6;}
+sys({id:'training',icon:'🎓',name:'新人培訓',desc:'新人在網頁或機器人上一關一關學，培訓老師可以自己改教材。（試運行中）',pages:[
+ {id:'mine',name:'我的培訓',render:renderTrMine,after:trDraw},
+ {id:'progress',name:'進度總覽',render:renderTrProg},
+ {id:'edit',name:'教材預覽與修改',render:renderTrEdit},
+ {id:'bot',name:'培訓機器人',render:renderTrBot,after:trBotInit},
+]});
+
+/* ===================================================================
+   競聘・績效
+=================================================================== */
+const JP_COL=['#3f72e6','#0f9d6b','#e0992b','#8b5cf6','#dd4d4d','#14b8a6'];
+const cav=(n,i)=>`<span class="cav" style="background:${JP_COL[(i!=null?i:hsh(n))%JP_COL.length]}">${n[0]}</span>`;
+const JP_FACETS=['專業度','工作態度','配合度','協同度','響應速度','工單品質'];
+const JP_WEEK=[['小美',[5,5,4,5,4,5],'主動幫新人整理常見問題清單',true],['雅婷',[4,4,4,4,4,4],'本週穩定，客訴回覆準確',false],['志明',[3,4,3,3,2,3],'響應偏慢，有兩次超過 10 分鐘才回',false],['淑芬',[4,5,5,4,4,4],'夜間支援中班，配合度高',false],['家豪',[4,4,3,4,4,3],'工單備註可以再完整一點',false],['怡君',[5,4,4,5,5,4],'處理儲值問題又快又準',true]];
+const avg=a=>(a.reduce((x,y)=>x+y,0)/a.length);
+function renderJpHome(){
+  return `<div class="jp"><div class="grid g5">${[['參評人數','42','本月'],['平均綜合分','4.1','／5'],['本週已評','36/42','還差 6 位'],['需關注','3','HRBP 追蹤中'],['競聘活動','1 場','進行中']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="n">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('')}</div>
+   <div class="card mt"><h3>🏅 本月綜合榜 <span class="more">每月 1 日自動更新</span></h3><div class="grid g4">
+    ${[['Top 10%','#fff4d6','#8a6a10',[['小美',96.5],['怡君',95.2],['佳蓉',94.8]]],['Top 20%','#e8f0fe','#1d4ed8',[['淑芬',92.1],['雅婷',91.4],['承恩',90.6]]],['Top 30%','#e5f7ee','#13824f',[['家豪',88.9],['欣怡',88.2],['柏翰',87.5]]]].map(c=>`<div class="rankcol"><h4 style="background:${c[1]};color:${c[2]}">${c[0]}</h4>${c[3].map((p,i)=>`<div class="rankrow">${cav(p[0])}${p[0]}<b>${p[1]}</b></div>`).join('')}</div>`).join('')}
+    <div class="rankcol"><h4 style="background:var(--jps);color:var(--jp)">🙋 我的評分</h4><div class="rankrow">本月綜合<b class="score">4.6/5</b></div><div class="rankrow">排名<b>第 4 名</b></div><div class="rankrow">本週點評<b>已收到 2 則</b></div></div>
+   </div></div></div>`;
+}
+function renderJpWeekly(){
+  return `<div class="jp"><div class="tabs">${['我收到的點評','本週評分','盤點名單','HRBP 匯總'].map((t,i)=>`<button class="tab ${i===1?'on':''}" onclick="${i===3?"go('jingpin','hrbp')":"toast('切換分頁（示意）')"}">${t}</button>`).join('')}</div>
+  <div class="card" style="overflow-x:auto"><h3>本週評分（11/24～11/30）<span class="more" id="jpSaved">每次修改都會自動儲存</span></h3>
+  <table class="tb"><tr><th>組員</th>${JP_FACETS.map(f=>`<th>${f}</th>`).join('')}<th>綜合分</th><th style="min-width:220px">當週表現（一句話）</th><th>⭐ 推薦</th><th></th></tr>
+  ${JP_WEEK.map((w,r)=>`<tr><td style="white-space:nowrap">${cav(w[0])} ${w[0]}</td>${w[1].map((v,c)=>`<td><select class="input facet" onchange="jpScore(${r},${c},this.value)">${[1,2,3,4,5].map(n=>`<option ${n===v?'selected':''}>${n}</option>`).join('')}</select></td>`).join('')}
+    <td class="score" id="jpAvg${r}">${avg(w[1]).toFixed(1)}/5</td><td><input class="input" style="width:100%" value="${esc(w[2])}" oninput="jpSaved()"></td><td style="text-align:center"><input type="checkbox" ${w[3]?'checked':''} onchange="jpSaved()"></td><td><button class="btn pri" onclick="toast('已提交 ${w[0]} 的本週評分')">提交</button></td></tr>`).join('')}</table>
+  <div class="small muted" style="margin-top:8px">分數低於 3、連續兩週下滑、或單項 2 分以下，會自動進到 HRBP 的需關注名單。</div></div></div>`;
+}
+function jpScore(r,c,v){JP_WEEK[r][1][c]=+v;$('#jpAvg'+r).textContent=avg(JP_WEEK[r][1]).toFixed(1)+'/5';jpSaved();}
+function jpSaved(){const d=new Date();$('#jpSaved').textContent='✓ 已自動儲存 '+d.toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'});}
+const JP_HR=[{n:'小美',sec:1,s:4.7,tr:[4.3,4.4,4.5,4.6,4.6,4.7],f:[5,5,4,5,4,5],tags:['⭐ 連續兩週推薦'],st:'持續觀察'},{n:'怡君',sec:1,s:4.5,tr:[4.2,4.3,4.4,4.4,4.5,4.5],f:[5,4,4,5,5,4],tags:[],st:'持續觀察'},
+ {n:'志明',sec:2,s:3.0,tr:[3.8,3.7,3.5,3.4,3.2,3.0],f:[3,4,3,3,2,3],tags:['📉 分數下滑','⚠ 響應速度 2 分'],st:'約談中'},{n:'品妍',sec:2,s:2.8,tr:[3.0,3.1,2.9,2.9,2.8,2.8],f:[3,3,3,3,2,3],tags:['👀 HRBP 主動關注'],st:'待約談'},{n:'育誠',sec:3,s:1.9,tr:[3.2,2.8,2.5,2.3,2.0,1.9],f:[2,2,2,2,1,2],tags:['📉 分數下滑','⚠ 響應速度 1 分'],st:'改善計畫'}];
+let jpSel='志明';
+function renderJpHr(){
+  const secs=[[1,'① 重點優秀（≥4.5）'],[2,'② 重點需改善（2～3）'],[3,'③ 重點風險（<2）'],[4,'④ 待追蹤']];
+  const p=JP_HR.find(x=>x.n===jpSel);const bad=p.s<3;
+  return `<div class="jp"><div class="grid" style="grid-template-columns:280px 1fr">
+   <div class="card">${secs.map(s=>{const l=JP_HR.filter(x=>x.sec===s[0]);return `<details class="hrsec" open><summary>${s[1]}　<span class="muted small">${l.length} 人</span></summary>${l.length?l.map(x=>`<div class="person ${x.n===jpSel?'on':''}" onclick="jpSel='${x.n}';render()">${cav(x.n)}<b>${x.n}</b><span class="badge" style="background:${x.s>=4.5?'#e5f7ee':'#fde9e4'};color:${x.s>=4.5?'#0f9d6b':'#c0392b'}">${x.s.toFixed(1)}</span><span class="badge b-purple" style="margin-left:auto">${x.st}</span></div>`).join(''):'<div class="muted small" style="padding:4px 8px">目前沒有</div>'}</details>`;}).join('')}</div>
+   <div class="card"><div style="display:flex;align-items:center;gap:10px">${cav(p.n)}<h2 style="margin:0;font-size:18px">${p.n}</h2><span class="badge" style="background:${bad?'#fde9e4':'#e5f7ee'};color:${bad?'#c0392b':'#0f9d6b'}">${bad?(p.s<2?'風險':'需改善'):'優秀'}</span><span class="badge b-purple">${p.st}</span><span style="flex:1"></span><button class="btn" onclick="toast('已匯出 PDF（示意）')">📄 匯出 PDF</button></div>
+    <div style="margin:8px 0">${p.tags.map(t=>`<span class="gtag">${t}</span>`).join('')}</div>
+    <div class="grid g2"><div><b class="small">近 6 週綜合分</b>${line(p.tr,['W43','W44','W45','W46','W47','W48'],bad?'#dd4d4d':'#0f9d6b',360,110)}</div>
+     <div><b class="small">本週六個面向</b>${JP_FACETS.map((f,i)=>`<div class="fbar"><span>${f}</span><span class="tr2"><i style="width:${p.f[i]*20}%;background:${p.f[i]<=2?'#dd4d4d':(p.f[i]>=5?'#0f9d6b':'#6d5ef0')}"></i></span><b>${p.f[i]}</b></div>`).join('')}</div></div>
+    <div class="grid g3 mt">${[['① 評分與事實說明',bad?'響應速度連兩週 2 分以下，組長紀錄有兩次超過 10 分鐘才回覆。':'本週穩定，主動協助新人。'],['② 紀錄與後續動作',bad?'12/2 由組長與 HRBP 一起約談，了解是否排班或工具問題。':'列入下月培訓小講師候選。'],['③ 追蹤與結案',bad?'兩週後複評，分數回到 3.5 以上即結案。':'持續觀察。']].map(b=>`<div><b class="small">${b[0]}</b><textarea class="input" style="width:100%;height:84px;margin-top:4px">${b[1]}</textarea></div>`).join('')}</div>
+    <div style="text-align:right;margin-top:8px"><button class="btn pri" onclick="toast('已登記本週盤點')">儲存登記</button></div></div>
+  </div></div>`;
+}
+const JP_POS=[['客服1部 早班組長','阿傑','12/31',4,['小美','淑芬','雅婷','志明'],2],['客服1部 夜班組長','宗翰','12/31',1,['小芳'],2],['客服2部 中班副組長','（新設）','—',3,['欣怡','育誠','佳蓉'],2]];
+function renderJpComp(){
+  return `<div class="jp"><div class="tabs">${['競聘管理','結案活動','報名史查詢','修改紀錄'].map((t,i)=>`<button class="tab ${i===0?'on':''}" onclick="toast('切換分頁（示意）')">${t}</button>`).join('')}</div>
+   <div class="card" style="padding:0;overflow:hidden"><div class="jphead"><h2>2026 年 12 月・組長競聘</h2><span class="badge" style="background:#d7f5e6;color:#0f7a52">進行中</span><span style="flex:1"></span><button class="btn" style="background:#c8632a;border-color:#c8632a;color:#fff" onclick="jpApply()">我要報名</button></div>
+    <div class="grid g4" style="padding:14px">${[['開放職位','3 個'],['已報名',JP_POS.reduce((a,p)=>a+p[3],0)+' 人'],['收件截止','12/10'],['剩餘','10 天']].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="n">${k[1]}</div></div>`).join('')}</div>
+    <div style="padding:0 14px 14px;overflow-x:auto"><table class="tb"><tr><th>競聘職位</th><th>現任</th><th>任期到期</th><th>已收件</th><th>收件人</th><th>最低</th><th>狀態</th></tr>
+     ${JP_POS.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4].join('、')}</td><td>${p[5]}</td><td><span class="badge ${p[3]>=p[5]?'b-ok':'b-warn'}">${p[3]>=p[5]?'達標':'未達標'}</span></td></tr>`).join('')}</table>
+     <div class="small muted" style="margin-top:8px">換屆結果到期後，會自動寫進考勤系統的職級和機器人權限，不用再手動改。</div></div></div></div>`;
+}
+function jpApply(){modal(`<h3>報名競聘</h3><div class="form"><span>報名職位</span><select class="input" id="jpPos">${JP_POS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')}</select><span>花名</span><input class="input" id="jpNm" value="冠宇"><span>報名理由</span><textarea class="input" style="height:70px">想帶夜班同事一起把報備準時率拉上來。</textarea></div><div style="text-align:right"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="const p=JP_POS[$('#jpPos').value];p[3]++;p[4].push($('#jpNm').value);closeModal();render();toast('報名成功！')">送出報名</button></div>`);}
+const JP_WF=[['客訴回覆範本產生器',3,'已審核',4.8,'小美','客服1部'],['儲值問題快速查單',2,'已審核',4.5,'怡君','客服2部'],['夜班交接清單整理',1,'待審核',0,'宗翰','客服1部'],['常見問題翻譯小幫手',4,'已審核',4.2,'佳蓉','客服2部'],['每日報表一鍵整理',1,'待審核',0,'阿傑','客服1部'],['用戶情緒判斷提示',2,'已審核',4.6,'淑芬','客服1部']];
+let jpWfTab='all';
+function renderJpWf(){
+  const ls=JP_WF.filter(w=>jpWfTab==='all'||w[4]==='小美');
+  return `<div class="jp"><div class="toolbar-row"><div class="tabs" style="margin:0"><button class="tab ${jpWfTab==='mine'?'on':''}" onclick="jpWfTab='mine';render()">我的工作流</button><button class="tab ${jpWfTab==='all'?'on':''}" onclick="jpWfTab='all';render()">全員視圖</button></div><span style="flex:1"></span><button class="btn pri" onclick="jpWfAdd()">＋ 登記工作流</button></div>
+   <div class="grid g3">${ls.map((w,i)=>`<div class="card wfcard"><div class="shot" onclick="jpPlay('${w[0]}')">▶</div><div style="display:flex;align-items:center;gap:6px"><b>${w[0]}</b><span class="badge b-gray">v${w[1]}</span></div>
+     <div style="display:flex;align-items:center;gap:6px">${cav(w[4])}<span class="small">${w[4]}・${w[5]}</span><span style="flex:1"></span><span class="badge ${w[2]==='已審核'?'b-ok':'b-warn'}">${w[2]}</span></div>
+     <div class="stars">${w[3]?'★'.repeat(Math.round(w[3]))+'☆'.repeat(5-Math.round(w[3]))+` <span class="small muted">${w[3]}</span>`:'<span class="small muted">尚未評分</span>'}</div>
+     <button class="btn" onclick="jpPlay('${w[0]}')">▶ 播放錄屏</button></div>`).join('')}</div>
+   <div class="small muted mt">同事可以登記自己用 AI 做的小工具（附錄屏），主管審核評分，每月評選一次；得過獎的會退出下一屆候選，讓榜單真的換人。</div></div>`;
+}
+function jpPlay(n){modal(`<h3>▶ ${n}</h3><div style="height:220px;border-radius:10px;background:#111827;color:#9ca3af;display:grid;place-items:center">錄屏播放器（示意）</div><div style="text-align:right;margin-top:10px"><button class="btn" onclick="closeModal()">關閉</button></div>`);}
+function jpWfAdd(){modal(`<h3>登記工作流</h3><div class="form"><span>名稱</span><input class="input" id="wfNm" value="退款話術小抄"><span>簡介</span><textarea class="input" style="height:60px">把常見退款情境整理成可以直接複製的回覆。</textarea><span>錄屏</span><input class="input" value="（上傳錄屏檔，示意）" disabled></div><div style="text-align:right"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="JP_WF.unshift([$('#wfNm').value,1,'待審核',0,'小美','客服1部']);jpWfTab='mine';closeModal();render();toast('已登記，等主管審核')">送出</button></div>`);}
+function renderJpRank(){
+  const rows=[['小美','組員','客服1部',96.5,'S','全勤','獲獎 #1',3000],['怡君','組員','客服2部',95.2,'S','全勤','獲獎 #2',2000],['佳蓉','副組長','客服2部',94.8,'S','遲到 1 次','獲獎 #3',1500],['淑芬','組員','客服1部',92.1,'S','全勤','—',0],['承恩','組長','客服2部',90.6,'S','全勤','—',0],['家豪','組員','客服1部',88.9,'A','病假 1 天','—',0],['志明','組員','客服1部',71.3,'C','曠職 1 次','停發・考勤',0]];
+  const rc={組員:'#3f72e6',副組長:'#0f9d6b',組長:'#e0992b'},gc={S:'b-ok',A:'b-blue',B:'b-warn',C:'b-bad'};const tot=rows.reduce((a,r)=>a+r[7],0);
+  return `<div class="jp"><div class="toolbar-row"><b>2026 年 11 月・月度績效排行</b><span style="flex:1"></span><button class="btn" onclick="toast('已匯出（示意）')">⬇ 匯出</button><button class="btn pri" onclick="toast('📢 已發布到主頁')">📢 發布到主頁</button></div>
+   <div class="card" style="padding:0;overflow-x:auto"><table class="tb"><tr><th>名次</th><th>姓名</th><th>角色</th><th>部門</th><th>綜合得分</th><th>檔位</th><th>考勤</th><th>獎金資格</th><th>獎金</th><th>占比</th></tr>
+   ${rows.map((r,i)=>`<tr><td><b>${i+1}</b></td><td style="white-space:nowrap">${cav(r[0])} ${r[0]}</td><td><span class="badge" style="color:${rc[r[1]]};background:${rc[r[1]]}1f">${r[1]}</span></td><td>${r[2]}</td><td><b>${r[3]}</b></td><td><span class="badge ${gc[r[4]]}">${r[4]}</span></td><td>${r[5]}</td><td><span class="badge ${r[6].startsWith('獲獎')?'b-ok':(r[6].startsWith('停發')?'b-bad':'b-gray')}">${r[6]}</span></td><td>${r[7]?r[7].toLocaleString():'—'}</td><td>${r[7]?(r[7]/tot*100).toFixed(0)+'%':'—'}</td></tr>`).join('')}</table></div>
+   <div class="small muted mt">檔位：S ≥ 90、A ≥ 80、B ≥ 70、C < 70；考勤有曠職的當月獎金停發。</div></div>`;
+}
+sys({id:'jingpin',icon:'🏅',name:'競聘・績效',desc:'內部競聘報名、每週評分、HRBP 盤點、月度排行與 AI 工作流庫。',pages:[
+ {id:'home',name:'主頁・綜合榜',render:renderJpHome},
+ {id:'weekly',name:'每週評分',render:renderJpWeekly},
+ {id:'hrbp',name:'HRBP 匯總',render:renderJpHr},
+ {id:'compete',name:'競聘管理',render:renderJpComp},
+ {id:'workflow',name:'AI 工作流庫',render:renderJpWf},
+ {id:'rank',name:'月度績效排行',render:renderJpRank},
+]});
+
+
+/* ---------- AI 數據看板（共同開發） ---------- */
+sys({id:'aidash',icon:'📊',name:'AI 數據看板',co:true,desc:'彙整客服 AI 的會話量、解決率與轉人工原因。',pages:[
+ {id:'overview',name:'總數據看板',render:renderAiDash},
+]});
+function renderAiDash(){
+  const depts=[['客服1部',4820,9630,81.2,820,17.0],['客服2部',3960,7710,76.5,1010,25.5],['子公司 A',2140,4100,72.8,690,32.2],['子公司 B',1560,3020,84.1,190,12.2]];
+  const worst=depts.slice().sort((a,b)=>b[5]-a[5])[0];
+  const rateBadge=r=>`<span class="badge ${r<20?'b-ok':(r<=30?'b-warn':'b-bad')}">${r.toFixed(1)}%</span>`;
+  return `<div class="toolbar-row"><div class="tabs" style="margin:0">${['今日','昨日','近7天','近30天'].map((t,i)=>`<button class="tab ${i==2?'on':''}" onclick="this.parentNode.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));this.classList.add('on');toast('已切換：${t}（示意）')">${t}</button>`).join('')}</div>
+    <span class="sp" style="flex:1"></span><button class="btn" onclick="toast('已匯出 CSV（示意）')">⬇ 匯出</button><button class="btn pri" onclick="toast('報告生成中…（示意）')">生成報告</button></div>
+  <div class="card" style="background:#eaf3fe;border-color:#cfe2fb;color:#1f4f8a;display:flex;gap:18px;flex-wrap:wrap;font-size:12.8px"><b>● 每 20 秒刷新</b><span>在線用戶 <b>312</b></span><span>客服在線 <b>24</b></span><span>AI 處理中 <b>187</b></span><span>人工處理中 <b>41</b></span><span>排隊 <b>6</b></span></div>
+  ${worst[5]>30?`<div class="banner mt" style="background:#fdecec;border-left-color:#e24b4a"><span>⚠️</span><b>預警：</b>${worst[0]} 轉人工率 ${worst[5]}% 已超過 30% 門檻，請留意。</div>`:''}
+  <div class="grid g4 mt">
+    <div class="card kpi" style="border-left:3px solid #378ADD"><div class="l">總會話量</div><div class="n">12,480 <span class="small muted">個</span></div>${spark([10.8,11.2,11.9,11.4,12.0,12.2,12.48],'#378ADD',160,30)}</div>
+    <div class="card kpi" style="border-left:3px solid #1D9E75;display:flex;gap:10px;align-items:center"><div style="flex:1"><div class="l">AI 解決率</div><div class="n">78.6<span class="small muted">%</span></div><div class="s">較上週 +2.1%</div></div>${donut([{v:78.6,c:'#1D9E75'},{v:21.4,c:'#e1f5ee'}],'','',70)}</div>
+    <div class="card kpi" style="border-left:3px solid #BA7517"><div class="l">轉人工量</div><div class="n">2,710 <span class="small muted">個</span></div><div class="s">AI 自動 1,320・用戶要求 980・客服手動 410</div><div class="s">轉人工率 21.7%</div></div>
+    <div class="card kpi" style="border-left:3px solid #534AB7"><div class="l">AI 回覆條數</div><div class="n">24,460 <span class="small muted">條</span></div><div class="s">平均 1.96 條／會話</div></div>
+  </div>
+  <div class="card mt"><h3>趨勢 <span class="more">近 7 日 ↑4.2%</span></h3>
+    <div class="tabs">${['總會話量','AI 解決率','轉人工量'].map((t,i)=>`<button class="tab ${i==0?'on':''}" onclick="aiTrend(this,${i})">${t}</button>`).join('')}</div>
+    <div id="aiTrend">${bars([10810,11240,11930,11420,12010,12200,12480],DAYS7,'#378ADD',560,150,v=>v.toLocaleString())}</div></div>
+  <div class="grid mt" style="grid-template-columns:2fr 1fr">
+    <div class="card"><h3>部門明細</h3><table class="tb"><tr><th>部門／子公司</th><th>總會話量</th><th>AI 回覆條數</th><th>AI 解決率</th><th>轉人工量</th><th>轉人工率</th></tr>
+      ${depts.map(d=>`<tr><td>${d[0]}</td><td>${d[1].toLocaleString()}</td><td>${d[2].toLocaleString()}</td><td>${d[3]}%</td><td>${d[4]}</td><td>${rateBadge(d[5])}</td></tr>`).join('')}</table></div>
+    <div class="card"><h3>高頻問題 Top 5</h3>${[['影片無法播放',412],['儲值未到帳',356],['帳號登入失敗',298],['會員退訂',207],['廣告太多',154]].map((t,i)=>`<div style="display:flex;align-items:center;gap:8px;margin:7px 0"><span class="badge b-blue">${i+1}</span><span style="flex:1">${t[0]}</span><b>${t[1]}</b></div>`).join('')}</div>
+  </div>`;
+}
+function aiTrend(btn,i){
+  btn.parentNode.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  const el=$('#aiTrend');
+  if(i===0)el.innerHTML=bars([10810,11240,11930,11420,12010,12200,12480],DAYS7,'#378ADD',560,150,v=>v.toLocaleString());
+  if(i===1)el.innerHTML=line([74.1,75.0,74.6,76.2,77.3,77.8,78.6],DAYS7,'#1D9E75',560,130,'%');
+  if(i===2)el.innerHTML=bars([2980,2870,2910,2790,2760,2730,2710],DAYS7,'#BA7517',560,150,v=>v.toLocaleString());
+}
+
+/* ================= 路由與外殼 ================= */
+let cur={s:'home',p:'about'};
+function go(s,p){location.hash='#/'+s+'/'+p;}
+function buildNav(){
+  $('#nav').innerHTML=SYS.map(s=>`<div class="grp ${s.id===cur.s?'open':''}" data-s="${s.id}">
+    <button class="item ${s.id===cur.s?'on':''}" onclick="toggleGrp('${s.id}')"><span class="ic">${s.icon}</span>${s.name}${s.co?'<span class="tagco">共同</span>':''}<span class="chev">›</span></button>
+    <div class="subs">${s.pages.map(p=>`<button class="sub ${s.id===cur.s&&p.id===cur.p?'on':''}" onclick="go('${s.id}','${p.id}')">${p.name}</button>`).join('')}</div></div>`).join('');
+}
+function toggleGrp(id){const g=document.querySelector(`.grp[data-s="${id}"]`);if(id!==cur.s){const s=SYS.find(x=>x.id===id);go(id,s.pages[0].id);}else g.classList.toggle('open');}
+function render(){
+  const m=location.hash.match(/^#\/([\w-]+)\/([\w-]+)(?:\/(.+))?/);
+  let s=SYS.find(x=>m&&x.id===m[1])||SYS[0];let p=s.pages.find(x=>m&&x.id===m[2])||s.pages[0];
+  cur={s:s.id,p:p.id,arg:m&&m[3]?decodeURIComponent(m[3]):null};
+  buildNav();
+  $('#crumb').innerHTML=s.id==='home'&&p.id==='about'?'<b>作品總覽</b>':`首頁 › ${s.name} › <b>${p.name}</b>`;
+  $('#view').innerHTML=`<div class="page-title"><h1>${p.name}</h1><span class="desc">${s.id==='home'&&p.id==='about'?'':s.name}${s.co?'（與同事共同開發）':''}</span></div>`+p.render(cur.arg);
+  if(p.after)p.after(cur.arg);
+  document.body.classList.remove('navopen');window.scrollTo(0,0);$('#toast').classList.remove('show');
+}
+window.addEventListener('hashchange',render);
+$('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');$('#themeBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';};
+function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString('zh-TW',{hour12:false})+' · '+(d.getMonth()+1)+'/'+d.getDate()+' 週'+'日一二三四五六'[d.getDay()];}
+setInterval(tick,1000);tick();
+document.addEventListener('DOMContentLoaded',render);
+</script>
+</body>
+</html>
