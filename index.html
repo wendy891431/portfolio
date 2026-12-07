@@ -999,15 +999,17 @@ sys({id:'jingpin',icon:'🏅',name:'競聘・績效',desc:'內部競聘報名、
 
 
 /* ---------- AI 數據看板（共同開發） ---------- */
-sys({id:'aidash',icon:'📊',name:'AI 數據看板',co:true,desc:'彙整客服 AI 的會話量、解決率與轉人工原因。',pages:[
+sys({id:'aidash',icon:'📊',name:'AI 數據看板',co:true,desc:'彙整客服 AI 的會話量、解決率、轉人工原因與自動報告產線。',pages:[
  {id:'overview',name:'總數據看板',render:renderAiDash},
+ {id:'handoff',name:'轉人工分析',render:renderAiHandoff},
+ {id:'report',name:'報告產線',render:renderAiReport},
 ]});
 function renderAiDash(){
   const depts=[['客服1部',4820,9630,81.2,820,17.0],['客服2部',3960,7710,76.5,1010,25.5],['子公司 A',2140,4100,72.8,690,32.2],['子公司 B',1560,3020,84.1,190,12.2]];
   const worst=depts.slice().sort((a,b)=>b[5]-a[5])[0];
   const rateBadge=r=>`<span class="badge ${r<20?'b-ok':(r<=30?'b-warn':'b-bad')}">${r.toFixed(1)}%</span>`;
   return `<div class="toolbar-row"><div class="tabs" style="margin:0">${['今日','昨日','近7天','近30天'].map((t,i)=>`<button class="tab ${i==2?'on':''}" onclick="this.parentNode.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));this.classList.add('on');toast('已切換：${t}（示意）')">${t}</button>`).join('')}</div>
-    <span class="sp" style="flex:1"></span><button class="btn" onclick="toast('已匯出 CSV（示意）')">⬇ 匯出</button><button class="btn pri" onclick="toast('報告生成中…（示意）')">生成報告</button></div>
+    <span class="sp" style="flex:1"></span><button class="btn" onclick="toast('已匯出 CSV（示意）')">⬇ 匯出</button><button class="btn pri" onclick="go('aidash','report')">生成報告</button></div>
   <div class="card" style="background:#eaf3fe;border-color:#cfe2fb;color:#1f4f8a;display:flex;gap:18px;flex-wrap:wrap;font-size:12.8px"><b>● 每 20 秒刷新</b><span>在線用戶 <b>312</b></span><span>客服在線 <b>24</b></span><span>AI 處理中 <b>187</b></span><span>人工處理中 <b>41</b></span><span>排隊 <b>6</b></span></div>
   ${worst[5]>30?`<div class="banner mt" style="background:#fdecec;border-left-color:#e24b4a"><span>⚠️</span><b>預警：</b>${worst[0]} 轉人工率 ${worst[5]}% 已超過 30% 門檻，請留意。</div>`:''}
   <div class="grid g4 mt">
@@ -1031,6 +1033,41 @@ function aiTrend(btn,i){
   if(i===0)el.innerHTML=bars([10810,11240,11930,11420,12010,12200,12480],DAYS7,'#378ADD',560,150,v=>v.toLocaleString());
   if(i===1)el.innerHTML=line([74.1,75.0,74.6,76.2,77.3,77.8,78.6],DAYS7,'#1D9E75',560,130,'%');
   if(i===2)el.innerHTML=bars([2980,2870,2910,2790,2760,2730,2710],DAYS7,'#BA7517',560,150,v=>v.toLocaleString());
+}
+/* 轉人工分析 */
+function renderAiHandoff(){
+  const src=[{v:1320,c:'#BA7517'},{v:980,c:'#378ADD'},{v:410,c:'#534AB7'}];
+  const reasons=[['用戶明確要求人工',980],['AI 無法理解問題',640],['多輪仍未解決',520],['敏感／投訴關鍵詞',310],['用戶情緒激動',160],['其他',100]];
+  const mx=Math.max(...reasons.map(r=>r[1]));
+  const rb=r=>`<span class="badge ${r<20?'b-ok':(r<=30?'b-warn':'b-bad')}">${r.toFixed(1)}%</span>`;
+  return `<div class="grid g5">${[['轉人工總量','2,710','本週'],['轉人工率','21.7%','較上週 −0.6%'],['AI 自動轉','1,320','49%'],['用戶要求','980','36%'],['客服手動','410','15%']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="n">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('')}</div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>轉人工來源</h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${donut(src,'2,710','本週',130)}
+      <div class="small" style="line-height:2"><div><i style="display:inline-block;width:9px;height:9px;background:#BA7517;border-radius:2px"></i> AI 自動轉 1,320（49%）</div><div><i style="display:inline-block;width:9px;height:9px;background:#378ADD;border-radius:2px"></i> 用戶主動要求 980（36%）</div><div><i style="display:inline-block;width:9px;height:9px;background:#534AB7;border-radius:2px"></i> 客服手動轉 410（15%）</div></div></div></div>
+    <div class="card"><h3>近 7 天轉人工率</h3>${line([23.4,22.8,22.1,21.9,21.4,21.6,21.7],DAYS7,'#BA7517',520,130,'%')}</div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>轉人工原因 Top 6</h3><div style="margin-top:4px">${reasons.map(r=>`<div class="fbar"><span style="width:150px">${r[0]}</span><span class="tr2"><i style="width:${(r[1]/mx*100).toFixed(0)}%;background:#BA7517"></i></span><b>${r[1]}</b></div>`).join('')}</div></div>
+    <div class="card"><h3>各部門／子公司轉人工率</h3><div style="overflow-x:auto"><table class="tb"><tr><th>部門／子公司</th><th>轉人工量</th><th>轉人工率</th><th>主要原因</th></tr>
+      ${[['客服1部',820,17.0,'多輪未解決'],['客服2部',1010,25.5,'用戶要求人工'],['子公司 A',690,32.2,'AI 無法理解'],['子公司 B',190,12.2,'敏感詞']].map(d=>`<tr><td>${d[0]}</td><td>${d[1].toLocaleString()}</td><td>${rb(d[2])}</td><td class="muted">${d[3]}</td></tr>`).join('')}</table></div>
+      <div class="small muted mt">口徑：轉人工量 ÷ 總會話量（同一會話多次轉人工只計一次）；>30% 標紅並進預警。</div></div>
+  </div>`;
+}
+/* 報告產線 */
+function renderAiReport(){
+  const sched=[['每日 AI 日報','每天 09:30','主管群','✅ 已送達','今天 09:30'],['每週 BI 報告','每週一 09:30','主管群 ＋ 郵件','✅ 已送達','12/01 09:31'],['月度解決率報告','每月 1 日','管理層','🕓 待產出','—']];
+  const recent=[['日報','12/07','AI 日報','自動','✅ 已送達 09:30'],['日報','12/06','AI 日報','自動','✅ 已送達 09:30'],['BI','11/24～11/30','每週 BI 報告','自動','✅ 已送達'],['反饋','12/06','轉人工分析','手動','✅ 已下載'],['日報','12/05','AI 日報','自動','⚠ 延遲 11 分（已補發）']];
+  const cache=[['首屏 KPI','home','命中','08:00 重建','98.6%'],['趨勢圖','trend:7d','命中','08:00 重建','95.1%'],['部門明細','dept','命中','08:00 重建','93.4%'],['轉人工分布','handoff','重算','即時','—']];
+  return `<div class="toolbar-row"><b>報告產線</b><span class="muted small">日報／週報／BI 自動產出與送達，首屏走預生成快取</span><span style="flex:1"></span><button class="btn pri" onclick="toast('報告生成中…（示意）')">＋ 立即生成報告</button></div>
+  <div class="grid g3">${sched.map(s=>`<div class="card"><h3>${s[0]}</h3><div class="small" style="line-height:2"><span class="muted">排程</span>　${s[1]}<br><span class="muted">送達</span>　${s[2]}<div style="margin-top:6px"><span class="badge ${s[3].includes('已送達')?'b-ok':'b-warn'}">${s[3]}</span> <span class="muted">${s[4]}</span></div></div></div>`).join('')}</div>
+  <div class="banner mt" style="border-left-color:#378ADD;background:#eaf3fe;color:#1f4f8a"><span>🛎</span><div><b>送達監測：</b>報告沒發出去（群組沒配、API 失敗、逾時）一定會在監控群出聲提醒並登記，不會靜默。本週補發 1 次。</div></div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>最近產出</h3><div style="overflow-x:auto"><table class="tb"><tr><th>類型</th><th>區間／日期</th><th>名稱</th><th>來源</th><th>狀態</th></tr>
+      ${recent.map(r=>`<tr><td><span class="badge b-blue">${r[0]}</span></td><td>${r[1]}</td><td>${r[2]}</td><td class="muted">${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table></div></div>
+    <div class="card"><h3>預生成快取 <span class="more">首屏不現算</span></h3><div style="overflow-x:auto"><table class="tb"><tr><th>內容</th><th>鍵</th><th>狀態</th><th>重建</th><th>命中率</th></tr>
+      ${cache.map(c=>`<tr><td>${c[0]}</td><td class="muted">${c[1]}</td><td><span class="badge ${c[2]==='命中'?'b-ok':'b-warn'}">${c[2]}</span></td><td class="muted">${c[3]}</td><td>${c[4]}</td></tr>`).join('')}</table></div>
+      <div class="small muted mt">首屏要的數字每天 08:00 預生成進快取，開頁直接讀、不每次現算。</div></div>
+  </div>`;
 }
 
 /* ================= 路由與外殼 ================= */
