@@ -147,8 +147,18 @@ svg text{fill:var(--ink2);font-size:11px}
 /* ===== 客訴閉環（紙墨風） ===== */
 .fb{--fbg:#f2ece0;--fp:#fbf7ee;--fp2:#f3ede1;--fl:#ddd3c0;--ft:#2b2a26;--ft2:#5d584d;--ft3:#8f887a;--fred:#cf5040;background:var(--fbg);color:var(--ft);border-radius:14px;padding:14px;font-size:13.5px}
 body.dark .fb{--fbg:#101110;--fp:#181a18;--fp2:#1f211e;--fl:#3a3c35;--ft:#f2eee1;--ft2:#d4cec0;--ft3:#b3ada0}
-.fb .fhead{background:var(--fp);border:1px solid var(--fl);border-radius:10px;padding:14px 70px 14px 18px;position:relative}
-.fb .fhead h2{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;font-size:24px;margin:0;font-weight:700}
+.fb .fhead{background:var(--fp);border:1px solid var(--fl);border-radius:10px;padding:14px 18px;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.fb .fhead>.ft2{flex:1;min-width:160px}
+.fb .fhead h2{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;font-size:24px;margin:0;font-weight:700;width:100%}
+.fb .frange{display:flex;gap:4px;border:1px solid var(--fl);border-radius:6px;padding:3px;background:var(--fp2)}
+.fb .frange button{border:0;background:transparent;color:var(--ft2);border-radius:4px;padding:3px 12px;font-size:12.6px}
+.fb .frange button.on{background:var(--ft);color:var(--fbg);font-weight:600}
+.fb .htiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fb .htile{background:var(--fp2);border:1px solid var(--fl);border-radius:8px;padding:10px 12px}
+.fb .htile .hn{font-size:17px;font-weight:700;font-family:"Noto Serif TC",serif;margin-top:2px}
+.fb .evico{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:middle}
+.fb .hbars{display:flex;align-items:flex-end;gap:4px;height:62px;margin-top:10px}
+.fb .hbars i{flex:1;background:#5f9db1;border-radius:2px 2px 0 0;min-height:3px;opacity:.85}
 .fb .ft2{color:var(--ft2)} .fb .ft3{color:var(--ft3);font-size:12px}
 .seal{position:absolute;right:16px;top:14px;width:42px;height:42px;background:#b8332a;color:#fff;border-radius:6px;display:grid;place-items:center;font-family:serif;font-weight:700;font-size:21px;transform:rotate(-5deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 .fb .fpanel{background:var(--fp);border:1px solid var(--fl);border-radius:10px;padding:12px 14px;margin-top:12px}
@@ -282,6 +292,24 @@ body.dark .gtag{background:#3b3214;color:#f2d68a;border-color:#6d5a1d}
 .wfcard .shot{height:96px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6 60%,#c4b5fd);display:grid;place-items:center;color:#fff;font-size:26px;cursor:pointer}
 .stars{color:#f5a524;letter-spacing:1px}
 
+/* ===== AI 數據看板（蘋果玻璃風，對齊正式版） ===== */
+.ad{--adbg:#f5f5f7;--adpanel:rgba(255,255,255,.72);--adline:rgba(60,60,67,.11);--adtx:#1d1d1f;--admuted:#6e6e73;background:radial-gradient(circle at 12% 0%,rgba(0,122,255,.10),transparent 32%),radial-gradient(circle at 82% 4%,rgba(88,86,214,.08),transparent 34%),var(--adbg);border-radius:18px;padding:16px;color:var(--adtx)}
+body.dark .ad{--adbg:#0b0f16;--adpanel:rgba(28,34,46,.62);--adline:rgba(255,255,255,.08);--adtx:#e9eef6;--admuted:#9aa6b6}
+.ad .card{background:var(--adpanel);border:1px solid var(--adline);border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.07);backdrop-filter:saturate(180%) blur(26px);-webkit-backdrop-filter:saturate(180%) blur(26px)}
+.ad .card:hover{box-shadow:0 22px 56px rgba(0,0,0,.11)}
+.ad h3,.ad .kpi .n{color:var(--adtx)} .ad .muted,.ad .s,.ad .l,.ad .more{color:var(--admuted)}
+.ad .kpi .n{font-size:26px;letter-spacing:-.02em}
+.ad .tb th{background:transparent;color:var(--admuted);border-color:var(--adline)} .ad .tb td{border-color:var(--adline)}
+.ad .adfilter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--adpanel);border:1px solid var(--adline);border-radius:22px;padding:11px 13px;margin-bottom:14px;box-shadow:0 18px 48px rgba(0,0,0,.06);backdrop-filter:saturate(180%) blur(26px);-webkit-backdrop-filter:saturate(180%) blur(26px)}
+.ad .adseg{display:flex;gap:4px;background:rgba(120,120,128,.14);border-radius:999px;padding:4px}
+.ad .adseg button{border:0;background:transparent;color:#55565a;border-radius:999px;padding:5px 15px;font-size:12.8px;font-weight:650}
+.ad .adseg button.on{background:#fff;color:#111;box-shadow:0 5px 16px rgba(0,0,0,.12)}
+body.dark .ad .adseg button{color:#aeb7c4} body.dark .ad .adseg button.on{background:#2b3444;color:#fff}
+.ad .btn{border-radius:999px;background:var(--adpanel);border-color:var(--adline);color:var(--adtx)}
+.ad .btn.pri{background:#007aff;border-color:#007aff;color:#fff;box-shadow:0 6px 16px rgba(0,122,255,.32)}
+.ad .rtbar{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:12.8px;border-radius:16px;padding:11px 16px;background:linear-gradient(120deg,rgba(0,122,255,.12),rgba(88,86,214,.08));border:1px solid var(--adline);color:#1f4f8a}
+body.dark .ad .rtbar{color:#9fc2f0}
+.ad .rtbar .lv{width:7px;height:7px;border-radius:50%;background:#1D9E75;display:inline-block;margin-right:5px;box-shadow:0 0 0 4px rgba(29,158,117,.18)}
 
 @media (max-width:900px){
   .side{position:fixed;left:-230px;z-index:30;transition:left .2s}
@@ -323,6 +351,7 @@ body.dark .gtag{background:#3b3214;color:#f2d68a;border-color:#6d5a1d}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800);}
+function dlCSV(name,header,rows){const q=s=>`"${String(s).replace(/"/g,'""')}"`;const csv='﻿'+[header,...rows].map(r=>r.map(q).join(',')).join('\r\n');const b=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('已匯出 '+name);}
 function modal(html){$('#modal').innerHTML=html;$('#modalBg').classList.add('show');}
 function closeModal(){$('#modalBg').classList.remove('show');}
 $('#modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')closeModal();});
@@ -458,7 +487,7 @@ function fbEvents(r){
   return FB_TL[r.id];
 }
 function fbLog(id,name,text,color,who){const r=FB.find(x=>x.id===id);fbEvents(r).push([nowStr(),name,color,who||'溫蒂',text]);}
-function fbFrame(title,sub,inner){return `<div class="fb"><div class="fhead"><h2>${title}</h2><div class="ft2">${sub}</div><div class="seal">環</div></div>${inner}</div>`;}
+function fbFrame(title,sub,inner,head){return `<div class="fb"><div class="fhead"><h2>${title}</h2><div class="ft2">${sub}</div>${head||''}</div>${inner}</div>`;}
 function fbBadge(r){const s=FB_ST[r.st];return `<span class="fst" style="color:${s[1]};border-color:${s[1]};background:${s[1]}24" onclick="event.stopPropagation();fbStMenu('${r.id}')">${s[0]} ▾</span>`;}
 const FB_TABS=[['all','全部'],['new','待處理'],['doing','處理中'],['wait','待閉環'],['follow','📌 日後跟進'],['overdue','🔴 逾期未閉環'],['done','已完成'],['ign','已忽略']];
 function fbMatch(r,k){if(k==='all')return true;if(k==='follow')return !!r.follow&&fbOpen(r);if(k==='overdue')return !!r.overdue&&fbOpen(r);if(k==='done')return r.st==='done'||r.st==='sys';return r.st===k;}
@@ -472,7 +501,7 @@ function renderFbList(){
       <select class="input"><option>全部分類</option><option>播放問題</option><option>儲值問題</option><option>帳號登入</option></select>
       <select class="input"><option>排序：最久沒動優先</option><option>掛最久優先</option><option>最新優先</option></select>
       <input class="input" style="flex:1;min-width:200px" placeholder="搜尋 產品／編號／用戶ID／內容／反饋人" value="${esc(fbQ)}" oninput="fbQ=this.value;fbDraw()">
-      <button class="btn" onclick="toast('已匯出 CSV（示意）')">⬇ 匯出 CSV</button></div></div>
+      <button class="btn" onclick="fbExport()">⬇ 匯出 CSV</button></div></div>
   <div class="fpanel" style="padding:0;overflow-x:auto"><table class="ftb" id="fbTable"></table></div>`);
 }
 function fbDraw(){
@@ -483,11 +512,17 @@ function fbDraw(){
    (rows.length?rows.map(r=>`<tr class="click" onclick="go('feedback','detail/${encodeURIComponent(r.id)}')">
      <td><span class="idbox">${r.id}</span>${fbOpen(r)?`<div class="hang ${r.d>=7?'h3':r.d>=3?'h2':'h1'}">⏳ 掛${r.d}天</div>`:''}</td>
      <td>${fbBadge(r)}<div class="ft3">${r.t}</div></td>
-     <td style="white-space:nowrap"><button class="sqbtn" title="跳到群組問題卡" onclick="event.stopPropagation();toast('跳到群組裡的問題卡（示意）')">跳</button> <button class="sqbtn" title="催進度" onclick="event.stopPropagation();fbAct('${r.id}','urge',true)">催</button></td>
+     <td style="white-space:nowrap"><button class="sqbtn" title="催進度：在協同群 @ 負責人" onclick="event.stopPropagation();fbAct('${r.id}','urge',true)">催</button></td>
      <td>${r.p}<div class="ft3">${r.c}</div></td>
      <td><span class="ft3">${r.u}</span><div>${esc(r.x)}</div>${r.follow&&fbOpen(r)?'<span class="badge b-warn">📌 日後跟進</span> ':''}${r.overdue&&fbOpen(r)?'<span class="badge b-bad">🔴 逾期</span>':''}</td>
      <td>${r.s}<div class="ft3">→ ${r.o}</div></td>
      <td>${r.a?'📎 '+r.a:'<span class="ft3">—</span>'}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">沒有符合的問題</td></tr>`);
+}
+function fbExport(){
+  const q=fbQ.trim().toLowerCase();
+  const rows=FB.filter(r=>fbMatch(r,fbTab)&&(!q||[r.id,r.p,r.u,r.x,r.s,r.o].join(' ').toLowerCase().includes(q)))
+    .map(r=>[r.id,FB_ST[r.st][0],fbOpen(r)?r.d+' 天':'—',r.t,r.p,r.c,r.u,r.x,r.s,r.o,r.a||0]);
+  dlCSV('客訴閉環_問題列表.csv',['單號','進度','掛單','提交時間','產品','分類','用戶ID','反饋內容','反饋人','負責人','附件數'],rows);
 }
 function fbStMenu(id){
   modal(`<h3>變更狀態｜${id}</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${['new','doing','wait','done','ign'].map(k=>`<button class="btn" style="color:${FB_ST[k][1]};border-color:${FB_ST[k][1]}" onclick="fbSet('${id}','${k}')">${FB_ST[k][0]}</button>`).join('')}</div>
@@ -503,7 +538,7 @@ function fbSet(id,k,ok){
 }
 function fbAct(id,a,inList){
   const r=FB.find(x=>x.id===id);fbEvents(r);
-  if(a==='urge'){fbLog(id,'催進度','已在協同群 @ 負責人催進度','#c98d55');toast('已在群組 @ '+r.o+' 催進度（示意）');}
+  if(a==='urge'){fbLog(id,'催進度','已在協同群 @ 負責人催進度','#c98d55');toast('已在協同群 @ '+r.o+' 催進度');}
   if(a==='close'){r.st='done';fbLog(id,'客服已閉環','確認閉環','#6fae8c');toast('已閉環');}
   if(a==='note'){modal(`<h3>進度補充｜${id}</h3><textarea class="input" id="noteTx" style="width:100%;height:80px">已請用戶提供錄影，等回覆後再補充</textarea><div style="text-align:right;margin-top:10px"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="fbLog('${id}','我方補充',$('#noteTx').value,'#5f9db1');closeModal();render();toast('已補充，並同步到群組問題卡下方')">送出</button></div>`);return;}
   if(a==='cancel'){modal(`<h3>撤單｜${id}</h3><p>確定要撤回這張單嗎？群組裡的問題卡也會一起收回。</p><div style="text-align:right"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" style="background:#cf5040;border-color:#cf5040" onclick="const r=FB.find(x=>x.id==='${id}');r.st='ign';r.why='客服撤單';fbLog('${id}','撤單','客服撤回這張單','#cf5040');closeModal();render();toast('已撤單')">確定撤單</button></div>`);return;}
@@ -520,39 +555,51 @@ function renderFbDetail(arg){
       <button onclick="fbAct('${r.id}','close')">✅ 客服已閉環</button>
       <button onclick="fbAct('${r.id}','note')">📝 進度補充</button>
       <button onclick="fbAct('${r.id}','urge')">🔥 一鍵催進度</button>
-      <button onclick="toast('跳到群組裡的對話（示意）')">💬 跳轉對話</button>
       <hr><button style="color:var(--fred)" onclick="fbAct('${r.id}','cancel')">🗑 撤單</button></div></div>
    </div>
    <div>
     <div class="fpanel" style="margin-top:0"><b>反饋內容</b>
       <div class="ffields"><span>產品編號</span><div>P-${1000+FB.indexOf(r)+1}</div><span>平台</span><div>${r.p}</div><span>用戶ID</span><div>${r.u}</div><span>反饋內容</span><div>${esc(r.x)}</div><span>問題分類</span><div>${r.c}</div></div>
-      ${r.a?`<div class="thumbs">${Array.from({length:r.a},(_,i)=>`<div class="thumb" onclick="toast('放大截圖（示意）')">截圖 ${i+1}</div>`).join('')}</div>`:''}</div>
+      ${r.a?`<div class="thumbs">${Array.from({length:r.a},(_,i)=>`<div class="thumb" onclick="fbZoom('${r.id}',${i+1})">截圖 ${i+1}</div>`).join('')}</div>`:''}</div>
     <div class="fpanel"><b>時間軸</b><div class="tl">${fbEvents(r).map(e=>`<div class="ev"><span class="tm">${e[0]}</span><span class="dot" style="background:${e[2]}"></span><div><b style="color:${e[2]}">${e[1]}</b><span class="ft3">${e[3]}</span><div>${esc(e[4])}</div></div></div>`).join('')}</div></div>
    </div></div>`);
 }
+let fbRange=1;
+const FB_RANGES=['今日','本週','本月'];
 function renderFbOverview(){
-  const k=[['新增','38','本週'],['已閉環','31','含待閉環 6 ›'],['未完成','14','本週'],['閉環率','81.6%','本週'],['閉環時長・中位','5.2 時','本週'],['閉環時長・平均','9.8 時','本週'],['首次響應・中位','12 分','本週']];
-  const ev=[['12/01 09:42','1#1031','立單','星光App・影片一直轉圈'],['12/01 09:20','1#1028','運營回覆','已協助解鎖，請用戶重新登入'],['11/30 22:10','1#1030','狀態變更','改為「處理中」'],['11/30 18:45','2#0531','催進度','客服一鍵催進度'],['11/30 16:03','1#1028','立單','極速影音・收不到驗證碼'],['11/30 11:12','1#0995','客服已閉環','確認閉環']];
-  return fbFrame('數據總覽','本週（11/24～11/30）客服反饋的處理情況',`
-  <div class="fkpis">${k.map(x=>`<div class="fpanel"><div class="ft3">${x[0]}</div><div class="fkn">${x[1]}</div><div class="ft3">${x[2]}</div></div>`).join('')}</div>
-  <div class="grid g3">
-    <div class="fpanel"><b>各部未完成</b>${[['客服1部',8],['客服2部',6]].map(d=>`<div style="display:flex;align-items:center;gap:10px;margin-top:12px"><span style="width:60px">${d[0]}</span><div class="inkbar" style="width:${d[1]*16}px"></div><b>${d[1]}</b></div>`).join('')}
-      <div class="ft3" style="margin-top:14px">點部門可以直接進到該部的問題列表</div></div>
-    <div class="fpanel"><b>處理時效</b><div style="display:flex;gap:12px;align-items:center;margin-top:6px">${donut([{v:58,c:'#6fae8c'},{v:27,c:'#5f9db1'},{v:11,c:'#c98d55'},{v:4,c:'#cf5040'}],'58%','4 小時內',110)}
-      <div class="small" style="line-height:1.9"><div>🟩 4 小時內 58%</div><div>🟦 4～24 小時 27%</div><div>🟧 1～3 天 11%</div><div>🟥 3 天以上 4%</div></div></div></div>
-    <div class="fpanel"><b>每日進線</b>${bars([6,4,7,5,3,8,5],['一','二','三','四','五','六','日'],'#5f9db1',300,110)}</div>
+  const rg=fbRange;
+  const kset=[
+    [['新增','7','今日'],['已閉環','5','今日'],['未完成','14','目前'],['閉環率','71.4%','今日'],['閉環時長・中位','4.8 時','今日'],['閉環時長・平均','8.1 時','今日'],['首次響應・中位','9 分','今日']],
+    [['新增','38','本週'],['已閉環','31','含待閉環 6 ›'],['未完成','14','本週'],['閉環率','81.6%','本週'],['閉環時長・中位','5.2 時','本週'],['閉環時長・平均','9.8 時','本週'],['首次響應・中位','12 分','本週']],
+    [['新增','162','本月'],['已閉環','150','含待閉環 6 ›'],['未完成','14','本月'],['閉環率','83.4%','本月'],['閉環時長・中位','5.0 時','本月'],['閉環時長・平均','9.1 時','本月'],['首次響應・中位','11 分','本月']],
+  ][rg];
+  const sub=['今日（12/07）','本週（11/24～11/30）','本月（11/01～11/30）'][rg]+' 客服反饋的處理情況';
+  const ev=[['12/01 09:42','1#1031','立單','#5f9db1','星光App・影片一直轉圈'],['12/01 09:20','1#1028','運營回覆','#6fae8c','已協助解鎖，請用戶重新登入'],['11/30 22:10','1#1030','狀態變更','#c98d55','改為「處理中」'],['11/30 18:45','2#0531','催進度','#c98d55','客服一鍵催進度'],['11/30 16:03','1#1028','立單','#5f9db1','極速影音・收不到驗證碼'],['11/30 11:12','1#0995','客服已閉環','#6fae8c','確認閉環']];
+  const hourly=[2,3,5,8,11,14,12,16,13,9,7,4];const hmx=Math.max(...hourly);
+  const health=[['回報機器人','在線','解析 100%','#6fae8c'],['通知送達','正常','今日 42／42','#6fae8c'],['產品表同步','正常','08:00 已比對','#6fae8c'],['隊列積壓','1','待補發 1 筆','#c98d55']];
+  const head=`<div class="frange">${FB_RANGES.map((t,i)=>`<button class="${i===rg?'on':''}" onclick="fbRange=${i};render()">${t}</button>`).join('')}</div>`;
+  return fbFrame('數據總覽',sub,`
+  <div class="fkpis">${kset.map(x=>`<div class="fpanel"><div class="ft3">${x[0]}</div><div class="fkn">${x[1]}</div><div class="ft3">${x[2]}</div></div>`).join('')}</div>
+  <div class="grid g2">
+    <div class="fpanel"><b>各部未完成</b>${[['客服1部',8],['客服2部',6]].map(d=>`<div style="display:flex;align-items:center;gap:10px;margin-top:14px"><span style="width:60px">${d[0]}</span><div class="inkbar" style="flex:1;max-width:${d[1]*26}px"></div><b>${d[1]}</b></div>`).join('')}
+      <div class="ft3" style="margin-top:16px">點部門可以直接進到該部的問題列表</div></div>
+    <div class="fpanel"><b>處理時效</b><div style="display:flex;gap:14px;align-items:center;margin-top:6px">${donut([{v:58,c:'#6fae8c'},{v:27,c:'#5f9db1'},{v:11,c:'#c98d55'},{v:4,c:'#cf5040'}],'58%','4 小時內',108)}
+      <div class="small" style="line-height:1.9"><div><span class="evico" style="background:#6fae8c"></span>4 小時內 58%</div><div><span class="evico" style="background:#5f9db1"></span>4～24 小時 27%</div><div><span class="evico" style="background:#c98d55"></span>1～3 天 11%</div><div><span class="evico" style="background:#cf5040"></span>3 天以上 4%</div></div></div>
+      <div style="border-top:1px dashed var(--fl);margin-top:12px;padding-top:8px"><div class="ft3">進線節奏（今日每 2 小時）</div><div class="hbars">${hourly.map(v=>`<i style="height:${(v/hmx*100).toFixed(0)}%"></i>`).join('')}</div></div></div>
   </div>
-  <div class="fpanel"><b>最近動態</b><table class="ftb" style="margin-top:8px"><tr><th>時間</th><th>單號</th><th>事件</th><th>內容</th></tr>${ev.map(e=>`<tr class="click" onclick="go('feedback','detail/${encodeURIComponent(e[1])}')"><td class="ft3">${e[0]}</td><td><span class="idbox">${e[1]}</span></td><td>${e[2]}</td><td>${e[3]}</td></tr>`).join('')}</table></div>`);
+  <div class="fpanel"><b>最近動態</b><table class="ftb" style="margin-top:8px"><tr><th>時間</th><th>單號</th><th>事件</th><th>內容</th></tr>${ev.map(e=>`<tr class="click" onclick="go('feedback','detail/${encodeURIComponent(e[1])}')"><td class="ft3">${e[0]}</td><td><span class="idbox">${e[1]}</span></td><td><span class="evico" style="background:${e[3]}"></span>${e[2]}</td><td>${e[4]}</td></tr>`).join('')}</table></div>
+  <div class="fpanel"><b>系統健康</b> <span class="ft3">主管以上可見</span><div class="htiles" style="margin-top:10px">${health.map(h=>`<div class="htile"><div class="ft3">${h[0]}</div><div class="hn" style="color:${h[3]}">${h[1]}</div><div class="ft3">${h[2]}</div></div>`).join('')}</div></div>`,head);
 }
 const FB_PROD=[['星光App','星光、星光影音','P-1001','已接入','客服1部','子公司 A','星光App 協同群',412,'子豪'],['月影短劇','月影','P-1002','已接入','客服2部','子公司 B','月影短劇 協同群',288,'佩珊'],['極速影音','極速','P-1003','已接入','客服1部','子公司 A','極速影音 協同群',203,'宗翰'],['樂玩遊戲','樂玩','P-2001','未接入','客服2部','子公司 C','樂玩遊戲 協同群',151,'詩涵'],['好友圈','—','P-1004','已接入','客服1部','子公司 A','好友圈 協同群',97,'子豪']];
-const FB_LOCK={};
+const FB_LOCK={},FB_OFF={};
 function renderFbProducts(){
   return fbFrame('客服一部・產品維護','產品、負責人與發送群組；機器人照這張表決定問題卡送到哪裡、@ 誰',`
   <div class="fpanel" style="padding:0;overflow-x:auto"><table class="ftb"><tr><th>產品名稱</th><th>別名</th><th>編號</th><th>後台</th><th>部門</th><th>所屬公司</th><th>發送群組</th><th>近90天量</th><th>負責人</th><th>操作</th></tr>
-  ${FB_PROD.map((p,i)=>`<tr><td><b>${p[0]}</b></td><td class="ft3">${p[1]}</td><td>${p[2]}</td><td><span class="badge ${p[3]==='已接入'?'b-ok':'b-gray'}">${p[3]}</span></td><td>${p[4]}</td><td>${p[5]}</td><td>${p[6]}</td><td>${p[7]}</td><td>${p[8]}${FB_LOCK[i]?` <span class="badge b-warn" title="鎖定期間產品表同步不會蓋回去">🔒 ${FB_LOCK[i]} 天</span>`:''}</td>
-   <td style="white-space:nowrap"><button class="btn" onclick="fbEditProd(${i})">編輯</button> <button class="btn" onclick="toast('已停用（示意）')">停用</button></td></tr>`).join('')}</table></div>
+  ${FB_PROD.map((p,i)=>`<tr${FB_OFF[i]?' style="opacity:.5"':''}><td><b>${p[0]}</b></td><td class="ft3">${p[1]}</td><td>${p[2]}</td><td>${FB_OFF[i]?'<span class="badge b-gray">已停用</span>':`<span class="badge ${p[3]==='已接入'?'b-ok':'b-gray'}">${p[3]}</span>`}</td><td>${p[4]}</td><td>${p[5]}</td><td>${p[6]}</td><td>${p[7]}</td><td>${p[8]}${FB_LOCK[i]?` <span class="badge b-warn" title="鎖定期間產品表同步不會蓋回去">🔒 ${FB_LOCK[i]} 天</span>`:''}</td>
+   <td style="white-space:nowrap"><button class="btn" onclick="fbEditProd(${i})">編輯</button> <button class="btn" onclick="FB_OFF[${i}]=!FB_OFF[${i}];render();toast(FB_OFF[${i}]?'已停用 ${p[0]}，機器人不再把它的問題卡送出':'已重新啟用 ${p[0]}')">${''}停用／啟用</button></td></tr>`).join('')}</table></div>
   <div class="ft3" style="margin-top:8px">※ 在面板手動改負責人時要選鎖定天數，期間產品表同步不會把它蓋回去；到期前一天機器人會在群裡問要不要續鎖。</div>`);
 }
+function fbZoom(id,n){modal(`<h3>截圖 ${n}｜問題 ${id}</h3><div style="height:300px;border-radius:8px;background:repeating-linear-gradient(45deg,#d9cfbc,#d9cfbc 14px,#e6dece 14px,#e6dece 28px);display:grid;place-items:center;color:#6d6555">用戶回報截圖 ${n}（示意圖）</div><div style="text-align:right;margin-top:10px"><button class="btn" onclick="closeModal()">關閉</button></div>`);}
 function fbEditProd(i){const p=FB_PROD[i];
   modal(`<h3>編輯產品｜${p[0]}</h3><div class="form"><span>負責人</span><select class="input" id="pOwner">${['子豪','佩珊','宗翰','詩涵','冠廷'].map(n=>`<option ${n===p[8]?'selected':''}>${n}</option>`).join('')}</select>
    <span>鎖定天數</span><select class="input" id="pLock">${[1,3,7,14,30].map(n=>`<option value="${n}" ${n===7?'selected':''}>${n} 天</option>`).join('')}</select>
@@ -608,7 +655,7 @@ function fbBotInit(){
 }
 function fbBotCancel(){tgSet(fbB.confirm,'已取消，這張單不會送出。',{nm:'回報小幫手'});}
 function fbBotSend(){
-  tgSet(fbB.confirm,'已發送。 ✓ 星光App 協同群 ↗（問題編號 1#1031）',{nm:'回報小幫手',btns:'<button onclick="toast(\'已撤回（示意）\')">🗑 撤回</button>'});
+  tgSet(fbB.confirm,'已發送。 ✓ 星光App 協同群 ↗（問題編號 1#1031）',{nm:'回報小幫手'});
   $('#tgRwait')&&$('#tgRwait').remove();
   fbB.card=tgAdd('tgR',FB_CARD('處理狀態：⚪ 待處理'),{nm:'回報小幫手',btns:'<button onclick="fbBotDoing()">🟡 處理中</button><button onclick="fbBotDone()">🟢 已處理</button><button onclick="fbBotIgn()">🔴 已忽略</button>'});
   toast('問題卡已送到協同群，請看右邊');
@@ -662,7 +709,7 @@ function attCls(v,g){if(v==='班')return g;if(v==='休')return 'off';if(v==='特
 function attShort(v){return v.replace('事假','事').replace('病假','病').replace('遲到','遲').replace('忘打卡','忘卡');}
 const onDuty=v=>v==='班'||/遲到|忘打卡|4H|2H|1H/.test(v);
 function renderAttSch(){
-  return `<div class="toolbar-row"><div class="tabs" style="margin:0">${Object.keys(ATT_DEPTS).map(d=>`<button class="tab ${d===attDept?'on':''}" onclick="attDept='${d}';render()">${d}</button>`).join('')}<button class="tab" onclick="toast('遠程分頁（示意）：12 小時早／晚兩班，照遠程排班表每 10 分鐘更新')">1部遠程</button><button class="tab" onclick="toast('遠程分頁（示意）：12 小時早／晚兩班，照遠程排班表每 10 分鐘更新')">2部遠程</button></div><span style="flex:1"></span>
+  return `<div class="toolbar-row"><div class="tabs" style="margin:0">${Object.keys(ATT_DEPTS).map(d=>`<button class="tab ${d===attDept?'on':''}" onclick="attDept='${d}';render()">${d}</button>`).join('')}</div><span style="flex:1"></span>
    <button class="btn" style="background:#2f7bf5;color:#fff;border-color:#2f7bf5" onclick="attApply('入職')">入職申報</button>
    <button class="btn" style="background:#f59e0b;color:#fff;border-color:#f59e0b" onclick="attApply('離職')">離職申報</button>
    <button class="btn" style="background:#16a34a;color:#fff;border-color:#16a34a" onclick="attApply('轉崗')">轉崗申報</button></div>
@@ -680,7 +727,7 @@ function attBodyDraw(){
     const col=ATT_GCOL[g];
     const rows=ppl.map(nm=>`<tr><td class="nm">${nm}${ATT_LEAD.has(nm)?' <span class="badge b-blue">組長</span>':''}</td>${Array.from({length:nd},(_,i)=>{const d=i+1,v=attVal(nm,d,g);return `<td class="c ${attCls(v,g)} ${ATT_MOD.has(attKey(nm,d))?'mod':''}" title="${nm} ${attM}/${d}：${v}" onclick="attEdit('${nm}',${d},'${g}')">${attShort(v)}</td>`;}).join('')}</tr>`).join('');
     const minr=g==='sup'?'':`<tr class="minrow"><td class="nm" style="font-size:11px">最低人力 ${dep.min[g]}</td>${Array.from({length:nd},(_,i)=>{const n=ppl.filter(nm=>onDuty(attVal(nm,i+1,g))).length;return `<td class="${n<dep.min[g]?'short':''}">${n}</td>`;}).join('')}</tr>`;
-    return `<div class="card mt"><div class="grp-head"><span class="gt" style="color:${col[0]};background:${col[1]}">${gn}${tm?'（'+tm+'）':''}</span><span class="sp"></span>${['放大','編輯班表','批量休假','人員編輯'].map(b=>`<button class="btn" onclick="toast('${b}（示意）')">${b}</button>`).join('')}</div>
+    return `<div class="card mt"><div class="grp-head"><span class="gt" style="color:${col[0]};background:${col[1]}">${gn}${tm?'（'+tm+'）':''}</span><span class="sp"></span><span class="muted small">${ppl.length} 人</span></div>
       <div class="sch-wrap"><table class="sch">${head}${rows}${minr}</table></div></div>`;}).join('');
 }
 function attMove(n){attM+=n;if(attM>12){attM=1;attY++;}if(attM<1){attM=12;attY--;}render();}
@@ -692,7 +739,7 @@ function attEdit(nm,d,g){
 function attSet(nm,d,g,v){
   const old=attVal(nm,d,g),k=attKey(nm,d);ATT_CELL[k]=v;ATT_MOD.add(k);
   ATT_LOG.unshift({t:nowStr(),dept:attDept,nm,dt:`${attM}/${d}`,o:old,n:v,op:'溫蒂',src:'網頁'});
-  closeModal();attBodyDraw();toast('已儲存，人資表與統計表會自動跟上（示意）');
+  closeModal();attBodyDraw();toast('已儲存，人資表與統計表會自動跟上');
 }
 function attApply(type){
   const lab={入職:'到職日',離職:'離職生效日',轉崗:'轉崗第一天'}[type];
@@ -701,7 +748,7 @@ function attApply(type){
    <span>班別</span><select class="input"><option>早班</option><option>中班</option><option>夜班</option></select>
    <span>${lab}</span><input class="input" type="date" value="2026-12-07"></div>
    <div class="small muted">生效日前都可以撤銷；生效當天系統會自動把人加進（或移出）班表。</div>
-   <div style="text-align:right;margin-top:12px"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="ATT_LOG.unshift({t:nowStr(),dept:attDept,nm:$('#apNm').value,dt:'12/7',o:'',n:'${type}申報',op:'溫蒂',src:'申報'});closeModal();toast('${type}申報已送出（示意）')">確認申報</button></div>`);
+   <div style="text-align:right;margin-top:12px"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="ATT_LOG.unshift({t:nowStr(),dept:attDept,nm:$('#apNm').value,dt:'12/7',o:'',n:'${type}申報',op:'溫蒂',src:'申報'});closeModal();render();toast('${type}申報已送出，已寫進異動紀錄')">確認申報</button></div>`);
 }
 /* 員工管理 */
 let attStaffSeg='base',attStaffQ='',attStaffDept='客服1部';
@@ -716,15 +763,19 @@ function attStaffDraw(){
   document.querySelectorAll('.toolbar-row .tabs .tab').forEach(b=>b.classList.toggle('on',b.textContent===attStaffDept));
   $('#sgB').classList.toggle('on',attStaffSeg==='base');$('#sgL').classList.toggle('on',attStaffSeg==='leave');
   const ps=attPeople(attStaffDept).filter(p=>!attStaffQ||(p.nm+p.id).includes(attStaffQ));
-  if(attStaffSeg==='base')$('#attStaffT').innerHTML=`<tr><th>工號</th><th>姓名</th><th>部門</th><th>組別</th><th>職位</th><th>TG 帳號</th><th>入職日期</th><th>操作</th></tr>`+ps.map(p=>`<tr><td>${p.id}</td><td><b>${p.nm}</b></td><td>${p.dept}</td><td>${p.grp}</td><td>${p.pos==='客服'?p.pos:`<span class="badge ${p.pos==='主管'?'b-warn':'b-blue'}">${p.pos}</span>`}</td><td class="muted">${p.tg}</td><td>${p.join}</td><td style="white-space:nowrap"><button class="btn" onclick="toast('編輯（示意）')">編輯</button> <button class="btn" onclick="attApply('轉崗')">轉崗</button> <button class="btn" onclick="attApply('離職')">離職</button></td></tr>`).join('');
+  if(attStaffSeg==='base')$('#attStaffT').innerHTML=`<tr><th>工號</th><th>姓名</th><th>部門</th><th>組別</th><th>職位</th><th>TG 帳號</th><th>入職日期</th><th>操作</th></tr>`+ps.map(p=>`<tr><td>${p.id}</td><td><b>${p.nm}</b></td><td>${p.dept}</td><td>${p.grp}</td><td>${p.pos==='客服'?p.pos:`<span class="badge ${p.pos==='主管'?'b-warn':'b-blue'}">${p.pos}</span>`}</td><td class="muted">${p.tg}</td><td>${p.join}</td><td style="white-space:nowrap"><button class="btn" onclick="attApply('轉崗')">轉崗</button> <button class="btn" onclick="attApply('離職')">離職</button></td></tr>`).join('');
   else $('#attStaffT').innerHTML=`<tr><th>姓名</th><th>到職日</th><th>下次週年日</th><th>特休額度</th><th>已用</th><th>剩餘</th></tr>`+ps.map(p=>{const q=[7,10,14,14,15][hsh(p.nm)%5],u=hsh(p.nm+'u')%(q+1);const [y,m,d]=p.join.split('/');return `<tr><td><b>${p.nm}</b></td><td>${p.join}</td><td>${(+m>11||(+m===11&&+d>30))?2026:2027}/${m}/${d}</td><td>${q} 天</td><td>${u} 天</td><td><b style="color:${q-u<=2?'#e23b3b':'inherit'}">${q-u} 天</b></td></tr>`;}).join('');
   if(!ps.length)$('#attStaffT').innerHTML+=`<tr><td colspan="8" class="empty">查無符合的人員</td></tr>`;
 }
+const ATT_PWRESET=new Set(),ATT_NEWACC=[];
+function attCreateAcc(){const nm=$('#acNm').value.trim();if(!nm){toast('請先填花名');return;}
+  ATT_NEWACC.push({nm,pos:$('#acPos').value,grp:$('#acGrp').value,dept:$('#acDept').value});render();toast('已建立帳號「'+nm+'」，首次登入會要求改密碼');}
 function renderAttAcc(){
   const roles={主管:'b-warn',組長:'b-blue',客服:'b-gray'};
-  return `<details class="fold"><summary>＋ 新增帳號</summary><div class="form" style="max-width:520px"><span>中文花名</span><input class="input" id="acNm" value="新同事A"><span>初始密碼</span><input class="input" value="（系統隨機產生）" disabled><span>角色</span><select class="input"><option>客服</option><option>組長</option><option>主管</option></select><span>班別</span><select class="input"><option>早班</option><option>中班</option><option>夜班</option></select><span>部門</span><select class="input"><option>客服1部</option><option>客服2部</option></select></div><button class="btn pri" onclick="toast('已建立帳號「'+$('#acNm').value+'」，首次登入會要求改密碼（示意）')">建立帳號</button></details>
-  ${Object.keys(ATT_DEPTS).map((d,di)=>`<details class="fold mt" ${di===0?'open':''}><summary>${d}・現有帳號 ${attPeople(d).length} 個</summary><table class="tb" style="margin-top:8px"><tr><th>花名</th><th>角色</th><th>班別</th><th>密碼狀態</th><th>最近登入</th><th>操作</th></tr>
-   ${attPeople(d).map(p=>{const g=p.grp,h=hsh(p.nm);return `<tr><td><b>${p.nm}</b></td><td><span class="badge ${roles[p.pos]}">${p.pos}</span></td><td>${g==='主管'?'—':`<span class="badge" style="color:${ATT_GCOL[{早班:'e',中班:'m',夜班:'n'}[g]][0]};background:${ATT_GCOL[{早班:'e',中班:'m',夜班:'n'}[g]][1]}">${g}</span>`}</td><td>${h%5===0?'<span class="badge b-warn">⚠ 仍是初始密碼</span>':'<span class="badge b-ok">✓ 已改密</span>'}</td><td class="muted">11/${30-h%6} ${String(7+h%14).padStart(2,'0')}:${String(h%60).padStart(2,'0')}</td><td><button class="btn" onclick="toast('已重設密碼，新密碼私訊給本人（示意）')">重設密碼</button></td></tr>`;}).join('')}</table></details>`).join('')}`;
+  const accRow=(nm,pos,grp,isNew)=>{const h=hsh(nm);const reset=ATT_PWRESET.has(nm);return `<tr${isNew?' style="background:color-mix(in srgb,var(--ok) 10%,transparent)"':''}><td><b>${nm}</b>${isNew?' <span class="badge b-ok">新建</span>':''}</td><td><span class="badge ${roles[pos]}">${pos}</span></td><td>${grp==='主管'?'—':`<span class="badge" style="color:${ATT_GCOL[{早班:'e',中班:'m',夜班:'n'}[grp]][0]};background:${ATT_GCOL[{早班:'e',中班:'m',夜班:'n'}[grp]][1]}">${grp}</span>`}</td><td>${reset||isNew?'<span class="badge b-warn">🔑 待首次改密</span>':(h%5===0?'<span class="badge b-warn">⚠ 仍是初始密碼</span>':'<span class="badge b-ok">✓ 已改密</span>')}</td><td class="muted">${isNew?'—':`11/${30-h%6} ${String(7+h%14).padStart(2,'0')}:${String(h%60).padStart(2,'0')}`}</td><td><button class="btn" onclick="ATT_PWRESET.add('${nm}');render();toast('已重設 ${nm} 的密碼，新密碼私訊給本人')">重設密碼</button></td></tr>`;};
+  return `<details class="fold"><summary>＋ 新增帳號</summary><div class="form" style="max-width:520px"><span>中文花名</span><input class="input" id="acNm" value="新同事A"><span>初始密碼</span><input class="input" value="（系統隨機產生）" disabled><span>角色</span><select class="input" id="acPos"><option>客服</option><option>組長</option><option>主管</option></select><span>班別</span><select class="input" id="acGrp"><option>早班</option><option>中班</option><option>夜班</option></select><span>部門</span><select class="input" id="acDept"><option>客服1部</option><option>客服2部</option></select></div><button class="btn pri" onclick="attCreateAcc()">建立帳號</button></details>
+  ${Object.keys(ATT_DEPTS).map((d,di)=>{const news=ATT_NEWACC.filter(a=>a.dept===d);return `<details class="fold mt" ${di===0?'open':''}><summary>${d}・現有帳號 ${attPeople(d).length+news.length} 個</summary><table class="tb" style="margin-top:8px"><tr><th>花名</th><th>角色</th><th>班別</th><th>密碼狀態</th><th>最近登入</th><th>操作</th></tr>
+   ${news.map(a=>accRow(a.nm,a.pos,a.grp,true)).join('')}${attPeople(d).map(p=>accRow(p.nm,p.pos,p.grp,false)).join('')}</table></details>`;}).join('')}`;
 }
 function renderAttLog(){
   return `<div class="card"><h3>班表修改紀錄 <span class="more">在「班表」頁改格子，這裡會即時多一筆</span></h3><div style="overflow-x:auto"><table class="tb"><tr><th>時間</th><th>部門</th><th>人員</th><th>日期</th><th>修改</th><th>操作者</th><th>來源</th></tr>
@@ -876,7 +927,7 @@ function renderTrProg(){
 function trAddNew(){modal(`<h3>登記新人</h3><div class="form"><span>花名</span><input class="input" id="tnNm" value="新同事A"><span>部門</span><select class="input" id="tnDp"><option>客服1部</option><option>客服2部</option></select><span>開訓日</span><input class="input" type="date" value="2026-12-07"></div><div style="text-align:right"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="TR_PPL.push([$('#tnNm').value,$('#tnDp').value,'待開訓',0,'—',0,0,'12/07']);closeModal();render();toast('已登記，開訓當天機器人會私訊新人')">登記</button></div>`);}
 /* 教材預覽與修改 */
 function renderTrEdit(){
-  return `<div class="tr"><div class="toolbar-row"><b>第二章・儲值未到帳怎麼處理</b><span class="muted small">滑鼠移到段落上，右邊會出現「✏ 修改這段」</span><span style="flex:1"></span><button class="btn" onclick="trHist()">🕘 歷史版本（${TR_HIST.length}）</button><button class="btn" onclick="toast('編輯測驗題（示意）')">✏ 編輯測驗題</button></div>
+  return `<div class="tr"><div class="toolbar-row"><b>第二章・儲值未到帳怎麼處理</b><span class="muted small">滑鼠移到段落上，右邊會出現「✏ 修改這段」</span><span style="flex:1"></span><button class="btn" onclick="trHist()">🕘 歷史版本（${TR_HIST.length}）</button></div>
    <div class="card">${TR_TEXT[4].map((p,i)=>`<div class="para-ed">${esc(p)}<button class="btn tp edbtn" onclick="trEdPara(${i})">✏ 修改這段</button></div>`).join('')}</div>
    <div class="small muted mt">培訓老師自己就能改教材：存檔時系統會先體檢，沒問題就當場生效，改壞了可以從歷史版本一鍵還原。</div></div>`;
 }
@@ -931,13 +982,25 @@ function renderJpHome(){
     <div class="rankcol"><h4 style="background:var(--jps);color:var(--jp)">🙋 我的評分</h4><div class="rankrow">本月綜合<b class="score">4.6/5</b></div><div class="rankrow">排名<b>第 4 名</b></div><div class="rankrow">本週點評<b>已收到 2 則</b></div></div>
    </div></div></div>`;
 }
+let jpWkTab='score';
 function renderJpWeekly(){
-  return `<div class="jp"><div class="tabs">${['我收到的點評','本週評分','盤點名單','HRBP 匯總'].map((t,i)=>`<button class="tab ${i===1?'on':''}" onclick="${i===3?"go('jingpin','hrbp')":"toast('切換分頁（示意）')"}">${t}</button>`).join('')}</div>
-  <div class="card" style="overflow-x:auto"><h3>本週評分（11/24～11/30）<span class="more" id="jpSaved">每次修改都會自動儲存</span></h3>
-  <table class="tb"><tr><th>組員</th>${JP_FACETS.map(f=>`<th>${f}</th>`).join('')}<th>綜合分</th><th style="min-width:220px">當週表現（一句話）</th><th>⭐ 推薦</th><th></th></tr>
+  const T=[['recv','我收到的點評'],['score','本週評分'],['roster','盤點名單'],['hrbp','HRBP 匯總']];
+  const tabs=`<div class="tabs">${T.map(t=>`<button class="tab ${jpWkTab===t[0]?'on':''}" onclick="${t[0]==='hrbp'?"go('jingpin','hrbp')":`jpWkTab='${t[0]}';render()`}">${t[1]}</button>`).join('')}</div>`;
+  let body='';
+  if(jpWkTab==='recv'){
+    const rc=[['12/03 組長 阿傑','態度','新人提問很有耐心，主動留到交接後幫忙。',5],['12/02 主管 文凱','專業','儲值問題的判斷準，少了來回。',4],['11/29 組長 阿傑','速度','尖峰時段回覆略慢，可再拆分訊息。',3]];
+    body=`<div class="card"><h3>我收到的點評 <span class="more">本週 ${rc.length} 則</span></h3>${rc.map(r=>`<div style="border-bottom:1px dashed var(--line);padding:9px 0"><div class="small muted">${r[0]}</div><div style="margin:3px 0"><span class="badge b-purple">${r[1]}</span> ${r[2]}</div><div class="stars">${'★'.repeat(r[3])+'☆'.repeat(5-r[3])}</div></div>`).join('')}</div>`;
+  }else if(jpWkTab==='roster'){
+    const need=JP_HR.filter(x=>x.s<3);
+    body=`<div class="card"><h3>盤點名單 <span class="more">自動帶入需關注 ${need.length} 人</span></h3><table class="tb"><tr><th>組員</th><th>綜合分</th><th>標記</th><th>狀態</th><th></th></tr>${need.map(x=>`<tr><td>${cav(x.n)} ${x.n}</td><td><b style="color:#c0392b">${x.s.toFixed(1)}</b></td><td>${x.tags.map(t=>`<span class="gtag">${t}</span>`).join('')}</td><td><span class="badge b-purple">${x.st}</span></td><td><button class="btn" onclick="jpSel='${x.n}';go('jingpin','hrbp')">進 HRBP 盤點 ›</button></td></tr>`).join('')}</table><div class="small muted mt">分數低於 3、連續兩週下滑、或單項 2 分以下的，自動進這張名單。</div></div>`;
+  }else{
+    body=`<div class="card" style="overflow-x:auto"><h3>本週評分（11/24～11/30）<span class="more" id="jpSaved">每次修改都會自動儲存</span></h3>
+  <table class="tb"><tr><th>組員</th>${JP_FACETS.map(f=>`<th>${f}</th>`).join('')}<th>綜合分</th><th style="min-width:220px">當週表現（一句話）</th><th>⭐ 推薦</th></tr>
   ${JP_WEEK.map((w,r)=>`<tr><td style="white-space:nowrap">${cav(w[0])} ${w[0]}</td>${w[1].map((v,c)=>`<td><select class="input facet" onchange="jpScore(${r},${c},this.value)">${[1,2,3,4,5].map(n=>`<option ${n===v?'selected':''}>${n}</option>`).join('')}</select></td>`).join('')}
-    <td class="score" id="jpAvg${r}">${avg(w[1]).toFixed(1)}/5</td><td><input class="input" style="width:100%" value="${esc(w[2])}" oninput="jpSaved()"></td><td style="text-align:center"><input type="checkbox" ${w[3]?'checked':''} onchange="jpSaved()"></td><td><button class="btn pri" onclick="toast('已提交 ${w[0]} 的本週評分')">提交</button></td></tr>`).join('')}</table>
-  <div class="small muted" style="margin-top:8px">分數低於 3、連續兩週下滑、或單項 2 分以下，會自動進到 HRBP 的需關注名單。</div></div></div>`;
+    <td class="score" id="jpAvg${r}">${avg(w[1]).toFixed(1)}/5</td><td><input class="input" style="width:100%" value="${esc(w[2])}" oninput="jpSaved()"></td><td style="text-align:center"><input type="checkbox" ${w[3]?'checked':''} onchange="jpSaved()"></td></tr>`).join('')}</table>
+  <div class="small muted" style="margin-top:8px">改完即時自動儲存；分數低於 3、連續兩週下滑、或單項 2 分以下，會自動進到 HRBP 的需關注名單。</div></div>`;
+  }
+  return `<div class="jp">${tabs}${body}</div>`;
 }
 function jpScore(r,c,v){JP_WEEK[r][1][c]=+v;$('#jpAvg'+r).textContent=avg(JP_WEEK[r][1]).toFixed(1)+'/5';jpSaved();}
 function jpSaved(){const d=new Date();$('#jpSaved').textContent='✓ 已自動儲存 '+d.toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'});}
@@ -949,7 +1012,7 @@ function renderJpHr(){
   const p=JP_HR.find(x=>x.n===jpSel);const bad=p.s<3;
   return `<div class="jp"><div class="grid" style="grid-template-columns:280px 1fr">
    <div class="card">${secs.map(s=>{const l=JP_HR.filter(x=>x.sec===s[0]);return `<details class="hrsec" open><summary>${s[1]}　<span class="muted small">${l.length} 人</span></summary>${l.length?l.map(x=>`<div class="person ${x.n===jpSel?'on':''}" onclick="jpSel='${x.n}';render()">${cav(x.n)}<b>${x.n}</b><span class="badge" style="background:${x.s>=4.5?'#e5f7ee':'#fde9e4'};color:${x.s>=4.5?'#0f9d6b':'#c0392b'}">${x.s.toFixed(1)}</span><span class="badge b-purple" style="margin-left:auto">${x.st}</span></div>`).join(''):'<div class="muted small" style="padding:4px 8px">目前沒有</div>'}</details>`;}).join('')}</div>
-   <div class="card"><div style="display:flex;align-items:center;gap:10px">${cav(p.n)}<h2 style="margin:0;font-size:18px">${p.n}</h2><span class="badge" style="background:${bad?'#fde9e4':'#e5f7ee'};color:${bad?'#c0392b':'#0f9d6b'}">${bad?(p.s<2?'風險':'需改善'):'優秀'}</span><span class="badge b-purple">${p.st}</span><span style="flex:1"></span><button class="btn" onclick="toast('已匯出 PDF（示意）')">📄 匯出 PDF</button></div>
+   <div class="card"><div style="display:flex;align-items:center;gap:10px">${cav(p.n)}<h2 style="margin:0;font-size:18px">${p.n}</h2><span class="badge" style="background:${bad?'#fde9e4':'#e5f7ee'};color:${bad?'#c0392b':'#0f9d6b'}">${bad?(p.s<2?'風險':'需改善'):'優秀'}</span><span class="badge b-purple">${p.st}</span><span style="flex:1"></span><button class="btn" onclick="window.print()">📄 列印／存 PDF</button></div>
     <div style="margin:8px 0">${p.tags.map(t=>`<span class="gtag">${t}</span>`).join('')}</div>
     <div class="grid g2"><div><b class="small">近 6 週綜合分</b>${line(p.tr,['W43','W44','W45','W46','W47','W48'],bad?'#dd4d4d':'#0f9d6b',360,110)}</div>
      <div><b class="small">本週六個面向</b>${JP_FACETS.map((f,i)=>`<div class="fbar"><span>${f}</span><span class="tr2"><i style="width:${p.f[i]*20}%;background:${p.f[i]<=2?'#dd4d4d':(p.f[i]>=5?'#0f9d6b':'#6d5ef0')}"></i></span><b>${p.f[i]}</b></div>`).join('')}</div></div>
@@ -958,13 +1021,28 @@ function renderJpHr(){
   </div></div>`;
 }
 const JP_POS=[['客服1部 早班組長','阿傑','12/31',4,['小美','淑芬','雅婷','志明'],2],['客服1部 夜班組長','宗翰','12/31',1,['小芳'],2],['客服2部 中班副組長','（新設）','—',3,['欣怡','育誠','佳蓉'],2]];
+let jpCompTab='manage';
 function renderJpComp(){
-  return `<div class="jp"><div class="tabs">${['競聘管理','結案活動','報名史查詢','修改紀錄'].map((t,i)=>`<button class="tab ${i===0?'on':''}" onclick="toast('切換分頁（示意）')">${t}</button>`).join('')}</div>
-   <div class="card" style="padding:0;overflow:hidden"><div class="jphead"><h2>2026 年 12 月・組長競聘</h2><span class="badge" style="background:#d7f5e6;color:#0f7a52">進行中</span><span style="flex:1"></span><button class="btn" style="background:#c8632a;border-color:#c8632a;color:#fff" onclick="jpApply()">我要報名</button></div>
+  const T=[['manage','競聘管理'],['closed','結案活動'],['history','報名史查詢'],['log','修改紀錄']];
+  const tabs=`<div class="tabs">${T.map(t=>`<button class="tab ${jpCompTab===t[0]?'on':''}" onclick="jpCompTab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>`;
+  let body='';
+  if(jpCompTab==='manage'){
+    body=`<div class="card" style="padding:0;overflow:hidden"><div class="jphead"><h2>2026 年 12 月・組長競聘</h2><span class="badge" style="background:#d7f5e6;color:#0f7a52">進行中</span><span style="flex:1"></span><button class="btn" style="background:#c8632a;border-color:#c8632a;color:#fff" onclick="jpApply()">我要報名</button></div>
     <div class="grid g4" style="padding:14px">${[['開放職位','3 個'],['已報名',JP_POS.reduce((a,p)=>a+p[3],0)+' 人'],['收件截止','12/10'],['剩餘','10 天']].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="n">${k[1]}</div></div>`).join('')}</div>
     <div style="padding:0 14px 14px;overflow-x:auto"><table class="tb"><tr><th>競聘職位</th><th>現任</th><th>任期到期</th><th>已收件</th><th>收件人</th><th>最低</th><th>狀態</th></tr>
      ${JP_POS.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4].join('、')}</td><td>${p[5]}</td><td><span class="badge ${p[3]>=p[5]?'b-ok':'b-warn'}">${p[3]>=p[5]?'達標':'未達標'}</span></td></tr>`).join('')}</table>
-     <div class="small muted" style="margin-top:8px">換屆結果到期後，會自動寫進考勤系統的職級和機器人權限，不用再手動改。</div></div></div></div>`;
+     <div class="small muted" style="margin-top:8px">換屆結果到期後，會自動寫進考勤系統的職級和機器人權限，不用再手動改。</div></div></div>`;
+  }else if(jpCompTab==='closed'){
+    const cl=[['2026/11','夜班副組長','林宗翰','4 人','已公告'],['2026/09','客服2部 品質組長','周佳蓉','6 人','已公告'],['2026/07','客服1部 早班組長','陳阿傑','5 人','已公告']];
+    body=`<div class="card"><h3>結案活動 <span class="more">近 3 場</span></h3><table class="tb"><tr><th>月份</th><th>競聘職位</th><th>當選</th><th>報名人數</th><th>狀態</th></tr>${cl.map(c=>`<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td>${cav(c[2])} ${c[2]}</td><td>${c[3]}</td><td><span class="badge b-ok">${c[4]}</span></td></tr>`).join('')}</table></div>`;
+  }else if(jpCompTab==='history'){
+    const hs=[['冠宇','2026/12','組長競聘','審核中'],['小芳','2026/11','夜班副組長','未當選'],['佳蓉','2026/09','品質組長','當選'],['欣怡','2026/09','品質組長','未當選']];
+    body=`<div class="card"><h3>報名史查詢</h3><input class="input" placeholder="搜尋 花名／職位" oninput="jpHisQ=this.value;render()" style="min-width:220px;margin-bottom:10px"><table class="tb"><tr><th>花名</th><th>報名月份</th><th>競聘職位</th><th>結果</th></tr>${hs.filter(h=>!window.jpHisQ||(h[0]+h[2]).includes(window.jpHisQ)).map(h=>`<tr><td>${cav(h[0])} ${h[0]}</td><td>${h[1]}</td><td>${h[2]}</td><td><span class="badge ${h[3]==='當選'?'b-ok':h[3]==='審核中'?'b-warn':'b-gray'}">${h[3]}</span></td></tr>`).join('')}</table></div>`;
+  }else{
+    const lg=[['12/05 10:12','阿傑','把「夜班副組長」最低收件數改為 2'],['12/03 16:40','文凱','新增競聘職位「客服2部 中班副組長」'],['12/01 09:05','系統','12 月組長競聘開放報名']];
+    body=`<div class="card"><h3>修改紀錄</h3><div class="tl" style="margin-top:4px">${lg.map(e=>`<div style="border-bottom:1px dashed var(--line);padding:8px 0"><span class="muted small">${e[0]}・${e[1]}</span><div>${e[2]}</div></div>`).join('')}</div></div>`;
+  }
+  return `<div class="jp">${tabs}${body}</div>`;
 }
 function jpApply(){modal(`<h3>報名競聘</h3><div class="form"><span>報名職位</span><select class="input" id="jpPos">${JP_POS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')}</select><span>花名</span><input class="input" id="jpNm" value="冠宇"><span>報名理由</span><textarea class="input" style="height:70px">想帶夜班同事一起把報備準時率拉上來。</textarea></div><div style="text-align:right"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="const p=JP_POS[$('#jpPos').value];p[3]++;p[4].push($('#jpNm').value);closeModal();render();toast('報名成功！')">送出報名</button></div>`);}
 const JP_WF=[['客訴回覆範本產生器',3,'已審核',4.8,'小美','客服1部'],['儲值問題快速查單',2,'已審核',4.5,'怡君','客服2部'],['夜班交接清單整理',1,'待審核',0,'宗翰','客服1部'],['常見問題翻譯小幫手',4,'已審核',4.2,'佳蓉','客服2部'],['每日報表一鍵整理',1,'待審核',0,'阿傑','客服1部'],['用戶情緒判斷提示',2,'已審核',4.6,'淑芬','客服1部']];
@@ -983,7 +1061,7 @@ function jpWfAdd(){modal(`<h3>登記工作流</h3><div class="form"><span>名稱
 function renderJpRank(){
   const rows=[['小美','組員','客服1部',96.5,'S','全勤','獲獎 #1',3000],['怡君','組員','客服2部',95.2,'S','全勤','獲獎 #2',2000],['佳蓉','副組長','客服2部',94.8,'S','遲到 1 次','獲獎 #3',1500],['淑芬','組員','客服1部',92.1,'S','全勤','—',0],['承恩','組長','客服2部',90.6,'S','全勤','—',0],['家豪','組員','客服1部',88.9,'A','病假 1 天','—',0],['志明','組員','客服1部',71.3,'C','曠職 1 次','停發・考勤',0]];
   const rc={組員:'#3f72e6',副組長:'#0f9d6b',組長:'#e0992b'},gc={S:'b-ok',A:'b-blue',B:'b-warn',C:'b-bad'};const tot=rows.reduce((a,r)=>a+r[7],0);
-  return `<div class="jp"><div class="toolbar-row"><b>2026 年 11 月・月度績效排行</b><span style="flex:1"></span><button class="btn" onclick="toast('已匯出（示意）')">⬇ 匯出</button><button class="btn pri" onclick="toast('📢 已發布到主頁')">📢 發布到主頁</button></div>
+  return `<div class="jp"><div class="toolbar-row"><b>2026 年 11 月・月度績效排行</b><span style="flex:1"></span><button class="btn" onclick='dlCSV("績效排行_2026-11.csv",["名次","姓名","角色","部門","綜合得分","檔位","考勤","獎金資格","獎金"],[${rows.map((r,i)=>`[${i+1},"${r[0]}","${r[1]}","${r[2]}",${r[3]},"${r[4]}","${r[5]}","${r[6]}",${r[7]}]`).join(",")}])'>⬇ 匯出</button><button class="btn pri" onclick="toast('📢 已發布到主頁，主管與組員登入後即可看到')">📢 發布到主頁</button></div>
    <div class="card" style="padding:0;overflow-x:auto"><table class="tb"><tr><th>名次</th><th>姓名</th><th>角色</th><th>部門</th><th>綜合得分</th><th>檔位</th><th>考勤</th><th>獎金資格</th><th>獎金</th><th>占比</th></tr>
    ${rows.map((r,i)=>`<tr><td><b>${i+1}</b></td><td style="white-space:nowrap">${cav(r[0])} ${r[0]}</td><td><span class="badge" style="color:${rc[r[1]]};background:${rc[r[1]]}1f">${r[1]}</span></td><td>${r[2]}</td><td><b>${r[3]}</b></td><td><span class="badge ${gc[r[4]]}">${r[4]}</span></td><td>${r[5]}</td><td><span class="badge ${r[6].startsWith('獲獎')?'b-ok':(r[6].startsWith('停發')?'b-bad':'b-gray')}">${r[6]}</span></td><td>${r[7]?r[7].toLocaleString():'—'}</td><td>${r[7]?(r[7]/tot*100).toFixed(0)+'%':'—'}</td></tr>`).join('')}</table></div>
    <div class="small muted mt">檔位：S ≥ 90、A ≥ 80、B ≥ 70、C < 70；考勤有曠職的當月獎金停發。</div></div>`;
@@ -1004,35 +1082,50 @@ sys({id:'aidash',icon:'📊',name:'AI 數據看板',co:true,desc:'彙整客服 A
  {id:'handoff',name:'轉人工分析',render:renderAiHandoff},
  {id:'report',name:'報告產線',render:renderAiReport},
 ]});
+let adRange=2;
+const AD_RANGES=['今日','昨日','近 7 天','近 30 天'];
+function adData(i){
+  const f=[0.148,0.141,1,4.28][i];
+  const base=[['客服1部',4820,9630,81.2,820,17.0],['客服2部',3960,7710,76.5,1010,25.5],['子公司 A',2140,4100,72.8,690,32.2],['子公司 B',1560,3020,84.1,190,12.2]];
+  const depts=base.map(d=>[d[0],Math.round(d[1]*f),Math.round(d[2]*f),d[3],Math.round(d[4]*f),d[5]]);
+  const conv=depts.reduce((s,d)=>s+d[1],0),replies=depts.reduce((s,d)=>s+d[2],0),handoff=depts.reduce((s,d)=>s+d[4],0);
+  const resolve=[78.2,77.9,78.6,79.1][i],delta=['+1.4%','−0.3%','+2.1%','+3.0%'][i];
+  const hAuto=Math.round(handoff*0.49),hUser=Math.round(handoff*0.36),hManual=handoff-hAuto-hUser;
+  const t7=[10810,11240,11930,11420,12010,12200,12480];
+  const trend=i===3?Array.from({length:30},(_,k)=>Math.round(10600+Math.sin(k/3.2)*520+k*62)):i<2?t7.map(v=>Math.round(v*f)):t7;
+  const top=[['影片無法播放',412],['儲值未到帳',356],['帳號登入失敗',298],['會員退訂',207],['廣告太多',154]].map(t=>[t[0],Math.max(1,Math.round(t[1]*f))]);
+  return {depts,conv,replies,handoff,resolve,delta,hAuto,hUser,hManual,trend,top,rate:(handoff/conv*100)};
+}
 function renderAiDash(){
-  const depts=[['客服1部',4820,9630,81.2,820,17.0],['客服2部',3960,7710,76.5,1010,25.5],['子公司 A',2140,4100,72.8,690,32.2],['子公司 B',1560,3020,84.1,190,12.2]];
-  const worst=depts.slice().sort((a,b)=>b[5]-a[5])[0];
+  const d=adData(adRange),worst=d.depts.slice().sort((a,b)=>b[5]-a[5])[0];
   const rateBadge=r=>`<span class="badge ${r<20?'b-ok':(r<=30?'b-warn':'b-bad')}">${r.toFixed(1)}%</span>`;
-  return `<div class="toolbar-row"><div class="tabs" style="margin:0">${['今日','昨日','近7天','近30天'].map((t,i)=>`<button class="tab ${i==2?'on':''}" onclick="this.parentNode.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));this.classList.add('on');toast('已切換：${t}（示意）')">${t}</button>`).join('')}</div>
-    <span class="sp" style="flex:1"></span><button class="btn" onclick="toast('已匯出 CSV（示意）')">⬇ 匯出</button><button class="btn pri" onclick="go('aidash','report')">生成報告</button></div>
-  <div class="card" style="background:#eaf3fe;border-color:#cfe2fb;color:#1f4f8a;display:flex;gap:18px;flex-wrap:wrap;font-size:12.8px"><b>● 每 20 秒刷新</b><span>在線用戶 <b>312</b></span><span>客服在線 <b>24</b></span><span>AI 處理中 <b>187</b></span><span>人工處理中 <b>41</b></span><span>排隊 <b>6</b></span></div>
-  ${worst[5]>30?`<div class="banner mt" style="background:#fdecec;border-left-color:#e24b4a"><span>⚠️</span><b>預警：</b>${worst[0]} 轉人工率 ${worst[5]}% 已超過 30% 門檻，請留意。</div>`:''}
+  const xlab=adRange===3?Array.from({length:30},(_,k)=>k%5===0?(k+1)+'':''):DAYS7;
+  return `<div class="ad">
+  <div class="adfilter"><b style="font-size:15px">總數據看板</b><span class="adseg">${AD_RANGES.map((t,i)=>`<button class="${i===adRange?'on':''}" onclick="adRange=${i};render()">${t}</button>`).join('')}</span>
+    <span style="flex:1"></span><button class="btn" onclick='dlCSV("AI看板_部門明細_'+AD_RANGES[adRange].replace(/ /g,"")+'.csv",["部門／子公司","總會話量","AI回覆條數","AI解決率%","轉人工量","轉人工率%"],adData(adRange).depts)'>⬇ 匯出明細</button><button class="btn pri" onclick="go('aidash','report')">生成報告</button></div>
+  <div class="rtbar"><b><span class="lv"></span>即時・每 20 秒刷新</b><span>在線用戶 <b>312</b></span><span>客服在線 <b>24</b></span><span>AI 處理中 <b>187</b></span><span>人工處理中 <b>41</b></span><span>排隊 <b>6</b></span></div>
+  ${worst[5]>30?`<div class="banner mt" style="background:rgba(226,75,74,.12);border-left-color:#e24b4a;color:inherit"><span>⚠️</span><b>預警：</b>${worst[0]} 轉人工率 ${worst[5]}% 已超過 30% 門檻，請留意。</div>`:''}
   <div class="grid g4 mt">
-    <div class="card kpi" style="border-left:3px solid #378ADD"><div class="l">總會話量</div><div class="n">12,480 <span class="small muted">個</span></div>${spark([10.8,11.2,11.9,11.4,12.0,12.2,12.48],'#378ADD',160,30)}</div>
-    <div class="card kpi" style="border-left:3px solid #1D9E75;display:flex;gap:10px;align-items:center"><div style="flex:1"><div class="l">AI 解決率</div><div class="n">78.6<span class="small muted">%</span></div><div class="s">較上週 +2.1%</div></div>${donut([{v:78.6,c:'#1D9E75'},{v:21.4,c:'#e1f5ee'}],'','',70)}</div>
-    <div class="card kpi" style="border-left:3px solid #BA7517"><div class="l">轉人工量</div><div class="n">2,710 <span class="small muted">個</span></div><div class="s">AI 自動 1,320・用戶要求 980・客服手動 410</div><div class="s">轉人工率 21.7%</div></div>
-    <div class="card kpi" style="border-left:3px solid #534AB7"><div class="l">AI 回覆條數</div><div class="n">24,460 <span class="small muted">條</span></div><div class="s">平均 1.96 條／會話</div></div>
+    <div class="card kpi" style="border-top:3px solid #378ADD"><div class="l">總會話量</div><div class="n">${d.conv.toLocaleString()} <span class="small muted">個</span></div>${spark(d.trend.map(v=>v/1000),'#378ADD',160,30)}</div>
+    <div class="card kpi" style="border-top:3px solid #1D9E75;display:flex;gap:10px;align-items:center"><div style="flex:1"><div class="l">AI 解決率</div><div class="n">${d.resolve}<span class="small muted">%</span></div><div class="s">較上期 ${d.delta}</div></div>${donut([{v:d.resolve,c:'#1D9E75'},{v:100-d.resolve,c:'rgba(29,158,117,.16)'}],'','',70)}</div>
+    <div class="card kpi" style="border-top:3px solid #BA7517"><div class="l">轉人工量</div><div class="n">${d.handoff.toLocaleString()} <span class="small muted">個</span></div><div class="s">AI 自動 ${d.hAuto.toLocaleString()}・用戶要求 ${d.hUser.toLocaleString()}・客服手動 ${d.hManual.toLocaleString()}</div><div class="s">轉人工率 ${d.rate.toFixed(1)}%</div></div>
+    <div class="card kpi" style="border-top:3px solid #534AB7"><div class="l">AI 回覆條數</div><div class="n">${d.replies.toLocaleString()} <span class="small muted">條</span></div><div class="s">平均 ${(d.replies/d.conv).toFixed(2)} 條／會話</div></div>
   </div>
-  <div class="card mt"><h3>趨勢 <span class="more">近 7 日 ↑4.2%</span></h3>
+  <div class="card mt"><h3>趨勢 <span class="more">${AD_RANGES[adRange]}</span></h3>
     <div class="tabs">${['總會話量','AI 解決率','轉人工量'].map((t,i)=>`<button class="tab ${i==0?'on':''}" onclick="aiTrend(this,${i})">${t}</button>`).join('')}</div>
-    <div id="aiTrend">${bars([10810,11240,11930,11420,12010,12200,12480],DAYS7,'#378ADD',560,150,v=>v.toLocaleString())}</div></div>
+    <div id="aiTrend">${bars(d.trend,xlab,'#378ADD',560,150,v=>v.toLocaleString())}</div></div>
   <div class="grid mt" style="grid-template-columns:2fr 1fr">
     <div class="card"><h3>部門明細</h3><table class="tb"><tr><th>部門／子公司</th><th>總會話量</th><th>AI 回覆條數</th><th>AI 解決率</th><th>轉人工量</th><th>轉人工率</th></tr>
-      ${depts.map(d=>`<tr><td>${d[0]}</td><td>${d[1].toLocaleString()}</td><td>${d[2].toLocaleString()}</td><td>${d[3]}%</td><td>${d[4]}</td><td>${rateBadge(d[5])}</td></tr>`).join('')}</table></div>
-    <div class="card"><h3>高頻問題 Top 5</h3>${[['影片無法播放',412],['儲值未到帳',356],['帳號登入失敗',298],['會員退訂',207],['廣告太多',154]].map((t,i)=>`<div style="display:flex;align-items:center;gap:8px;margin:7px 0"><span class="badge b-blue">${i+1}</span><span style="flex:1">${t[0]}</span><b>${t[1]}</b></div>`).join('')}</div>
-  </div>`;
+      ${d.depts.map(r=>`<tr><td>${r[0]}</td><td>${r[1].toLocaleString()}</td><td>${r[2].toLocaleString()}</td><td>${r[3]}%</td><td>${r[4].toLocaleString()}</td><td>${rateBadge(r[5])}</td></tr>`).join('')}</table></div>
+    <div class="card"><h3>高頻問題 Top 5</h3>${d.top.map((t,i)=>`<div style="display:flex;align-items:center;gap:8px;margin:7px 0"><span class="badge b-blue">${i+1}</span><span style="flex:1">${t[0]}</span><b>${t[1].toLocaleString()}</b></div>`).join('')}</div>
+  </div></div>`;
 }
 function aiTrend(btn,i){
   btn.parentNode.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
-  const el=$('#aiTrend');
-  if(i===0)el.innerHTML=bars([10810,11240,11930,11420,12010,12200,12480],DAYS7,'#378ADD',560,150,v=>v.toLocaleString());
-  if(i===1)el.innerHTML=line([74.1,75.0,74.6,76.2,77.3,77.8,78.6],DAYS7,'#1D9E75',560,130,'%');
-  if(i===2)el.innerHTML=bars([2980,2870,2910,2790,2760,2730,2710],DAYS7,'#BA7517',560,150,v=>v.toLocaleString());
+  const d=adData(adRange),el=$('#aiTrend'),xlab=adRange===3?Array.from({length:30},(_,k)=>k%5===0?(k+1)+'':''):DAYS7;
+  if(i===0)el.innerHTML=bars(d.trend,xlab,'#378ADD',560,150,v=>v.toLocaleString());
+  if(i===1)el.innerHTML=line(adRange===3?Array.from({length:30},(_,k)=>+(75.5+k*0.12+Math.sin(k/4)*0.6).toFixed(1)):[74.1,75.0,74.6,76.2,77.3,77.8,78.6],xlab,'#1D9E75',560,130,'%');
+  if(i===2)el.innerHTML=bars(d.trend.map(v=>Math.round(v*0.217)),xlab,'#BA7517',560,150,v=>v.toLocaleString());
 }
 /* 轉人工分析 */
 function renderAiHandoff(){
@@ -1040,7 +1133,7 @@ function renderAiHandoff(){
   const reasons=[['用戶明確要求人工',980],['AI 無法理解問題',640],['多輪仍未解決',520],['敏感／投訴關鍵詞',310],['用戶情緒激動',160],['其他',100]];
   const mx=Math.max(...reasons.map(r=>r[1]));
   const rb=r=>`<span class="badge ${r<20?'b-ok':(r<=30?'b-warn':'b-bad')}">${r.toFixed(1)}%</span>`;
-  return `<div class="grid g5">${[['轉人工總量','2,710','本週'],['轉人工率','21.7%','較上週 −0.6%'],['AI 自動轉','1,320','49%'],['用戶要求','980','36%'],['客服手動','410','15%']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="n">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('')}</div>
+  return `<div class="ad"><div class="grid g5">${[['轉人工總量','2,710','本週'],['轉人工率','21.7%','較上週 −0.6%'],['AI 自動轉','1,320','49%'],['用戶要求','980','36%'],['客服手動','410','15%']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="n">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('')}</div>
   <div class="grid g2 mt">
     <div class="card"><h3>轉人工來源</h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${donut(src,'2,710','本週',130)}
       <div class="small" style="line-height:2"><div><i style="display:inline-block;width:9px;height:9px;background:#BA7517;border-radius:2px"></i> AI 自動轉 1,320（49%）</div><div><i style="display:inline-block;width:9px;height:9px;background:#378ADD;border-radius:2px"></i> 用戶主動要求 980（36%）</div><div><i style="display:inline-block;width:9px;height:9px;background:#534AB7;border-radius:2px"></i> 客服手動轉 410（15%）</div></div></div></div>
@@ -1051,14 +1144,14 @@ function renderAiHandoff(){
     <div class="card"><h3>各部門／子公司轉人工率</h3><div style="overflow-x:auto"><table class="tb"><tr><th>部門／子公司</th><th>轉人工量</th><th>轉人工率</th><th>主要原因</th></tr>
       ${[['客服1部',820,17.0,'多輪未解決'],['客服2部',1010,25.5,'用戶要求人工'],['子公司 A',690,32.2,'AI 無法理解'],['子公司 B',190,12.2,'敏感詞']].map(d=>`<tr><td>${d[0]}</td><td>${d[1].toLocaleString()}</td><td>${rb(d[2])}</td><td class="muted">${d[3]}</td></tr>`).join('')}</table></div>
       <div class="small muted mt">口徑：轉人工量 ÷ 總會話量（同一會話多次轉人工只計一次）；>30% 標紅並進預警。</div></div>
-  </div>`;
+  </div></div>`;
 }
 /* 報告產線 */
 function renderAiReport(){
   const sched=[['每日 AI 日報','每天 09:30','主管群','✅ 已送達','今天 09:30'],['每週 BI 報告','每週一 09:30','主管群 ＋ 郵件','✅ 已送達','12/01 09:31'],['月度解決率報告','每月 1 日','管理層','🕓 待產出','—']];
   const recent=[['日報','12/07','AI 日報','自動','✅ 已送達 09:30'],['日報','12/06','AI 日報','自動','✅ 已送達 09:30'],['BI','11/24～11/30','每週 BI 報告','自動','✅ 已送達'],['反饋','12/06','轉人工分析','手動','✅ 已下載'],['日報','12/05','AI 日報','自動','⚠ 延遲 11 分（已補發）']];
   const cache=[['首屏 KPI','home','命中','08:00 重建','98.6%'],['趨勢圖','trend:7d','命中','08:00 重建','95.1%'],['部門明細','dept','命中','08:00 重建','93.4%'],['轉人工分布','handoff','重算','即時','—']];
-  return `<div class="toolbar-row"><b>報告產線</b><span class="muted small">日報／週報／BI 自動產出與送達，首屏走預生成快取</span><span style="flex:1"></span><button class="btn pri" onclick="toast('報告生成中…（示意）')">＋ 立即生成報告</button></div>
+  return `<div class="ad"><div class="toolbar-row"><b>報告產線</b><span class="muted small">日報／週報／BI 自動產出與送達，首屏走預生成快取</span><span style="flex:1"></span><button class="btn pri" onclick='dlCSV("AI看板_最近產出報告.csv",["類型","區間／日期","名稱","來源","狀態"],[["日報","12/07","AI 日報","自動","已送達 09:30"],["日報","12/06","AI 日報","自動","已送達 09:30"],["BI","11/24~11/30","每週 BI 報告","自動","已送達"]])'>⬇ 匯出報告清單</button></div>
   <div class="grid g3">${sched.map(s=>`<div class="card"><h3>${s[0]}</h3><div class="small" style="line-height:2"><span class="muted">排程</span>　${s[1]}<br><span class="muted">送達</span>　${s[2]}<div style="margin-top:6px"><span class="badge ${s[3].includes('已送達')?'b-ok':'b-warn'}">${s[3]}</span> <span class="muted">${s[4]}</span></div></div></div>`).join('')}</div>
   <div class="banner mt" style="border-left-color:#378ADD;background:#eaf3fe;color:#1f4f8a"><span>🛎</span><div><b>送達監測：</b>報告沒發出去（群組沒配、API 失敗、逾時）一定會在監控群出聲提醒並登記，不會靜默。本週補發 1 次。</div></div>
   <div class="grid g2 mt">
@@ -1067,7 +1160,7 @@ function renderAiReport(){
     <div class="card"><h3>預生成快取 <span class="more">首屏不現算</span></h3><div style="overflow-x:auto"><table class="tb"><tr><th>內容</th><th>鍵</th><th>狀態</th><th>重建</th><th>命中率</th></tr>
       ${cache.map(c=>`<tr><td>${c[0]}</td><td class="muted">${c[1]}</td><td><span class="badge ${c[2]==='命中'?'b-ok':'b-warn'}">${c[2]}</span></td><td class="muted">${c[3]}</td><td>${c[4]}</td></tr>`).join('')}</table></div>
       <div class="small muted mt">首屏要的數字每天 08:00 預生成進快取，開頁直接讀、不每次現算。</div></div>
-  </div>`;
+  </div></div>`;
 }
 
 /* ================= 路由與外殼 ================= */
