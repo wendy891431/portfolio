@@ -368,9 +368,10 @@ function donut(segs,center,sub,size=120){
   return `<svg width="${size}" height="${size}" viewBox="0 0 120 120">${arcs}<text x="60" y="58" text-anchor="middle" style="font-size:20px;font-weight:700;fill:var(--ink)">${center}</text><text x="60" y="76" text-anchor="middle">${sub}</text></svg>`;
 }
 function bars(vals,labels,color,w=520,h=170,fmt=v=>v){
-  const mx=Math.max(...vals)*1.15,bw=w/vals.length*.56,gap=w/vals.length;
-  return `<svg width="100%" style="max-height:210px" viewBox="0 0 ${w} ${h+22}">`+vals.map((v,i)=>{const bh=v/mx*h,x=i*gap+(gap-bw)/2,op=i===vals.length-1?1:(i>=vals.length-3?.7:.4);
-    return `<rect x="${x}" y="${h-bh}" width="${bw}" height="${bh}" rx="5" fill="${color}" opacity="${op}"/><text x="${x+bw/2}" y="${h-bh-5}" text-anchor="middle">${fmt(v)}</text><text x="${x+bw/2}" y="${h+16}" text-anchor="middle">${labels[i]}</text>`;}).join('')+`</svg>`;
+  const mx=Math.max(...vals)*1.15,bw=w/vals.length*.56,gap=w/vals.length,dense=vals.length>12;
+  return `<svg width="100%" style="max-height:210px" viewBox="0 0 ${w} ${h+22}">`+vals.map((v,i)=>{const bh=v/mx*h,x=i*gap+(gap-bw)/2,last=i===vals.length-1,op=last?1:(i>=vals.length-3?.7:.4);
+    const val=(!dense||last)?`<text x="${x+bw/2}" y="${h-bh-5}" text-anchor="middle">${fmt(v)}</text>`:'';
+    return `<rect x="${x}" y="${h-bh}" width="${bw}" height="${bh}" rx="5" fill="${color}" opacity="${op}"><title>${labels[i]}：${fmt(v)}</title></rect>${val}<text x="${x+bw/2}" y="${h+16}" text-anchor="middle">${labels[i]}</text>`;}).join('')+`</svg>`;
 }
 function line(vals,labels,color,w=520,h=150,unit=''){
   const mx=Math.max(...vals)+3,mn=Math.min(...vals)-3,r=mx-mn,step=w/(vals.length-1);
