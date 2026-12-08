@@ -417,7 +417,6 @@ sys({id:'home',icon:'🏠',name:'首頁',desc:'統一入口的首頁：登入一
 
 function renderAbout(){
   const list=SYS.filter(s=>s.id!=='home');
-  const TECH={feedback:['Flask','SQLite','Telegram Bot','狀態機'],attend:['排班引擎','多表同步','Telegram Bot','SSO'],training:['關卡引擎','Web＋Bot','教材編輯'],jingpin:['評分彙總','競聘流程','工作流庫','角色權限'],aidash:['ETL','資料視覺化','快取預生成']};
   const pages=list.reduce((a,s)=>a+s.pages.length,0);
   const stat=(n,l)=>`<div class="kpi" style="text-align:center"><div class="n" style="color:#fff">${n}</div><div class="l" style="color:#fff;opacity:.9">${l}</div></div>`;
   return `<div class="hero"><h1>溫蒂 Wendy</h1>
@@ -441,7 +440,6 @@ function renderAbout(){
   <div class="grid g3">${list.map(s=>`<div class="card syscard" onclick="go('${s.id}','${s.pages[0].id}')">
       <div style="display:flex;align-items:center;gap:8px"><span class="ic">${s.icon}</span><b>${s.name}</b>${s.co?'<span class="badge b-gray">共同開發</span>':''}<span class="badge b-gray" style="margin-left:auto">${s.pages.length} 頁</span></div>
       <span class="muted small">${s.desc}</span>
-      <div class="pages">${(TECH[s.id]||[]).map(t=>`<span class="badge b-purple">${t}</span>`).join('')}</div>
       <div class="pages">${s.pages.map(p=>`<span class="badge b-blue">${p.name}</span>`).join('')}</div></div>`).join('')}
     <div class="card syscard" onclick="go('home','portal')"><div style="display:flex;align-items:center;gap:8px"><span class="ic">🧭</span><b>統一入口首頁</b></div>
       <span class="muted small">把各系統放在同一個入口，依角色顯示不同首頁。</span>
