@@ -67,7 +67,20 @@ a{color:var(--pri);text-decoration:none}
 .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .pill.demo{background:#fff6d8;border-color:#f0d27a;color:#7a5a00}
 body.dark .pill.demo{background:#3b3214;border-color:#6d5a1d;color:#f2d68a}
-.roundbtn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.roundbtn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:box-shadow .2s,border-color .2s,transform .2s}
+.roundbtn:hover{border-color:var(--pri);color:var(--pri);box-shadow:0 0 14px var(--glow);transform:translateY(-1px)}
+/* 滑鼠懸停反饋（按鈕／頁籤） */
+.btn{transition:box-shadow .2s,border-color .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active,.btn.pri:active,.tab:active{transform:translateY(0) scale(.97)}
+.tab{transition:box-shadow .2s,border-color .2s,color .2s,transform .2s}
+.tab:not(.on):hover{border-color:var(--pri);color:var(--pri);box-shadow:0 0 12px var(--glow-soft);transform:translateY(-1px)}
+.frange button:not(.on):hover,.ftabs button:not(.on):hover,.ad .adseg button:not(.on):hover{color:var(--pri)}
+.syscard{transition:box-shadow .22s,border-color .22s,transform .22s}
+.syscard:hover{transform:translateY(-5px)}
+.nav .item,.nav .sub{transition:background .18s,transform .18s}
+.nav .item:hover,.nav .sub:hover{transform:translateX(2px)}
+.tb tr.click td,.ftb tr.click td{transition:background .15s}
 .content{padding:20px 22px 40px;width:100%}
 .page-title{display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .page-title h1{font-size:20px;margin:0;position:relative;padding-bottom:9px}
@@ -75,8 +88,11 @@ body.dark .pill.demo{background:#3b3214;border-color:#6d5a1d;color:#f2d68a}
 .page-title .desc{color:var(--ink3);font-size:12.5px}
 
 /* ---------- 通用元件 ---------- */
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:box-shadow .2s,border-color .2s;box-shadow:0 2px 10px rgba(37,99,235,.05)}
-.card:hover{box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--pri) 30%,var(--line))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:box-shadow .22s,border-color .22s,transform .22s;box-shadow:0 2px 10px rgba(37,99,235,.05);position:relative}
+/* 滑鼠光斑跟隨（放在背景層，文字不受影響） */
+.card:hover{box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--pri) 30%,var(--line));transform:translateY(-3px);background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--pri) 9%,transparent),transparent 62%),var(--card)}
+.fb .fpanel{position:relative;transition:box-shadow .22s,border-color .22s,transform .22s}
+.fb .fpanel:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--pri) 28%,var(--fl));box-shadow:var(--shadow);background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--pri) 9%,transparent),transparent 62%),var(--fp)}
 .card h3{margin:0 0 12px;font-size:14px;display:flex;align-items:center;gap:8px;position:relative}
 .card h3::after{content:"";position:absolute;left:0;bottom:-4px;width:30px;height:2px;border-radius:2px;background:var(--grad);box-shadow:0 0 9px var(--glow)}
 .card h3 .more{margin-left:auto;font-size:12px;font-weight:400;color:var(--ink3)}
@@ -1195,6 +1211,8 @@ window.addEventListener('hashchange',render);
 $('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');$('#themeBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';};
 function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString('zh-TW',{hour12:false})+' · '+(d.getMonth()+1)+'/'+d.getDate()+' 週'+'日一二三四五六'[d.getDay()];}
 setInterval(tick,1000);tick();
+/* 滑鼠光斑跟隨：更新懸停卡片的 --mx/--my */
+document.addEventListener('pointermove',e=>{const c=e.target.closest('.card,.fb .fpanel,.syscard');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left).toFixed(0)+'px');c.style.setProperty('--my',(e.clientY-r.top).toFixed(0)+'px');},{passive:true});
 document.addEventListener('DOMContentLoaded',render);
 </script>
 </body>
