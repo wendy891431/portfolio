@@ -158,26 +158,27 @@ svg text{fill:var(--ink2);font-size:11px}
 .syscard .pages{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 
 /* ===== 客訴閉環（紙墨風） ===== */
-.fb{--fbg:#f2ece0;--fp:#fbf7ee;--fp2:#f3ede1;--fl:#ddd3c0;--ft:#2b2a26;--ft2:#5d584d;--ft3:#8f887a;--fred:#cf5040;background:var(--fbg);color:var(--ft);border-radius:14px;padding:14px;font-size:13.5px}
-body.dark .fb{--fbg:#101110;--fp:#181a18;--fp2:#1f211e;--fl:#3a3c35;--ft:#f2eee1;--ft2:#d4cec0;--ft3:#b3ada0}
-.fb .fhead{background:var(--fp);border:1px solid var(--fl);border-radius:10px;padding:14px 18px;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.fb{--fp:var(--card);--fp2:#eef4fd;--fl:var(--line);--ft:var(--ink);--ft2:var(--ink2);--ft3:var(--ink3);--fred:var(--bad);background:transparent;color:var(--ft);border-radius:14px;padding:0;font-size:13.5px}
+body.dark .fb{--fp2:#172334}
+.fb .fhead{background:var(--fp);border:1px solid var(--fl);border-radius:12px;padding:16px 18px;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;box-shadow:0 2px 10px rgba(37,99,235,.05)}
 .fb .fhead>.ft2{flex:1;min-width:160px}
-.fb .fhead h2{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;font-size:24px;margin:0;font-weight:700;width:100%}
-.fb .frange{display:flex;gap:4px;border:1px solid var(--fl);border-radius:6px;padding:3px;background:var(--fp2)}
-.fb .frange button{border:0;background:transparent;color:var(--ft2);border-radius:4px;padding:3px 12px;font-size:12.6px}
-.fb .frange button.on{background:var(--ft);color:var(--fbg);font-weight:600}
+.fb .fhead h2{font-size:22px;margin:0;font-weight:700;width:100%;position:relative;padding-bottom:9px}
+.fb .fhead h2::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:3px;border-radius:3px;background:var(--grad);box-shadow:0 0 12px var(--glow)}
+.fb .frange{display:flex;gap:4px;border:1px solid var(--fl);border-radius:8px;padding:3px;background:var(--fp2)}
+.fb .frange button{border:0;background:transparent;color:var(--ft2);border-radius:6px;padding:4px 13px;font-size:12.6px}
+.fb .frange button.on{background:var(--grad);color:#fff;font-weight:600;box-shadow:0 0 12px var(--glow)}
 .fb .htiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.fb .htile{background:var(--fp2);border:1px solid var(--fl);border-radius:8px;padding:10px 12px}
-.fb .htile .hn{font-size:17px;font-weight:700;font-family:"Noto Serif TC",serif;margin-top:2px}
+.fb .htile{background:var(--fp2);border:1px solid var(--fl);border-radius:10px;padding:10px 12px}
+.fb .htile .hn{font-size:17px;font-weight:700;margin-top:2px}
 .fb .evico{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:middle}
 .fb .hbars{display:flex;align-items:flex-end;gap:4px;height:62px;margin-top:10px}
-.fb .hbars i{flex:1;background:#5f9db1;border-radius:2px 2px 0 0;min-height:3px;opacity:.85}
+.fb .hbars i{flex:1;background:var(--grad);border-radius:2px 2px 0 0;min-height:3px;opacity:.9}
 .fb .ft2{color:var(--ft2)} .fb .ft3{color:var(--ft3);font-size:12px}
 .seal{position:absolute;right:16px;top:14px;width:42px;height:42px;background:#b8332a;color:#fff;border-radius:6px;display:grid;place-items:center;font-family:serif;font-weight:700;font-size:21px;transform:rotate(-5deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-.fb .fpanel{background:var(--fp);border:1px solid var(--fl);border-radius:10px;padding:12px 14px;margin-top:12px}
+.fb .fpanel{background:var(--fp);border:1px solid var(--fl);border-radius:12px;padding:12px 14px;margin-top:12px;box-shadow:0 2px 10px rgba(37,99,235,.05)}
 .fb .ftabs{display:flex;gap:6px;flex-wrap:wrap}
 .fb .ftabs button{border:1px solid var(--fl);background:transparent;color:var(--ft2);border-radius:4px;padding:3px 10px;font-size:12.8px}
-.fb .ftabs button.on{background:var(--ft);color:var(--fbg);border-color:var(--ft)}
+.fb .ftabs button.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 0 12px var(--glow)}
 .fb .ftabs .cnt{opacity:.7;margin-left:3px}
 .fgroups{margin-top:10px;font-size:12.5px;color:var(--ft2);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .fgp{background:#e3eef3;color:#3e6f80;border-radius:12px;padding:1px 10px}
@@ -186,24 +187,24 @@ body.dark .fgp{background:#1f3138;color:#9cc6d4}
 table.ftb{width:100%;border-collapse:collapse;font-size:13px}
 .ftb th{text-align:left;font-weight:600;color:var(--ft2);padding:8px 10px;border-bottom:1px solid var(--fl);white-space:nowrap;background:var(--fp2)}
 .ftb td{padding:8px 10px;border-bottom:1px solid var(--fl);vertical-align:top}
-.ftb tr.click{cursor:pointer} .ftb tr.click:hover td{background:color-mix(in srgb,#5f9db1 9%,transparent)}
+.ftb tr.click{cursor:pointer} .ftb tr.click:hover td{background:color-mix(in srgb,var(--pri) 7%,transparent)}
 .idbox{display:inline-block;background:#3b6fb5;color:#fff;border-radius:4px;padding:0 6px;font-weight:700;font-size:12.5px;white-space:nowrap}
 .hang{font-size:11.5px;margin-top:3px;white-space:nowrap} .hang.h1{color:var(--ft3)} .hang.h2{color:#b0723a} .hang.h3{color:var(--fred);font-weight:600}
 .fst{display:inline-block;border:1px solid;border-radius:5px;padding:0 7px;font-size:12px;cursor:pointer;white-space:nowrap}
 .sqbtn{width:27px;height:27px;border:1px solid var(--fl);background:var(--fp2);color:var(--ft2);border-radius:4px;font-size:12px;padding:0}
-.sqbtn:hover{border-color:#5f9db1;color:#3e6f80}
+.sqbtn:hover{border-color:var(--pri);color:var(--pri)}
 .fdetail{display:grid;grid-template-columns:300px 1fr;gap:12px;align-items:start}
 .fdetail .fleft{position:sticky;top:64px}
 dl.kv{display:grid;grid-template-columns:70px 1fr;gap:4px 8px;margin:10px 0 0;font-size:13px}
 dl.kv dt{color:var(--ft3)} dl.kv dd{margin:0}
 .fops{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .fops button{text-align:left;border:1px solid var(--fl);background:var(--fp2);color:var(--ft);border-radius:4px;padding:6px 10px}
-.fops button:hover{border-color:#5f9db1}
+.fops button:hover{border-color:var(--pri);color:var(--pri)}
 .fops hr{border:0;border-top:1px dashed var(--fl);margin:4px 0}
 .ffields{display:grid;grid-template-columns:90px 1fr;gap:6px 10px;margin-top:8px}
 .ffields span{color:var(--ft3)}
 .thumbs{display:flex;gap:8px;margin-top:10px}
-.thumb{width:86px;height:64px;border-radius:6px;background:repeating-linear-gradient(45deg,#d9cfbc,#d9cfbc 6px,#e6dece 6px,#e6dece 12px);display:grid;place-items:center;font-size:11.5px;color:#6d6555;cursor:zoom-in}
+.thumb{width:86px;height:64px;border-radius:6px;background:repeating-linear-gradient(45deg,#d4e2f4,#d4e2f4 6px,#e7effb 6px,#e7effb 12px);display:grid;place-items:center;font-size:11.5px;color:#5b6b82;cursor:zoom-in}
 .tl{position:relative;margin-top:8px}
 .tl .ev{display:grid;grid-template-columns:92px 18px 1fr;gap:6px;padding:5px 0;font-size:13px}
 .tl .ev .tm{color:var(--ft3);font-size:12px}
@@ -213,9 +214,8 @@ dl.kv dt{color:var(--ft3)} dl.kv dd{margin:0}
 .tl .ev b{margin-right:6px}
 .fkpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .fkpis .fpanel{margin-top:12px}
-.fkn{font-size:22px;font-weight:700;font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
-.inkbar{height:12px;background:#3b3a35;border-radius:2px}
-body.dark .inkbar{background:#d4cec0}
+.fkn{font-size:22px;font-weight:700}
+.inkbar{height:12px;background:var(--grad);border-radius:3px;box-shadow:0 0 10px var(--glow-soft)}
 
 /* ===== 考勤排班 ===== */
 .hintbar{border:1px solid var(--line);border-left:4px solid #f59e0b;background:var(--card);border-radius:8px;padding:4px 12px;font-size:12.5px;color:var(--ink2)}
@@ -464,7 +464,7 @@ function renderPortal(){
 /* ===================================================================
    客訴閉環
 =================================================================== */
-const FB_ST={new:['待處理','#c98d55'],doing:['處理中','#5f9db1'],wait:['待閉環','#e0705e'],done:['客服已閉環','#7fb195'],sys:['系統已閉環','#7fb195'],ign:['已忽略','#b3ada0']};
+const FB_ST={new:['待處理','#e8902b'],doing:['處理中','#38a9e0'],wait:['待閉環','#e0705e'],done:['客服已閉環','#7fb195'],sys:['系統已閉環','#7fb195'],ign:['已忽略','#b3ada0']};
 const FB=[
  {id:'1#1031',st:'new',d:0,t:'12/01 09:42',p:'星光App',c:'播放問題',u:'A20931',x:'影片一直轉圈，換網路也一樣',s:'小美',o:'子豪',a:2},
  {id:'1#1030',st:'doing',d:1,t:'11/30 21:15',p:'月影短劇',c:'儲值問題',u:'M55120',x:'儲值 300 元已扣款，會員沒有開通',s:'家豪',o:'佩珊',a:1},
@@ -485,13 +485,13 @@ const fbOpen=r=>!['done','sys','ign'].includes(r.st);
 function tAdd(t,m){const [md,hm]=t.split(' ');let [M,D]=md.split('/').map(Number);let [h,mi]=hm.split(':').map(Number);let tot=h*60+mi+m;D+=Math.floor(tot/1440);tot=((tot%1440)+1440)%1440;const p=n=>String(n).padStart(2,'0');return `${p(M)}/${p(D)} ${p(Math.floor(tot/60))}:${p(tot%60)}`;}
 function nowStr(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;}
 function fbEvents(r){
-  if(!FB_TL[r.id]){const e=[[r.t,'立單','#5f9db1',r.s,`客服報單${r.a?`（附 ${r.a} 張截圖）`:''}`]];
-    if(['doing','wait','done','sys'].includes(r.st))e.push([tAdd(r.t,8),'狀態變更','#c98d55',r.o,'改為「處理中」']);
-    if(r.overdue)e.push([tAdd(r.t,60*30),'催進度','#c98d55',r.s,'客服一鍵催進度']);
-    if(['wait','done','sys'].includes(r.st))e.push([tAdd(r.t,95),'運營回覆','#6fae8c',r.o,FB_REPLY[r.c]]);
-    if(r.st==='done')e.push([tAdd(r.t,140),'客服已閉環','#6fae8c',r.s,'確認閉環']);
-    if(r.st==='sys')e.push([tAdd(r.t,60*24*7+95),'系統已閉環','#c98d55','系統','運營處理完滿 7 天客服未確認，自動歸檔']);
-    if(r.st==='ign')e.push([tAdd(r.t,30),'退回','#cf5040',r.o,'已忽略：'+r.why]);
+  if(!FB_TL[r.id]){const e=[[r.t,'立單','#38a9e0',r.s,`客服報單${r.a?`（附 ${r.a} 張截圖）`:''}`]];
+    if(['doing','wait','done','sys'].includes(r.st))e.push([tAdd(r.t,8),'狀態變更','#e8902b',r.o,'改為「處理中」']);
+    if(r.overdue)e.push([tAdd(r.t,60*30),'催進度','#e8902b',r.s,'客服一鍵催進度']);
+    if(['wait','done','sys'].includes(r.st))e.push([tAdd(r.t,95),'運營回覆','#22b573',r.o,FB_REPLY[r.c]]);
+    if(r.st==='done')e.push([tAdd(r.t,140),'客服已閉環','#22b573',r.s,'確認閉環']);
+    if(r.st==='sys')e.push([tAdd(r.t,60*24*7+95),'系統已閉環','#e8902b','系統','運營處理完滿 7 天客服未確認，自動歸檔']);
+    if(r.st==='ign')e.push([tAdd(r.t,30),'退回','#ef5350',r.o,'已忽略：'+r.why]);
     FB_TL[r.id]=e;}
   return FB_TL[r.id];
 }
@@ -542,15 +542,15 @@ function fbStMenu(id){
 function fbSet(id,k,ok){
   if(k==='ign'&&!ok){$('#ignWhy').style.display='block';return;}
   const r=FB.find(x=>x.id===id);fbEvents(r);r.st=k;if(k==='ign')r.why=$('#ignSel').value;
-  fbLog(id,k==='ign'?'退回':'狀態變更',k==='ign'?'已忽略：'+r.why:`改為「${FB_ST[k][0]}」`,k==='ign'?'#cf5040':'#c98d55');
+  fbLog(id,k==='ign'?'退回':'狀態變更',k==='ign'?'已忽略：'+r.why:`改為「${FB_ST[k][0]}」`,k==='ign'?'#ef5350':'#e8902b');
   closeModal();toast('狀態已更新');cur.p==='list'?fbDraw():render();
 }
 function fbAct(id,a,inList){
   const r=FB.find(x=>x.id===id);fbEvents(r);
-  if(a==='urge'){fbLog(id,'催進度','已在協同群 @ 負責人催進度','#c98d55');toast('已在協同群 @ '+r.o+' 催進度');}
-  if(a==='close'){r.st='done';fbLog(id,'客服已閉環','確認閉環','#6fae8c');toast('已閉環');}
-  if(a==='note'){modal(`<h3>進度補充｜${id}</h3><textarea class="input" id="noteTx" style="width:100%;height:80px">已請用戶提供錄影，等回覆後再補充</textarea><div style="text-align:right;margin-top:10px"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="fbLog('${id}','我方補充',$('#noteTx').value,'#5f9db1');closeModal();render();toast('已補充，並同步到群組問題卡下方')">送出</button></div>`);return;}
-  if(a==='cancel'){modal(`<h3>撤單｜${id}</h3><p>確定要撤回這張單嗎？群組裡的問題卡也會一起收回。</p><div style="text-align:right"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" style="background:#cf5040;border-color:#cf5040" onclick="const r=FB.find(x=>x.id==='${id}');r.st='ign';r.why='客服撤單';fbLog('${id}','撤單','客服撤回這張單','#cf5040');closeModal();render();toast('已撤單')">確定撤單</button></div>`);return;}
+  if(a==='urge'){fbLog(id,'催進度','已在協同群 @ 負責人催進度','#e8902b');toast('已在協同群 @ '+r.o+' 催進度');}
+  if(a==='close'){r.st='done';fbLog(id,'客服已閉環','確認閉環','#22b573');toast('已閉環');}
+  if(a==='note'){modal(`<h3>進度補充｜${id}</h3><textarea class="input" id="noteTx" style="width:100%;height:80px">已請用戶提供錄影，等回覆後再補充</textarea><div style="text-align:right;margin-top:10px"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" onclick="fbLog('${id}','我方補充',$('#noteTx').value,'#38a9e0');closeModal();render();toast('已補充，並同步到群組問題卡下方')">送出</button></div>`);return;}
+  if(a==='cancel'){modal(`<h3>撤單｜${id}</h3><p>確定要撤回這張單嗎？群組裡的問題卡也會一起收回。</p><div style="text-align:right"><button class="btn" onclick="closeModal()">取消</button> <button class="btn pri" style="background:#ef5350;border-color:#ef5350" onclick="const r=FB.find(x=>x.id==='${id}');r.st='ign';r.why='客服撤單';fbLog('${id}','撤單','客服撤回這張單','#ef5350');closeModal();render();toast('已撤單')">確定撤單</button></div>`);return;}
   inList?fbDraw():render();
 }
 function renderFbDetail(arg){
@@ -583,17 +583,17 @@ function renderFbOverview(){
     [['新增','162','本月'],['已閉環','150','含待閉環 6 ›'],['未完成','14','本月'],['閉環率','83.4%','本月'],['閉環時長・中位','5.0 時','本月'],['閉環時長・平均','9.1 時','本月'],['首次響應・中位','11 分','本月']],
   ][rg];
   const sub=['今日（12/07）','本週（11/24～11/30）','本月（11/01～11/30）'][rg]+' 客服反饋的處理情況';
-  const ev=[['12/01 09:42','1#1031','立單','#5f9db1','星光App・影片一直轉圈'],['12/01 09:20','1#1028','運營回覆','#6fae8c','已協助解鎖，請用戶重新登入'],['11/30 22:10','1#1030','狀態變更','#c98d55','改為「處理中」'],['11/30 18:45','2#0531','催進度','#c98d55','客服一鍵催進度'],['11/30 16:03','1#1028','立單','#5f9db1','極速影音・收不到驗證碼'],['11/30 11:12','1#0995','客服已閉環','#6fae8c','確認閉環']];
+  const ev=[['12/01 09:42','1#1031','立單','#38a9e0','星光App・影片一直轉圈'],['12/01 09:20','1#1028','運營回覆','#22b573','已協助解鎖，請用戶重新登入'],['11/30 22:10','1#1030','狀態變更','#e8902b','改為「處理中」'],['11/30 18:45','2#0531','催進度','#e8902b','客服一鍵催進度'],['11/30 16:03','1#1028','立單','#38a9e0','極速影音・收不到驗證碼'],['11/30 11:12','1#0995','客服已閉環','#22b573','確認閉環']];
   const hourly=[2,3,5,8,11,14,12,16,13,9,7,4];const hmx=Math.max(...hourly);
-  const health=[['回報機器人','在線','解析 100%','#6fae8c'],['通知送達','正常','今日 42／42','#6fae8c'],['產品表同步','正常','08:00 已比對','#6fae8c'],['隊列積壓','1','待補發 1 筆','#c98d55']];
+  const health=[['回報機器人','在線','解析 100%','#22b573'],['通知送達','正常','今日 42／42','#22b573'],['產品表同步','正常','08:00 已比對','#22b573'],['隊列積壓','1','待補發 1 筆','#e8902b']];
   const head=`<div class="frange">${FB_RANGES.map((t,i)=>`<button class="${i===rg?'on':''}" onclick="fbRange=${i};render()">${t}</button>`).join('')}</div>`;
   return fbFrame('數據總覽',sub,`
   <div class="fkpis">${kset.map(x=>`<div class="fpanel"><div class="ft3">${x[0]}</div><div class="fkn">${x[1]}</div><div class="ft3">${x[2]}</div></div>`).join('')}</div>
   <div class="grid g2">
     <div class="fpanel"><b>各部未完成</b>${[['客服1部',8],['客服2部',6]].map(d=>`<div style="display:flex;align-items:center;gap:10px;margin-top:14px"><span style="width:60px">${d[0]}</span><div class="inkbar" style="flex:1;max-width:${d[1]*26}px"></div><b>${d[1]}</b></div>`).join('')}
       <div class="ft3" style="margin-top:16px">點部門可以直接進到該部的問題列表</div></div>
-    <div class="fpanel"><b>處理時效</b><div style="display:flex;gap:14px;align-items:center;margin-top:6px">${donut([{v:58,c:'#6fae8c'},{v:27,c:'#5f9db1'},{v:11,c:'#c98d55'},{v:4,c:'#cf5040'}],'58%','4 小時內',108)}
-      <div class="small" style="line-height:1.9"><div><span class="evico" style="background:#6fae8c"></span>4 小時內 58%</div><div><span class="evico" style="background:#5f9db1"></span>4～24 小時 27%</div><div><span class="evico" style="background:#c98d55"></span>1～3 天 11%</div><div><span class="evico" style="background:#cf5040"></span>3 天以上 4%</div></div></div>
+    <div class="fpanel"><b>處理時效</b><div style="display:flex;gap:14px;align-items:center;margin-top:6px">${donut([{v:58,c:'#22b573'},{v:27,c:'#38a9e0'},{v:11,c:'#e8902b'},{v:4,c:'#ef5350'}],'58%','4 小時內',108)}
+      <div class="small" style="line-height:1.9"><div><span class="evico" style="background:#22b573"></span>4 小時內 58%</div><div><span class="evico" style="background:#38a9e0"></span>4～24 小時 27%</div><div><span class="evico" style="background:#e8902b"></span>1～3 天 11%</div><div><span class="evico" style="background:#ef5350"></span>3 天以上 4%</div></div></div>
       <div style="border-top:1px dashed var(--fl);margin-top:12px;padding-top:8px"><div class="ft3">進線節奏（今日每 2 小時）</div><div class="hbars">${hourly.map(v=>`<i style="height:${(v/hmx*100).toFixed(0)}%"></i>`).join('')}</div></div></div>
   </div>
   <div class="fpanel"><b>最近動態</b><table class="ftb" style="margin-top:8px"><tr><th>時間</th><th>單號</th><th>事件</th><th>內容</th></tr>${ev.map(e=>`<tr class="click" onclick="go('feedback','detail/${encodeURIComponent(e[1])}')"><td class="ft3">${e[0]}</td><td><span class="idbox">${e[1]}</span></td><td><span class="evico" style="background:${e[3]}"></span>${e[2]}</td><td>${e[4]}</td></tr>`).join('')}</table></div>
